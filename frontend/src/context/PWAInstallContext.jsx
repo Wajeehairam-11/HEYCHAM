@@ -34,6 +34,7 @@ function PWAInstallModal({
   return (
     <div className="pwa-overlay">
       <div className="pwa-modal">
+
         <button
           className="pwa-close"
           onClick={onClose}
@@ -46,7 +47,9 @@ function PWAInstallModal({
           <Smartphone size={32} />
         </div>
 
-        <span className="pwa-eyebrow">YOUR SPACE, ONE TAP AWAY</span>
+        <span className="pwa-eyebrow">
+          YOUR SPACE, ONE TAP AWAY
+        </span>
 
         <h2>Take HEYCHAM Everywhere!</h2>
 
@@ -56,45 +59,69 @@ function PWAInstallModal({
         </p>
 
         {isIOS ? (
-          <div className="pwa-ios-guide">
-            <div>
-              <Share size={19} />
-              <span>1. Tap the Share button in Safari.</span>
+          <>
+            <div className="pwa-ios-guide">
+              <div>
+                <Share size={19} />
+                <span>
+                  1. Open your browser's Share menu.
+                </span>
+              </div>
+
+              <div>
+                <Download size={19} />
+                <span>
+                  2. Select "Add to Home Screen".
+                </span>
+              </div>
+
+              <div>
+                <Smartphone size={19} />
+                <span>
+                  3. Tap Add to finish.
+                </span>
+              </div>
             </div>
-            <div>
-              <Download size={19} />
-              <span>2. Select "Add to Home Screen".</span>
-            </div>
-            <div>
-              <Smartphone size={19} />
-              <span>3. Tap Add to finish.</span>
-            </div>
-          </div>
+
+            <button
+              className="pwa-install-primary"
+              onClick={onClose}
+            >
+              Continue to Install
+            </button>
+          </>
         ) : (
-          <button
-            className="pwa-install-primary"
-            onClick={onInstall}
-            disabled={installing || !canInstall}
-          >
-            <Download size={19} />
-            {installing ? "Installing..." : "Install Now"}
-          </button>
+          <>
+            <button
+              className="pwa-install-primary"
+              onClick={onInstall}
+              disabled={installing || !canInstall}
+            >
+              <Download size={19} />
+
+              {installing ? "Installing..." : "Install Now"}
+            </button>
+
+            {!canInstall && (
+              <p className="pwa-unavailable">
+                Installation is not available in this browser.
+                Try Chrome or Edge.
+              </p>
+            )}
+          </>
         )}
 
-        {!isIOS && !canInstall && (
-          <p className="pwa-unavailable">
-            Installation is not available in this browser right now.
-            Try Chrome or Edge.
-          </p>
-        )}
-
-        <button className="pwa-later" onClick={onClose}>
+        <button
+          className="pwa-later"
+          onClick={onClose}
+        >
           Maybe Later
         </button>
 
         <small className="pwa-footer">
           Made with love by HEYCHAM
         </small>
+
       </div>
     </div>
   );
