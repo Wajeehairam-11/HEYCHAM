@@ -1,0 +1,536 @@
+.daily-dose {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  padding: 24px 28px;
+  box-sizing: border-box;
+  overflow: hidden;
+  isolation: isolate;
+
+  border-radius: 24px;
+  border: 1px solid rgba(221, 151, 126, 0.35);
+
+  background:
+    radial-gradient(
+      circle at 88% 12%,
+      rgba(255, 199, 145, 0.38),
+      transparent 30%
+    ),
+    linear-gradient(
+      125deg,
+      #fff0df 0%,
+      #fce2d8 48%,
+      #f4dce7 100%
+    );
+
+  color: #492d3c;
+  box-shadow: 0 8px 28px rgba(91, 49, 68, 0.06);
+}
+
+/* Decorative background */
+
+.dose-decoration {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.dose-decoration-one {
+  width: 190px;
+  height: 190px;
+  right: -65px;
+  top: -100px;
+  border: 1px solid rgba(171, 105, 110, 0.15);
+}
+
+.dose-decoration-two {
+  width: 135px;
+  height: 135px;
+  right: -38px;
+  bottom: -85px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* Top heading */
+
+.dose-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.dose-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #a85861;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.5px;
+}
+
+.dose-label-icon {
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.55);
+  color: #a85861;
+}
+
+.dose-edition {
+  color: #a0787d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Main content */
+
+.dose-main {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+/* Illustration */
+
+.dose-illustration {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+}
+
+.dose-illustration-glow {
+  position: absolute;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+
+  background: rgba(255, 190, 125, 0.45);
+  filter: blur(12px);
+}
+
+.dose-bulb {
+  position: relative;
+  z-index: 2;
+
+  width: 77px;
+  height: 77px;
+  display: grid;
+  place-items: center;
+
+  border-radius: 25px;
+  transform: rotate(-7deg);
+
+  background: linear-gradient(
+    145deg,
+    #ffd69d,
+    #efa98f
+  );
+
+  color: #714451;
+
+  box-shadow:
+    0 12px 25px rgba(157, 88, 81, 0.17),
+    inset 0 2px 5px rgba(255, 255, 255, 0.55);
+}
+
+.dose-sparkle {
+  position: absolute;
+  color: #bd7770;
+}
+
+.dose-sparkle-one {
+  top: 7px;
+  right: 6px;
+}
+
+.dose-sparkle-two {
+  bottom: 13px;
+  left: 5px;
+}
+
+.dose-orbit {
+  position: absolute;
+  width: 105px;
+  height: 105px;
+  border: 1px dashed rgba(168, 88, 97, 0.25);
+  border-radius: 50%;
+}
+
+/* Text */
+
+.dose-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.dose-category {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  margin-bottom: 7px;
+  padding: 5px 10px;
+
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.55);
+
+  color: #985764;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.dose-content h3 {
+  margin: 0 0 9px;
+
+  color: #492d3c;
+  font-size: 24px;
+  font-weight: 850;
+  letter-spacing: -0.8px;
+}
+
+.dose-content h3 span {
+  color: #d17a6d;
+}
+
+.daily-dose-fact {
+  margin: 0;
+
+  color: #59394a;
+  font-size: 15px;
+  font-weight: 750;
+  line-height: 1.6;
+}
+
+.daily-dose-explanation {
+  margin: 8px 0 0;
+
+  color: #805d6b;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Bottom */
+
+.dose-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 21px;
+  padding-top: 13px;
+
+  border-top: 1px solid rgba(153, 91, 104, 0.15);
+}
+
+.dose-bottom > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: #986c77;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.dose-brand-mark {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  color: #a65e68;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+/* Loading */
+
+.daily-dose-loading {
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.dose-loading-icon,
+.dose-error-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.6);
+  color: #a65e68;
+}
+
+.dose-loading-content {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.dose-eyebrow {
+  color: #a65e68;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.dose-loading-content strong {
+  color: #59394a;
+  font-size: 13px;
+}
+
+.daily-dose-spinner {
+  margin-left: auto;
+  color: #a65e68;
+  animation: doseSpin 1s linear infinite;
+}
+
+@keyframes doseSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Error */
+
+.daily-dose-error {
+  min-height: 105px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dose-error-content {
+  flex: 1;
+}
+
+.dose-error-content h3 {
+  margin: 0 0 5px;
+  color: #59394a;
+  font-size: 14px;
+}
+
+.dose-error-content p {
+  margin: 0;
+  color: #896b76;
+  font-size: 11px;
+}
+
+.dose-retry-button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 12px;
+
+  background: #704457;
+  color: white;
+
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.dose-retry-button:hover {
+  background: #573346;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+  .daily-dose {
+    padding: 19px;
+    border-radius: 20px;
+  }
+
+  .dose-topline {
+    margin-bottom: 17px;
+  }
+
+  .dose-edition {
+    display: none;
+  }
+
+  .dose-main {
+    gap: 15px;
+  }
+
+  .dose-illustration {
+    width: 75px;
+    height: 85px;
+  }
+
+  .dose-bulb {
+    width: 61px;
+    height: 61px;
+    border-radius: 19px;
+  }
+
+  .dose-bulb svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .dose-orbit {
+    width: 76px;
+    height: 76px;
+  }
+
+  .dose-illustration-glow {
+    width: 70px;
+    height: 70px;
+  }
+
+  .dose-content h3 {
+    font-size: 21px;
+  }
+
+  .daily-dose-fact {
+    font-size: 13px;
+  }
+
+  .daily-dose-explanation {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 380px) {
+  .dose-main {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .dose-illustration {
+    height: 70px;
+  }
+
+  .dose-bottom {
+    margin-top: 15px;
+  }
+
+  .dose-bottom > span:first-child {
+    font-size: 9px;
+  }
+}
+
+
+/* =========================================
+   HEYCHAM — DAILY DOSE DARK GLASS THEME
+========================================= */
+
+html[data-theme="dark"] .daily-dose {
+  background: rgba(18, 18, 18, 0.48) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: none !important;
+}
+
+/* Decorative elements */
+html[data-theme="dark"] .dose-decoration-one {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .dose-decoration-two {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Top labels */
+html[data-theme="dark"] .dose-label,
+html[data-theme="dark"] .dose-label-icon,
+html[data-theme="dark"] .dose-edition {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .dose-label-icon {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Illustration */
+html[data-theme="dark"] .dose-illustration-glow {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .dose-bulb {
+  background: linear-gradient(145deg, #ffffff, #bdbdbd) !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .dose-sparkle {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .dose-orbit {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Main content */
+html[data-theme="dark"] .dose-category {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .dose-content h3,
+html[data-theme="dark"] .dose-content h3 span,
+html[data-theme="dark"] .daily-dose-title,
+html[data-theme="dark"] .daily-dose-fact {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .daily-dose-explanation {
+  color: #aaaaaa !important;
+}
+
+/* Footer */
+html[data-theme="dark"] .dose-bottom {
+  border-top-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-theme="dark"] .dose-bottom > span:first-child,
+html[data-theme="dark"] .dose-brand-mark {
+  color: #aaaaaa !important;
+}
+
+/* Loading and error states */
+html[data-theme="dark"] .dose-loading-icon,
+html[data-theme="dark"] .dose-error-icon {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .dose-eyebrow,
+html[data-theme="dark"] .dose-loading-content strong,
+html[data-theme="dark"] .dose-error-content h3,
+html[data-theme="dark"] .dose-error-content p,
+html[data-theme="dark"] .daily-dose-spinner {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .dose-retry-button {
+  background: #ffffff !important;
+  color: #000000 !important;
+}

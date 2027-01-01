@@ -1,0 +1,3475 @@
+.stories-page {
+  min-height: 100vh;
+  padding: 28px;
+  color: #fff4ed;
+  background: #21151e;
+}
+
+.stories-page-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto 35px;
+}
+
+.stories-back,
+.stories-camera {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #765064;
+  border-radius: 14px;
+  background: #382432;
+  color: #ffbd9e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.stories-page-header > div {
+  flex: 1;
+}
+
+.stories-page-header h1 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.stories-page-header p {
+  margin: 5px 0 0;
+  color: #b99ba9;
+  font-size: 13px;
+}
+
+.stories-page-list {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 25px;
+}
+
+.stories-add-card,
+.stories-friend-card {
+  border: 0;
+  background: transparent;
+  color: #fff4ed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.stories-add-circle,
+.stories-avatar-ring {
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  padding: 4px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.stories-add-circle {
+  background: #493143;
+  border: 1px dashed #d98c88;
+}
+
+.stories-add-circle img,
+.stories-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.stories-add-circle > span,
+.stories-avatar-ring > span {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #57344b;
+  color: #ffd1ae;
+  font-size: 32px;
+}
+
+.stories-add-circle i {
+  position: absolute;
+  right: -1px;
+  bottom: 1px;
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ed997d;
+  color: #281923;
+  border: 3px solid #21151e;
+}
+
+.stories-avatar-ring.unseen {
+  background: conic-gradient(
+    #f6c27c,
+    #f18c83,
+    #d96d89,
+    #f6c27c
+  );
+}
+
+.stories-avatar-ring.seen {
+  background: #765d70;
+}
+
+.stories-avatar-ring img,
+.stories-avatar-ring > span {
+  border: 3px solid #21151e;
+}
+
+.stories-friend-card strong,
+.stories-add-card strong {
+  font-size: 13px;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stories-friend-card small,
+.stories-add-card small {
+  color: #b99ba9;
+  font-size: 11px;
+}
+
+.stories-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 75px 20px;
+  color: #b99ba9;
+}
+
+.stories-empty-icon {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 15px;
+  border-radius: 25px;
+  display: grid;
+  place-items: center;
+  background: #382432;
+  color: #ed997d;
+}
+
+.stories-empty h3 {
+  color: #fff4ed;
+  margin-bottom: 8px;
+}
+
+.stories-empty p {
+  font-size: 13px;
+}
+
+.stories-loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #edb5a6;
+  padding: 40px;
+}
+
+.stories-error {
+  padding: 12px;
+  margin: 15px auto;
+  max-width: 600px;
+  color: #ffd1c9;
+  background: #6b293d;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.story-modal-overlay,
+.story-viewer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: rgba(12, 8, 13, 0.88);
+  backdrop-filter: blur(12px);
+}
+
+.story-upload-modal {
+  width: min(460px, calc(100% - 30px));
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 23px;
+  background: #30202d;
+  border: 1px solid #65435b;
+}
+
+.story-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 23px;
+}
+
+.story-modal-header h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.story-modal-header p {
+  color: #b99ba9;
+  font-size: 12px;
+}
+
+.story-modal-header button,
+.story-viewer-actions button {
+  border: 0;
+  background: transparent;
+  color: #fff4ed;
+  cursor: pointer;
+}
+
+.story-file-picker {
+  width: 100%;
+  min-height: 180px;
+  border: 1px dashed #a66b82;
+  border-radius: 17px;
+  background: #412c3d;
+  color: #f7b99e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.story-file-picker span {
+  font-size: 12px;
+  color: #b99ba9;
+}
+
+.story-upload-preview {
+  position: relative;
+  height: 260px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #140f14;
+}
+
+.story-upload-preview img,
+.story-upload-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.story-upload-preview button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border: 0;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  background: #30202d;
+  color: white;
+}
+
+.story-upload-modal textarea {
+  width: 100%;
+  min-height: 85px;
+  resize: vertical;
+  margin-top: 17px;
+  padding: 13px;
+  border: 1px solid #65435b;
+  border-radius: 12px;
+  outline: none;
+  background: #241923;
+  color: white;
+}
+
+.story-audience {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin: 17px 0;
+  font-size: 13px;
+}
+
+.story-audience select {
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #65435b;
+  background: #241923;
+  color: #fff4ed;
+}
+
+.story-audience small {
+  color: #e8a58e;
+  line-height: 1.5;
+}
+
+.story-publish-button {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: linear-gradient(100deg, #dc8c80, #efbb89);
+  color: #281923;
+  font-weight: 700;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.story-publish-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.story-viewer {
+  position: relative;
+  width: min(440px, 100vw);
+  height: min(780px, 100dvh);
+  background: #171017;
+  overflow: hidden;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-progress-list {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 5px;
+}
+
+.story-progress-track {
+  flex: 1;
+  height: 3px;
+  background: rgba(255,255,255,.35);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.story-progress-fill {
+  height: 100%;
+  background: white;
+}
+
+.story-viewer-header {
+  position: absolute;
+  z-index: 6;
+  top: 25px;
+  left: 15px;
+  right: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.story-viewer-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.story-viewer-profile img,
+.story-viewer-profile > span {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: grid;
+  place-items: center;
+  background: #69445b;
+  color: white;
+}
+
+.story-viewer-profile div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.story-viewer-profile strong {
+  font-size: 13px;
+}
+
+.story-viewer-profile small {
+  font-size: 10px;
+  color: #e5cbd6;
+}
+
+.story-viewer-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.story-view-count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+}
+
+.story-viewer-menu {
+  position: absolute;
+  top: 38px;
+  right: 30px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #382432;
+}
+
+.story-viewer-menu button {
+  display: flex;
+  gap: 9px;
+  padding: 9px;
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.story-viewer-media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.story-viewer-media > img,
+.story-viewer-media > video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.story-nav-left,
+.story-nav-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.story-nav-left {
+  left: 0;
+}
+
+.story-nav-right {
+  right: 0;
+}
+
+.story-viewer-caption {
+  position: absolute;
+  left: 15px;
+  right: 15px;
+  bottom: 25px;
+  text-align: center;
+  color: white;
+  text-shadow: 0 2px 5px black;
+  font-size: 16px;
+}
+
+.story-viewer-footer {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  background: #21151e;
+}
+
+.story-viewer-footer form {
+  flex: 1;
+  display: flex;
+  border: 1px solid #79566e;
+  border-radius: 25px;
+  padding: 4px 10px;
+}
+
+.story-viewer-footer input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: white;
+  padding: 7px;
+}
+
+.story-viewer-footer form button,
+.story-like-button {
+  background: transparent;
+  border: 0;
+  color: #f1b49c;
+  cursor: pointer;
+}
+
+.story-like-button.liked {
+  color: #f17b8a;
+}
+
+.story-owner-footer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f5c5a6;
+  font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  .stories-page {
+    padding: 18px 13px;
+  }
+
+  .stories-page-list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px 8px;
+  }
+
+  .stories-add-circle,
+  .stories-avatar-ring {
+    width: 82px;
+    height: 82px;
+  }
+
+  .story-viewer {
+    width: 100%;
+    height: 100dvh;
+    border-radius: 0;
+  }
+}
+.stories-home-avatar {
+  position: relative;
+  overflow: visible;
+}
+
+.stories-home-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.stories-home-avatar > span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #57344b;
+  color: #ffd1ae;
+  font-size: 22px;
+}
+
+.stories-home-avatar i {
+  position: absolute;
+  right: -2px;
+  bottom: -1px;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  background: #ed997d;
+  border: 2px solid #21151e;
+  color: #281923;
+  display: grid;
+  place-items: center;
+}
+
+.home-story-unseen {
+  background: conic-gradient(#f6c27c, #f18c83, #d96d89, #f6c27c);
+}
+
+.home-story-seen {
+  background: #765d70;
+}
+
+/* =========================================
+   HEYCHAM - SUNSET ECLIPSE STORIES THEME
+========================================= */
+
+.stories-page {
+  color: #fff1e8;
+  background:
+    radial-gradient(ellipse at 15% 5%, rgba(190, 103, 112, .17), transparent 40%),
+    radial-gradient(ellipse at 90% 85%, rgba(225, 157, 99, .12), transparent 38%),
+    #261820;
+}
+
+.stories-back,
+.stories-camera {
+  background: rgba(91, 48, 59, .75);
+  border-color: rgba(238, 159, 135, .35);
+  color: #ffc49e;
+}
+
+.stories-add-circle {
+  background: linear-gradient(145deg, #754354, #3b2630);
+  border-color: #e9a17e;
+}
+
+.stories-add-circle.has-story {
+  background: conic-gradient(
+    #f6c47e,
+    #ed987f,
+    #c96b79,
+    #f6c47e
+  );
+}
+
+.stories-add-circle.has-story img {
+  border: 4px solid #38232d;
+}
+
+.stories-add-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.stories-add-card {
+  position: relative;
+}
+
+.story-add-small,
+.home-story-add-button {
+  position: absolute;
+  border: 2px solid #261820;
+  background: #f2ae83;
+  color: #35212a;
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.story-add-small {
+  top: 75px;
+  right: calc(50% - 48px);
+}
+
+.stories-page-header h1 {
+  color: #fff0e5;
+}
+
+.stories-page-header p,
+.stories-friend-card small,
+.stories-add-card small {
+  color: #d3a9a3;
+}
+
+/* Create story options */
+
+.story-upload-modal {
+  background: linear-gradient(145deg, #543744, #33232d 75%);
+  border: 1px solid rgba(238, 170, 143, .4);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, .4);
+}
+
+.story-file-picker {
+  background: rgba(197, 123, 126, .12);
+  border-color: #d99b91;
+  color: #ffc69f;
+}
+
+.story-source-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.story-source-options button {
+  min-height: 145px;
+  border: 1px solid rgba(239, 173, 145, .4);
+  border-radius: 17px;
+  background: rgba(239, 173, 145, .09);
+  color: #ffd0ae;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.story-source-options button:hover {
+  background: rgba(239, 173, 145, .2);
+  transform: translateY(-2px);
+}
+
+.story-source-options small {
+  color: #d6b4ad;
+  font-size: 11px;
+}
+
+.story-upload-modal textarea,
+.story-audience select,
+.highlight-title-input {
+  background: #382630;
+  border-color: rgba(239, 173, 145, .35);
+  color: #fff1e8;
+}
+
+.story-publish-button {
+  background: linear-gradient(110deg, #e78f80, #f4bd83);
+  color: #35212a;
+}
+
+/* Camera */
+
+.story-camera-overlay,
+.story-insights-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2200;
+  display: grid;
+  place-items: center;
+  background: rgba(18, 11, 16, .93);
+  backdrop-filter: blur(12px);
+}
+
+.story-camera-panel {
+  width: min(500px, 94vw);
+  padding: 18px;
+  background: #382630;
+  border: 1px solid #bd827d;
+  border-radius: 22px;
+}
+
+.story-camera-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  color: #fff0e5;
+}
+
+.story-camera-heading button {
+  background: transparent;
+  border: 0;
+  color: white;
+  cursor: pointer;
+}
+
+.story-camera-panel video {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: cover;
+  border-radius: 15px;
+  background: #160f14;
+}
+
+.story-camera-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 17px;
+}
+
+.story-camera-controls button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 17px;
+  background: linear-gradient(110deg, #e78f80, #f4bd83);
+  color: #35212a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Owner actions */
+
+.story-owner-actions {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px;
+  background: #382630;
+  border-top: 1px solid rgba(238, 170, 143, .2);
+}
+
+.story-owner-actions button {
+  min-width: 55px;
+  border: 0;
+  background: transparent;
+  color: #ffd0ae;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.story-owner-actions button:hover {
+  color: #f6a58d;
+}
+
+.story-owner-actions small {
+  font-size: 10px;
+}
+
+.story-owner-actions span {
+  font-size: 12px;
+}
+
+/* Insights panel */
+
+.story-insights-panel {
+  width: min(430px, 94vw);
+  max-height: 75vh;
+  overflow: hidden;
+  border-radius: 22px;
+  padding: 22px;
+  background: linear-gradient(145deg, #543744, #30212b);
+  border: 1px solid rgba(238, 170, 143, .4);
+  color: #fff0e5;
+  display: flex;
+  flex-direction: column;
+}
+
+.story-insights-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.story-insights-heading h2 {
+  margin: 0;
+}
+
+.story-insights-heading p {
+  color: #d3aaa5;
+  font-size: 12px;
+}
+
+.story-insights-heading button {
+  border: 0;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.story-insights-tabs {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.story-insights-tabs button {
+  flex: 1;
+  padding: 11px 5px;
+  border: 1px solid rgba(238, 170, 143, .3);
+  border-radius: 12px;
+  background: #392832;
+  color: #e8c4b7;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.story-insights-tabs button.active {
+  background: linear-gradient(110deg, #b96e77, #e8a17d);
+  color: #301e27;
+  border-color: transparent;
+}
+
+.story-insights-list {
+  overflow-y: auto;
+  min-height: 120px;
+}
+
+.story-person {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 3px;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.story-person img,
+.story-person > span {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #a96d78;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+.story-person div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.story-person strong {
+  font-size: 13px;
+}
+
+.story-person small {
+  color: #d0a9a7;
+  font-size: 11px;
+}
+
+.story-person > svg {
+  color: #f18a91;
+}
+
+/* Highlight */
+
+.highlight-title-input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #b77c83;
+  border-radius: 12px;
+  margin: 12px 0 18px;
+  outline: none;
+}
+
+/* Viewer */
+
+.story-viewer {
+  background: #261820;
+}
+
+.story-viewer-footer {
+  background: #382630;
+}
+
+.story-viewer-caption {
+  background: linear-gradient(transparent, rgba(0, 0, 0, .35));
+  padding: 30px 10px 12px;
+  bottom: 0;
+}
+
+.home-story-add-button {
+  position: absolute;
+  right: -2px;
+  bottom: 19px;
+}
+
+@media (max-width: 600px) {
+  .story-source-options button {
+    min-height: 125px;
+  }
+
+  .story-owner-actions {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .story-camera-panel {
+    padding: 12px;
+  }
+}
+/* =================================
+   STORY VIEWER - SUNSET ECLIPSE
+================================= */
+
+.story-viewer {
+  background: #35212b;
+  border: 1px solid rgba(244, 183, 147, 0.25);
+}
+
+.story-viewer-header {
+  top: 25px;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    rgba(28, 17, 25, 0.75),
+    transparent
+  );
+}
+
+.story-viewer-profile small {
+  display: none;
+}
+
+.story-progress-list {
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  gap: 4px;
+}
+
+.story-progress-track {
+  height: 3px;
+  background: rgba(255, 239, 225, 0.35);
+  border-radius: 10px;
+}
+
+.story-progress-fill {
+  background: #ffc28f;
+  border-radius: 10px;
+}
+
+.story-viewer-footer,
+.story-owner-actions {
+  background: linear-gradient(145deg, #50313e, #38232f);
+  border-top: 1px solid rgba(255, 194, 143, 0.2);
+}
+
+.story-owner-actions button {
+  color: #ffd0a9;
+}
+
+.story-viewer-caption {
+  color: #fff3e9;
+  font-weight: 600;
+}
+/* HEYCHAM STORY VIEWER - SUNSET ECLIPSE */
+
+.story-viewer {
+  background: linear-gradient(
+    160deg,
+    #422936 0%,
+    #2c1c27 55%,
+    #21151e 100%
+  );
+}
+
+.story-viewer-overlay {
+  background: rgba(20, 12, 18, 0.96);
+}
+
+.story-viewer-header {
+  color: #fff1e8;
+}
+
+.story-viewer-profile small {
+  color: #e7b6a5;
+}
+
+.story-progress-track {
+  height: 3px;
+  background: rgba(255, 239, 225, 0.3);
+  border-radius: 10px;
+}
+
+.story-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f6c47e, #f18c83);
+  border-radius: 10px;
+}
+
+.story-owner-actions {
+  background: linear-gradient(90deg, #543744, #392630);
+  border-top: 1px solid rgba(246, 196, 126, 0.2);
+}
+
+.story-owner-actions button {
+  color: #ffd0ae;
+}
+
+.story-owner-actions button:hover {
+  color: #f6a58d;
+}
+/* ALL USERS STORIES — SUNSET ECLIPSE THEME */
+
+.story-viewer {
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(210, 119, 119, 0.18),
+      transparent 45%
+    ),
+    linear-gradient(
+      160deg,
+      #543744 0%,
+      #392630 55%,
+      #261820 100%
+    );
+}
+
+.story-viewer-header {
+  color: #fff1e8;
+}
+
+.story-viewer-profile img,
+.story-viewer-profile > span {
+  border: 2px solid #e9a17e;
+}
+
+.story-progress-track {
+  background: rgba(255, 241, 232, 0.3);
+}
+
+.story-progress-fill {
+  background: linear-gradient(
+    90deg,
+    #f6c47e,
+    #ed987f,
+    #c96b79
+  );
+}
+
+.story-viewer-footer,
+.story-owner-actions {
+  background: linear-gradient(
+    110deg,
+    #543744,
+    #382630
+  );
+  border-top: 1px solid rgba(238, 170, 143, 0.25);
+}
+
+.story-viewer-footer input {
+  color: #fff1e8;
+}
+
+.story-viewer-footer form {
+  border-color: #bd827d;
+  background: rgba(38, 24, 32, 0.65);
+}
+
+.story-like-button,
+.story-owner-actions button {
+  color: #ffc49e;
+}
+
+.story-viewer-caption {
+  color: #fff1e8;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+/* ==========================================
+   HEYCHAM STORY VIEWER - SUNSET ECLIPSE
+========================================== */
+
+.story-viewer {
+  background: #2B1B27;
+  border: 1px solid rgba(244, 193, 138, 0.25);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.4);
+}
+
+/* Story progress bars */
+.story-progress-list {
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  gap: 5px;
+}
+
+.story-progress-track {
+  height: 3px;
+  background: rgba(255, 241, 229, 0.3);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.story-progress-fill {
+  background: linear-gradient(
+    90deg,
+    #C87980,
+    #E9957D,
+    #F4C18A
+  );
+  border-radius: 10px;
+}
+
+/* Story header */
+.story-viewer-header {
+  top: 24px;
+  padding: 12px;
+  border-radius: 14px;
+  background: linear-gradient(
+    180deg,
+    rgba(43, 27, 39, 0.9),
+    rgba(43, 27, 39, 0.15)
+  );
+}
+
+.story-viewer-profile img,
+.story-viewer-profile > span {
+  border: 2px solid #E9957D;
+  background: #573443;
+  color: #FFF1E5;
+}
+
+.story-viewer-profile strong {
+  color: #FFF1E5;
+}
+
+.story-viewer-profile small {
+  display: none;
+}
+
+.story-viewer-header button {
+  color: #FFD0A9;
+}
+
+/* Story background */
+.story-viewer-media {
+  background:
+    radial-gradient(
+      circle at 50% 30%,
+      rgba(200, 121, 128, 0.15),
+      transparent 55%
+    ),
+    #2B1B27;
+}
+
+/* Caption */
+.story-viewer-caption {
+  color: #FFF1E5;
+  font-weight: 600;
+  background: linear-gradient(
+    transparent,
+    rgba(43, 27, 39, 0.85)
+  );
+  padding: 35px 12px 18px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Bottom section */
+.story-viewer-footer,
+.story-owner-actions {
+  background: linear-gradient(
+    135deg,
+    #573443,
+    #38232F
+  );
+  border-top: 1px solid rgba(244, 193, 138, 0.2);
+}
+
+.story-owner-actions button {
+  color: #FFD0A9;
+}
+
+.story-owner-actions button:hover {
+  color: #F4C18A;
+}
+
+/* Like button */
+.story-like-button {
+  color: #F4C18A;
+}
+
+.story-like-button.liked {
+  color: #E9957D;
+}
+
+/* Reply input */
+.story-viewer-footer form {
+  border-color: rgba(244, 193, 138, 0.5);
+  background: rgba(43, 27, 39, 0.6);
+}
+
+.story-viewer-footer input {
+  color: #FFF1E5;
+}
+
+.story-viewer-footer input::placeholder {
+  color: #D3A9A3;
+}
+
+.story-viewer-footer form button {
+  color: #F4C18A;
+}
+
+/* Viewer action buttons */
+.story-viewer-actions button {
+  color: #FFD0A9;
+}
+
+/* Insights panel */
+.story-insights-panel {
+  background: linear-gradient(
+    145deg,
+    #573443,
+    #2B1B27
+  );
+  border-color: rgba(244, 193, 138, 0.35);
+  color: #FFF1E5;
+}
+
+.story-insights-tabs button.active {
+  background: linear-gradient(
+    110deg,
+    #C87980,
+    #E9957D,
+    #F4C18A
+  );
+  color: #2B1B27;
+}
+/* =========================================
+   HEYCHAM — SUNLIGHT ECLIPSE THEME
+========================================= */
+
+.stories-page {
+  background:
+    radial-gradient(ellipse at top left, rgba(255, 190, 105, .20), transparent 45%),
+    radial-gradient(ellipse at bottom right, rgba(220, 125, 91, .16), transparent 45%),
+    #241b18 !important;
+  color: #fff5e8;
+}
+
+.stories-back,
+.stories-camera {
+  background: #443027 !important;
+  border-color: #a8794e !important;
+  color: #ffd18e !important;
+}
+
+/* Story cards */
+.stories-add-circle {
+  background: linear-gradient(145deg, #8e563b, #513629) !important;
+  border-color: #f5bd70 !important;
+}
+
+.stories-avatar-ring.unseen {
+  background: conic-gradient(
+    #ffe09a,
+    #f5a65e,
+    #d9784e,
+    #ffe09a
+  ) !important;
+}
+
+.stories-avatar-ring.seen {
+  background: #806b5b !important;
+}
+
+/* Upload modal */
+.story-upload-modal {
+  background: linear-gradient(145deg, #59402f, #30231d) !important;
+  border: 1px solid rgba(255, 198, 126, .45) !important;
+  color: #fff3df;
+}
+
+.story-file-picker {
+  background: rgba(255, 190, 105, .10) !important;
+  border-color: #d99b60 !important;
+  color: #ffcf91 !important;
+}
+
+.story-upload-modal textarea,
+.story-audience select {
+  background: #30231d !important;
+  border-color: #8e694d !important;
+  color: #fff3df !important;
+}
+
+.story-publish-button {
+  background: linear-gradient(110deg, #e99b58, #ffda91) !important;
+  color: #352219 !important;
+}
+
+/* Story viewer */
+.story-viewer {
+  background:
+    radial-gradient(ellipse at 50% 15%, #76503c, transparent 65%),
+    #38251e !important;
+  border: 1px solid rgba(255, 204, 135, .5);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, .5);
+}
+
+.story-progress-track {
+  background: rgba(255, 230, 190, .30) !important;
+}
+
+.story-progress-fill {
+  background: #ffdc9b !important;
+}
+
+.story-viewer-footer,
+.story-owner-actions {
+  background: #493126 !important;
+  border-color: rgba(255, 205, 143, .2) !important;
+}
+
+.story-viewer-profile small {
+  color: #f3cda5 !important;
+}
+
+.story-viewer-actions button,
+.story-viewer-footer form button,
+.story-like-button,
+.story-owner-actions button {
+  color: #ffd18e !important;
+}
+
+.story-like-button.liked {
+  color: #ff8978 !important;
+}
+
+.story-viewer-footer form {
+  border-color: #bd9168 !important;
+}
+
+.story-viewer-footer input {
+  color: #fff5e8 !important;
+}
+
+/* Story caption */
+.story-viewer-caption {
+  color: #fff8ed !important;
+}
+
+/* Home story section */
+.stories-home-avatar > span {
+  background: #61402f !important;
+  color: #ffdaa1 !important;
+}
+
+.home-story-unseen {
+  background: conic-gradient(
+    #ffe09a,
+    #f5a65e,
+    #d9784e,
+    #ffe09a
+  ) !important;
+}
+
+.home-story-seen {
+  background: #806b5b !important;
+}
+
+.home-story-add-button {
+  background: #ffc477 !important;
+  color: #39251b !important;
+  border-color: #241b18 !important;
+}
+
+/* Camera and insights */
+.story-camera-overlay,
+.story-insights-overlay {
+  background: rgba(25, 17, 13, .94) !important;
+}
+
+.story-camera-panel,
+.story-insights-panel {
+  background: linear-gradient(145deg, #59402f, #30231d) !important;
+  border-color: #c28c58 !important;
+  color: #fff3df !important;
+}
+
+.story-camera-controls button {
+  background: linear-gradient(110deg, #e99b58, #ffda91) !important;
+  color: #352219 !important;
+}
+
+.story-insights-tabs button.active {
+  background: linear-gradient(110deg, #e99b58, #ffda91) !important;
+  color: #352219 !important;
+}
+/* =========================================
+   HEYCHAM — LIGHT SUNLIGHT ECLIPSE
+========================================= */
+
+/* Main page */
+.stories-page {
+  background: linear-gradient(145deg, #fff9ed, #ffedcf, #ffe3cf) !important;
+  color: #563a2c !important;
+}
+
+/* Header */
+.stories-page-header h1 {
+  color: #593d2d !important;
+}
+
+.stories-page-header p {
+  color: #9b765d !important;
+}
+
+.stories-back,
+.stories-camera {
+  background: #fff4df !important;
+  border: 1px solid #edc98f !important;
+  color: #9b6339 !important;
+}
+
+/* Story circles */
+.stories-add-circle {
+  background: linear-gradient(145deg, #ffe9b8, #ffd1a6) !important;
+  border: 2px dashed #e8a85e !important;
+}
+
+.stories-avatar-ring.unseen {
+  background: conic-gradient(
+    #ffcf70,
+    #ff9e72,
+    #f5bd83,
+    #ffcf70
+  ) !important;
+}
+
+.stories-avatar-ring.seen {
+  background: #ddc8ad !important;
+}
+
+.stories-avatar-ring img,
+.stories-avatar-ring > span {
+  border-color: #fff8eb !important;
+}
+
+.stories-friend-card,
+.stories-add-card {
+  color: #674735 !important;
+}
+
+.stories-friend-card small,
+.stories-add-card small {
+  color: #a17b60 !important;
+}
+
+/* Empty state */
+.stories-empty {
+  color: #99775d !important;
+}
+
+.stories-empty h3 {
+  color: #684633 !important;
+}
+
+.stories-empty-icon {
+  background: #ffefd4 !important;
+  color: #d28b49 !important;
+}
+
+/* Upload modal */
+.story-upload-modal {
+  background: linear-gradient(145deg, #fffaf0, #ffedda) !important;
+  border: 1px solid #edc28d !important;
+  color: #62432f !important;
+}
+
+.story-modal-header h2 {
+  color: #62432f !important;
+}
+
+.story-modal-header p {
+  color: #a17d61 !important;
+}
+
+.story-modal-header button {
+  color: #80583b !important;
+}
+
+.story-file-picker {
+  background: #fff2df !important;
+  border-color: #e6b879 !important;
+  color: #a56c3c !important;
+}
+
+.story-file-picker span {
+  color: #a17d61 !important;
+}
+
+.story-upload-modal textarea,
+.story-audience select,
+.highlight-title-input {
+  background: #fffaf1 !important;
+  border-color: #e8c69c !important;
+  color: #593d2d !important;
+}
+
+.story-audience {
+  color: #684833 !important;
+}
+
+.story-audience small {
+  color: #a4774e !important;
+}
+
+.story-publish-button {
+  background: linear-gradient(110deg, #f2b56f, #ffdb91) !important;
+  color: #593822 !important;
+}
+
+/* Story viewer */
+.story-viewer {
+  background: linear-gradient(160deg, #fff4df, #ffe5c8) !important;
+  border: 1px solid #e9c18c !important;
+}
+
+.story-progress-track {
+  background: rgba(150, 100, 55, .22) !important;
+}
+
+.story-progress-fill {
+  background: #b8793e !important;
+}
+
+.story-viewer-profile strong {
+  color: #593d2d !important;
+}
+
+.story-viewer-profile small {
+  color: #9a7456 !important;
+}
+
+.story-viewer-profile img,
+.story-viewer-profile > span {
+  border: 2px solid #f4c47f !important;
+}
+
+.story-viewer-actions button {
+  color: #765034 !important;
+}
+
+.story-view-count {
+  color: #765034 !important;
+}
+
+.story-viewer-menu {
+  background: #fff8eb !important;
+  border: 1px solid #e9c18c !important;
+}
+
+.story-viewer-menu button {
+  color: #68452f !important;
+}
+
+/* Media area */
+.story-viewer-media {
+  background: #fff0d9 !important;
+}
+
+/* Footer */
+.story-viewer-footer,
+.story-owner-actions {
+  background: #fff5e6 !important;
+  border-top: 1px solid #efd2a8 !important;
+}
+
+.story-viewer-footer form {
+  border-color: #dfb985 !important;
+}
+
+.story-viewer-footer input {
+  color: #593d2d !important;
+}
+
+.story-viewer-footer input::placeholder {
+  color: #ad8b6d !important;
+}
+
+.story-viewer-footer form button,
+.story-like-button,
+.story-owner-actions button {
+  color: #a76d3e !important;
+}
+
+.story-like-button.liked {
+  color: #e77b72 !important;
+}
+
+/* Camera and insights */
+.story-camera-overlay,
+.story-insights-overlay {
+  background: rgba(65, 43, 26, .45) !important;
+}
+
+.story-camera-panel,
+.story-insights-panel {
+  background: #fff6e9 !important;
+  border: 1px solid #eac18c !important;
+  color: #593d2d !important;
+}
+
+.story-camera-heading,
+.story-insights-heading h2 {
+  color: #593d2d !important;
+}
+
+.story-camera-heading button,
+.story-insights-heading button {
+  color: #80583b !important;
+}
+
+.story-camera-controls button {
+  background: linear-gradient(110deg, #f2b56f, #ffdb91) !important;
+  color: #593822 !important;
+}
+
+.story-insights-tabs button {
+  background: #fff0da !important;
+  color: #80583b !important;
+  border-color: #e8c69c !important;
+}
+
+.story-insights-tabs button.active {
+  background: linear-gradient(110deg, #f2b56f, #ffdb91) !important;
+  color: #593822 !important;
+}
+
+.story-person strong {
+  color: #593d2d !important;
+}
+
+.story-person small {
+  color: #a17d61 !important;
+}
+/* STORY CLOSE BUTTON — NO GREY BACKGROUND */
+.story-viewer-header button {
+  width: 38px !important;
+  height: 38px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.45) !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  color: #fffaf3 !important;
+  box-shadow: none !important;
+  cursor: pointer;
+}
+
+.story-viewer-header button:hover {
+  background: rgba(255, 250, 243, 0.15) !important;
+}
+/* HOME - ALWAYS VISIBLE ADD STORY BUTTON */
+.stories-section .story-item.add-story {
+  position: relative !important;
+  overflow: visible !important;
+}
+
+.stories-section .home-story-add-button {
+  position: absolute !important;
+  top: 43px !important;
+  right: 0 !important;
+  z-index: 20 !important;
+
+  width: 27px !important;
+  height: 27px !important;
+  min-width: 27px !important;
+  padding: 0 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  border: 2px solid #fffaf3 !important;
+  border-radius: 50% !important;
+
+  background: linear-gradient(135deg, #e9a36f, #d97875) !important;
+  color: #ffffff !important;
+
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  box-shadow: 0 3px 9px rgba(100, 50, 50, 0.2) !important;
+}
+
+.stories-section .home-story-add-button:hover {
+  transform: scale(1.1);
+}
+.story-viewer-footer {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 12px 14px !important;
+}
+
+.story-reply-form {
+  flex: 1 !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  border: 1px solid #e5bd91 !important;
+  border-radius: 25px !important;
+  background: rgba(255, 250, 243, 0.12) !important;
+  padding: 0 12px !important;
+}
+
+.story-reply-form input {
+  flex: 1 !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  color: #fff5e8 !important;
+  font-size: 14px !important;
+}
+
+.story-reply-form input::placeholder {
+  color: #e5c9b6 !important;
+}
+
+.story-reply-form button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  background: transparent !important;
+  color: #ffd09b !important;
+  cursor: pointer !important;
+}
+
+.story-reply-form button:disabled {
+  opacity: 0.4 !important;
+  cursor: not-allowed !important;
+}
+
+.story-viewer-footer > .story-like-button {
+  flex-shrink: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  color: #f4c18a !important;
+  cursor: pointer !important;
+}
+
+.story-viewer-footer > .story-like-button.liked {
+  color: #e9957d !important;
+}
+/* ===================================
+   HEYCHAM - FULL SCREEN STORY EDITOR
+=================================== */
+
+.story-editor-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: #080808;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 12px 16px 22px;
+}
+
+.story-editor-top {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.story-editor-top button,
+.story-editor-panel-heading button {
+  background: transparent;
+  color: white;
+  border: 0;
+  cursor: pointer;
+}
+
+.story-editor-stage {
+  position: relative;
+  flex: 1;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 54px 12px 0;
+}
+
+.story-editor-preview {
+  position: relative;
+  width: min(100%, 440px);
+  height: min(68vh, 720px);
+  min-height: 350px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #191919;
+  display: grid;
+  place-items: center;
+}
+
+.story-editor-preview img,
+.story-editor-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.story-editor-remove {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 35px;
+  height: 35px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,.55);
+  color: white;
+}
+
+.story-editor-tools {
+  position: absolute;
+  right: 0;
+  top: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.story-editor-tools button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  color: white;
+  cursor: pointer;
+  font-size: 10px;
+  min-width: 45px;
+}
+
+.story-editor-tools button.active {
+  color: #ffc77e;
+}
+
+.story-editor-panel {
+  flex-shrink: 0;
+  background: #211a1b;
+  border: 1px solid #554044;
+  border-radius: 18px;
+  padding: 14px;
+  margin: 8px 0;
+}
+
+.story-editor-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.story-filter-options {
+  display: flex;
+  gap: 13px;
+  overflow-x: auto;
+  padding: 5px 0 10px;
+}
+
+.story-filter-options button {
+  flex: 0 0 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: white;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 5px;
+}
+
+.story-filter-options button.selected {
+  border-color: #f2bc83;
+  background: rgba(242,188,131,.12);
+}
+
+.story-filter-options small {
+  white-space: nowrap;
+  font-size: 10px;
+}
+
+.story-filter-swatch,
+.story-effect-swatch {
+  width: 58px;
+  height: 58px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.story-effect-swatch {
+  background: linear-gradient(135deg, #e9b5a4, #b77b91);
+  color: white;
+}
+
+.story-editor-text-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  background: #34282b;
+  color: white;
+  border: 1px solid #8f6871;
+}
+
+.story-sticker-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.story-sticker-options button {
+  font-size: 25px;
+  background: #382a30;
+  border: 0;
+  border-radius: 12px;
+  padding: 8px;
+}
+
+.story-editor-coming {
+  color: #d6b7ae;
+  font-size: 13px;
+}
+
+.story-editor-overlay-text {
+  position: absolute;
+  top: 48%;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  color: white;
+  font-size: 25px;
+  font-weight: 700;
+  text-shadow: 0 2px 8px #000;
+  pointer-events: none;
+}
+
+.story-editor-bottom {
+  flex-shrink: 0;
+  padding-top: 10px;
+}
+
+.story-editor-bottom textarea {
+  width: 100%;
+  min-height: 48px;
+  max-height: 100px;
+  resize: vertical;
+  border: 1px solid #554044;
+  border-radius: 13px;
+  padding: 12px;
+  background: #211a1b;
+  color: white;
+}
+
+.story-editor-share-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.story-editor-share-row select {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #554044;
+  border-radius: 25px;
+  padding: 12px;
+  background: #211a1b;
+  color: white;
+}
+
+.story-editor-share-row button {
+  flex: 1.2;
+  border: 0;
+  border-radius: 25px;
+  padding: 12px;
+  background: linear-gradient(110deg, #d98b78, #f4c17e);
+  color: #291c20;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.story-editor-empty {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.story-editor-empty button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 15px;
+  background: #211a1b;
+  border: 1px solid #554044;
+  border-radius: 18px;
+  color: white;
+}
+
+@media (max-width: 480px) {
+  .story-editor-screen {
+    padding: 8px 12px 18px;
+  }
+
+  .story-editor-stage {
+    padding-right: 48px;
+  }
+
+  .story-editor-preview {
+    height: min(65vh, 650px);
+    min-height: 320px;
+  }
+
+  .story-editor-tools {
+    gap: 11px;
+  }
+}
+/* =================================
+   HEYCHAM STORY CREATIVE EDITOR
+================================= */
+
+.story-editor-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  background: #100d12 !important;
+  color: #fff8f1 !important;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 12px 18px 22px;
+}
+
+.story-editor-top {
+  height: 55px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.story-editor-top button {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #29232b;
+  color: white;
+  display: grid;
+  place-items: center;
+}
+
+.story-editor-top span {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.story-editor-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  min-height: 380px;
+  padding: 12px 58px 12px 0;
+}
+
+.story-editor-preview {
+  position: relative;
+  width: min(100%, 390px);
+  height: min(66vh, 680px);
+  min-height: 380px;
+  overflow: hidden;
+  border-radius: 19px;
+  background: #29232b;
+  box-shadow: 0 12px 45px rgba(0,0,0,.4);
+}
+
+.story-editor-preview img,
+.story-editor-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #171319;
+}
+
+.story-editor-remove {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0,0,0,.55);
+  color: white;
+}
+
+.story-editor-tools {
+  position: absolute;
+  right: 0;
+  top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.story-editor-tools button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  width: 55px;
+  border: 0;
+  background: transparent;
+  color: #fff7f0;
+  font-size: 10px;
+}
+
+.story-editor-tools button.active {
+  color: #ffbd91;
+}
+
+.story-editor-panel {
+  background: #29212b;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 18px;
+  padding: 14px;
+  margin: 8px 0;
+}
+
+.story-editor-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.story-editor-panel-heading button {
+  background: transparent;
+  color: white;
+  border: 0;
+}
+
+.story-filter-options {
+  display: flex;
+  gap: 13px;
+  overflow-x: auto;
+  padding: 5px 2px 12px;
+}
+
+.story-filter-options button {
+  flex: 0 0 75px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #fff4ed;
+  padding: 7px 4px;
+}
+
+.story-filter-options button.selected {
+  border-color: #f4b58d;
+  background: rgba(244,181,141,.12);
+}
+
+.story-filter-swatch,
+.story-effect-swatch {
+  width: 57px;
+  height: 57px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg,#eab68e,#a86b83);
+}
+
+.story-filter-options small {
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.story-editor-text-input {
+  width: 100%;
+  padding: 13px;
+  background: #171319;
+  color: white;
+  border: 1px solid #8e6477;
+  border-radius: 10px;
+  outline: none;
+}
+
+.story-sticker-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.story-sticker-options button {
+  font-size: 25px;
+  background: #40313e;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.story-editor-overlay-text {
+  position: absolute;
+  top: 45%;
+  left: 10%;
+  width: 80%;
+  text-align: center;
+  color: white;
+  font-size: 27px;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0,0,0,.7);
+  overflow-wrap: anywhere;
+}
+
+.story-editor-bottom {
+  flex-shrink: 0;
+  padding-top: 10px;
+}
+
+.story-editor-bottom textarea {
+  width: 100%;
+  min-height: 65px;
+  resize: vertical;
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: 13px;
+  background: #29232b;
+  color: white;
+  padding: 13px;
+}
+
+.story-editor-share-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.story-editor-share-row select {
+  flex: 1;
+  min-width: 0;
+  background: #29232b;
+  color: white;
+  border: 1px solid #795b6d;
+  border-radius: 25px;
+  padding: 12px;
+}
+
+.story-editor-share-row button {
+  border: 0;
+  border-radius: 25px;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(110deg,#c87980,#e9957d,#f4c18a);
+  color: #291b25;
+  font-weight: 700;
+}
+
+.story-editor-empty {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+
+.story-editor-empty button {
+  width: 145px;
+  height: 145px;
+  border: 1px solid #a8798e;
+  border-radius: 20px;
+  background: #29212b;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+/* ==========================================
+   HEYCHAM STORY EDITOR — RESPONSIVE REDESIGN
+========================================== */
+
+.story-editor-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  background: #211820;
+  color: #fff2e8;
+  box-sizing: border-box;
+}
+
+.story-editor-screen * {
+  box-sizing: border-box;
+}
+
+.story-editor-top {
+  flex: 0 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.story-editor-top button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #49313b;
+  color: #ffcfaa;
+  display: grid;
+  place-items: center;
+}
+
+.story-editor-top span {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.story-editor-stage {
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 48px;
+  gap: 8px;
+}
+
+.story-editor-preview {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #392b30;
+  display: grid;
+  place-items: center;
+}
+
+.story-editor-preview img,
+.story-editor-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.story-editor-remove {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20, 14, 18, .75);
+  color: white;
+  display: grid;
+  place-items: center;
+}
+
+.story-editor-overlay-text {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 45%;
+  text-align: center;
+  color: white;
+  font-size: 25px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 8px #000;
+}
+
+.story-editor-tools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 4px;
+}
+
+.story-editor-tools button {
+  width: 46px;
+  min-height: 43px;
+  padding: 4px 1px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: #fff0e5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.story-editor-tools button span {
+  font-size: 9px;
+}
+
+.story-editor-tools button.active {
+  background: #754653;
+  color: #ffd18e;
+}
+
+.story-editor-panel {
+  flex: 0 0 auto;
+  width: 100%;
+  max-height: 145px;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid rgba(255, 205, 160, .18);
+  border-radius: 16px;
+  background: #392a32;
+}
+
+.story-editor-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+
+.story-editor-panel-heading button {
+  border: 0;
+  background: transparent;
+  color: #ffd0ad;
+}
+
+.story-filter-options {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 3px 2px 8px;
+  scrollbar-width: thin;
+}
+
+.story-filter-options button {
+  flex: 0 0 64px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 5px;
+  background: transparent;
+  color: #fff0e5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.story-filter-options button.selected {
+  border-color: #ffc68d;
+  background: rgba(255, 190, 130, .12);
+}
+
+.story-filter-swatch,
+.story-effect-swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #e8b68e, #9e6575);
+  color: white;
+}
+
+.story-filter-options small {
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.story-editor-text-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #9d6d72;
+  border-radius: 12px;
+  background: #241a21;
+  color: white;
+  outline: none;
+}
+
+.story-sticker-options {
+  display: flex;
+  justify-content: space-around;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.story-sticker-options button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: #57404a;
+  font-size: 21px;
+}
+
+.story-editor-coming {
+  margin: 5px;
+  font-size: 11px;
+  color: #e8c4b7;
+}
+
+.story-editor-bottom {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-bottom: max(5px, env(safe-area-inset-bottom));
+}
+
+.story-editor-bottom textarea {
+  width: 100%;
+  min-height: 55px;
+  max-height: 75px;
+  resize: none;
+  padding: 12px;
+  border: 1px solid rgba(255, 203, 160, .3);
+  border-radius: 13px;
+  background: #392a32;
+  color: white;
+  outline: none;
+  font: inherit;
+  font-size: 13px;
+}
+
+.story-editor-share-row {
+  display: grid;
+  grid-template-columns: minmax(105px, .8fr) minmax(0, 1.2fr);
+  gap: 9px;
+}
+
+.story-editor-share-row select {
+  min-width: 0;
+  padding: 12px 8px;
+  border: 1px solid #9e6b70;
+  border-radius: 25px;
+  background: #392a32;
+  color: #fff0e5;
+  font-size: 12px;
+}
+
+.story-editor-share-row button {
+  min-width: 0;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 25px;
+  background: linear-gradient(110deg, #e99a83, #f5c77f);
+  color: #34212a;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.story-editor-share-row button:disabled {
+  opacity: .6;
+}
+
+.story-editor-empty {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.story-editor-empty button {
+  min-height: 145px;
+  border: 1px solid rgba(255, 205, 160, .3);
+  border-radius: 18px;
+  background: #392a32;
+  color: #ffd0ad;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Small screens */
+@media (max-width: 600px) {
+  .story-editor-screen {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .story-editor-stage {
+    grid-template-columns: minmax(0, 1fr) 43px;
+    gap: 5px;
+  }
+
+  .story-editor-preview {
+    border-radius: 16px;
+  }
+
+  .story-editor-tools button {
+    width: 42px;
+    min-height: 40px;
+  }
+
+  .story-editor-tools button span {
+    font-size: 8px;
+  }
+
+  .story-editor-panel {
+    max-height: 125px;
+  }
+
+  .story-filter-swatch,
+  .story-effect-swatch {
+    width: 43px;
+    height: 43px;
+  }
+}
+/* =========================================
+   HEYCHAM STORY EDITOR - SUNLIGHT ECLIPSE
+========================================= */
+
+.story-editor-screen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  width: 100% !important;
+  height: 100dvh !important;
+  min-height: 100dvh !important;
+  padding: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  gap: 8px !important;
+  background: #fff8ed !important;
+  color: #59443b !important;
+}
+
+.story-editor-top {
+  height: 46px !important;
+  flex-shrink: 0 !important;
+}
+
+.story-editor-top button {
+  width: 39px !important;
+  height: 39px !important;
+  border-radius: 50% !important;
+  background: #f4dfc5 !important;
+  color: #775344 !important;
+}
+
+.story-editor-top span {
+  color: #74503e !important;
+  font-weight: 800 !important;
+}
+
+/* FULL SCREEN PHOTO CANVAS */
+
+.story-editor-stage {
+  position: relative !important;
+  flex: 1 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+}
+
+.story-editor-preview {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  border-radius: 18px !important;
+  overflow: hidden !important;
+  background: #fff1dd !important;
+  box-shadow: none !important;
+}
+
+.story-editor-preview img,
+.story-editor-preview video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  background: transparent !important;
+  display: block !important;
+}
+
+/* FLOATING TOOLBAR */
+
+.story-editor-tools {
+  position: absolute !important;
+  top: 12px !important;
+  right: 10px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 13px !important;
+  z-index: 10 !important;
+}
+
+.story-editor-tools button {
+  width: 43px !important;
+  min-width: 43px !important;
+  min-height: 40px !important;
+  padding: 3px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: white !important;
+  text-shadow: 0 1px 5px #0009 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 3px !important;
+}
+
+.story-editor-tools button.active {
+  color: #ffe1a9 !important;
+  background: transparent !important;
+}
+
+.story-editor-tools button span {
+  font-size: 9px !important;
+}
+
+/* FLOATING EDITING TOOLS */
+
+.story-floating-editor {
+  position: absolute !important;
+  z-index: 20 !important;
+  left: 12px !important;
+  right: 58px !important;
+  bottom: 16px !important;
+  padding: 10px !important;
+  border: none !important;
+  border-radius: 14px !important;
+  background: rgba(255, 248, 237, .92) !important;
+  color: #60483c !important;
+  box-shadow: 0 5px 25px #38231930 !important;
+  backdrop-filter: blur(12px) !important;
+}
+
+.story-text-editor {
+  display: flex !important;
+  gap: 8px !important;
+}
+
+.story-text-editor input {
+  flex: 1 !important;
+  min-width: 0 !important;
+  border: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  color: #60483c !important;
+  font-size: 15px !important;
+}
+
+.story-floating-editor button {
+  border: 0 !important;
+  background: transparent !important;
+  color: #9c654e !important;
+  cursor: pointer !important;
+}
+
+.story-sticker-editor {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 12px !important;
+}
+
+.story-sticker-editor button {
+  font-size: 26px !important;
+  padding: 5px !important;
+}
+
+/* FILTERS AND EFFECTS */
+
+.story-filter-editor {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+}
+
+.story-filter-editor button {
+  flex: 0 0 auto !important;
+  padding: 9px 12px !important;
+  border: 1px solid #e5c6a2 !important;
+  border-radius: 22px !important;
+  background: #fffaf2 !important;
+  color: #765443 !important;
+  font-size: 11px !important;
+}
+
+.story-filter-editor button.selected {
+  background: #f4d5a9 !important;
+  border-color: #c99561 !important;
+}
+
+.story-filter-editor .story-tool-done {
+  background: #dba976 !important;
+  color: white !important;
+}
+
+/* BOTTOM CAPTION AND SHARE */
+
+.story-editor-bottom {
+  flex-shrink: 0 !important;
+  padding: 0 2px max(5px, env(safe-area-inset-bottom)) !important;
+}
+
+.story-editor-bottom textarea {
+  min-height: 48px !important;
+  max-height: 65px !important;
+  border: 1px solid #e9d2b8 !important;
+  border-radius: 13px !important;
+  background: #fffdf8 !important;
+  color: #654c3d !important;
+}
+
+.story-editor-share-row select {
+  background: #fffdf8 !important;
+  color: #77513e !important;
+  border-color: #e5c7a6 !important;
+}
+
+.story-editor-share-row button {
+  background: linear-gradient(110deg, #edb49b, #f3d28f) !important;
+  color: #614432 !important;
+}
+
+/* MUSIC SCREEN */
+
+.story-music-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #fff8ed;
+}
+
+.story-music-header {
+  height: 55px;
+  padding: 0 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #efdfcb;
+}
+
+.story-music-header h2 {
+  font-size: 17px;
+  color: #74503e;
+}
+
+.story-music-header button {
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: #f4dfc5;
+  color: #775344;
+}
+
+.story-music-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  text-align: center;
+  color: #9b745a;
+}
+
+.story-music-empty h3 {
+  color: #74503e;
+  margin: 18px 0 7px;
+}
+
+.story-music-empty p {
+  max-width: 260px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #a78a76;
+}
+
+.story-music-empty button {
+  margin-top: 20px;
+  padding: 12px 23px;
+  border: 0;
+  border-radius: 25px;
+  background: linear-gradient(110deg, #edb49b, #f3d28f);
+  color: #614432;
+  font-weight: 700;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .story-editor-screen {
+    padding: 8px !important;
+  }
+
+  .story-editor-preview {
+    border-radius: 15px !important;
+  }
+
+  .story-editor-tools {
+    right: 7px !important;
+    top: 12px !important;
+    gap: 11px !important;
+  }
+
+  .story-editor-tools button {
+    width: 40px !important;
+    min-width: 40px !important;
+  }
+}
+/* HEYCHAM STORY FULL PHOTO + LAYOUT */
+
+.story-editor-stage {
+  flex: 1 !important;
+  min-height: 0 !important;
+  width: 100% !important;
+  position: relative !important;
+  display: flex !important;
+}
+
+.story-editor-preview {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  overflow: hidden !important;
+  background: #fff8ed !important;
+}
+
+.story-editor-preview img,
+.story-editor-preview video {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  background: transparent !important;
+}
+
+.story-editor-bottom textarea {
+  display: none !important;
+}
+
+.story-editor-bottom {
+  padding: 5px 0 max(8px, env(safe-area-inset-bottom)) !important;
+  background: #fff8ed !important;
+}
+
+.story-editor-share-row {
+  margin: 0 !important;
+}
+
+/* =====================================
+   HEYCHAM - MOCHA CHAMPION STORY EDITOR
+===================================== */
+
+.story-editor-screen {
+  background: #100d0e !important;
+  color: #f7eee8 !important;
+}
+
+.story-editor-top button {
+  background: #302326 !important;
+  color: #f4d5c3 !important;
+}
+
+.story-editor-top span {
+  color: #f5e8df !important;
+}
+
+.story-editor-stage,
+.story-editor-preview {
+  background: #100d0e !important;
+}
+
+.story-editor-preview {
+  border: 1px solid #493438 !important;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35) !important;
+}
+
+.story-editor-preview img,
+.story-editor-preview video {
+  object-fit: contain !important;
+  background: #100d0e !important;
+}
+
+.story-editor-tools button {
+  color: #f5e8df !important;
+}
+
+.story-editor-tools button.active {
+  color: #d9a58e !important;
+}
+
+.story-editor-bottom {
+  background: #100d0e !important;
+}
+
+.story-editor-share-row select {
+  background: #302326 !important;
+  color: #f5e8df !important;
+  border-color: #63464a !important;
+}
+
+.story-editor-share-row button {
+  background: linear-gradient(110deg, #b98270, #d9ad82) !important;
+  color: #211516 !important;
+}
+.story-editor-preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.story-draggable-element {
+  position: absolute;
+  z-index: 5;
+  max-width: 85%;
+  padding: 7px 12px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  white-space: pre-wrap;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
+}
+
+.story-element-sticker {
+  font-size: 38px;
+  padding: 4px;
+}
+
+.story-element-mention {
+  color: #fff;
+  background: rgba(65, 35, 60, .8);
+  border-radius: 20px;
+  font-size: 15px;
+  padding: 8px 14px;
+}
+
+.story-mention-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.story-mention-editor input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+}
+
+.story-mention-editor button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.story-mention-editor img,
+.story-mention-editor button span {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+/* =================================
+   HEYCHAM STORY VIEWER - BLACK THEME
+================================= */
+
+.story-viewer {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+.story-viewer-overlay {
+  background: rgba(0, 0, 0, 0.96) !important;
+}
+
+.story-viewer-header {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+.story-viewer-header strong,
+.story-viewer-header small {
+  color: #fff !important;
+}
+
+.story-viewer-header button {
+  color: #fff !important;
+}
+
+.story-viewer-media {
+  position: relative !important;
+  background: #000 !important;
+  overflow: hidden;
+}
+
+.story-viewer-media > img,
+.story-viewer-media > video {
+  background: #000 !important;
+  object-fit: contain !important;
+}
+
+.story-viewer-caption {
+  color: #fff !important;
+  z-index: 12;
+}
+
+.story-owner-actions,
+.story-viewer-footer {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+.story-owner-actions button,
+.story-viewer-footer button {
+  color: #fff !important;
+}
+
+/* Story text, stickers and mentions */
+
+.story-viewer-media .story-draggable-element {
+  position: absolute;
+  max-width: 85%;
+  color: #fff;
+  font-size: 21px;
+  font-weight: 700;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.story-viewer-media .story-element-sticker {
+  font-size: 42px;
+  text-shadow: none;
+}
+
+.story-viewer-media .story-element-mention {
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 20px;
+  padding: 7px 13px;
+  font-size: 15px;
+}
+
+/* =====================================
+   HEYCHAM — CLOSE FRIENDS STORY VIEWER
+===================================== */
+
+.story-viewer-profile small {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Close Friends badge */
+.story-viewer-profile small:has(+ .close-friends-badge) {
+  color: #36c879 !important;
+}
+
+.story-viewer-profile small.close-friends-badge {
+  color: #36c879 !important;
+  font-weight: 700;
+}
+
+/* Story progress timeline */
+.story-progress-list {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 5px;
+  z-index: 20;
+}
+
+.story-progress-track {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.story-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #ffffff;
+  transition: width 50ms linear;
+}
+
+/* Close Friends label */
+.story-viewer-profile small {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.story-viewer-profile small.close-friends-badge {
+  color: #36d477 !important;
+}
+
+/* MOBILE STORY PREVIEW - SHOW FULL IMAGE */
+@media (max-width: 600px) {
+  .story-editor-screen {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    padding: 8px 12px !important;
+    overflow-y: auto !important;
+  }
+
+  .story-editor-stage {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    padding: 8px 48px 8px 0 !important;
+  }
+
+  .story-editor-preview {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+  }
+
+  .story-editor-preview img,
+  .story-editor-preview video {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important;
+  }
+}
+
+/* HEYCHAM - INSTAGRAM STYLE STORY HEADER */
+
+.story-viewer {
+  position: relative !important;
+  background: #000 !important;
+}
+
+.story-progress-list {
+  position: absolute !important;
+  top: 10px !important;
+  left: 12px !important;
+  right: 12px !important;
+  z-index: 20 !important;
+  display: flex !important;
+  gap: 4px !important;
+}
+
+.story-progress-track {
+  height: 3px !important;
+  background: rgba(255, 255, 255, 0.4) !important;
+  border-radius: 10px !important;
+}
+
+.story-progress-fill {
+  background: #fff !important;
+}
+
+.story-viewer-header {
+  position: absolute !important;
+  top: 22px !important;
+  left: 12px !important;
+  right: 12px !important;
+  z-index: 19 !important;
+
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+
+  padding: 10px 4px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.story-viewer-profile {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.story-viewer-profile img,
+.story-viewer-profile > span {
+  width: 36px !important;
+  height: 36px !important;
+  border: 1.5px solid #fff !important;
+}
+
+.story-viewer-profile strong {
+  color: #fff !important;
+  font-size: 14px !important;
+  text-shadow: 0 1px 5px #000 !important;
+}
+
+.story-viewer-profile small {
+  display: block !important;
+  color: rgba(255,255,255,.8) !important;
+  font-size: 11px !important;
+}
+
+.story-viewer-header button {
+  width: 38px !important;
+  height: 38px !important;
+  border: none !important;
+  background: transparent !important;
+  color: white !important;
+}
+
+.story-viewer-media {
+  flex: 1 !important;
+  min-height: 0 !important;
+  background: #000 !important;
+}
+
+.story-viewer-media > video,
+.story-viewer-media > img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}

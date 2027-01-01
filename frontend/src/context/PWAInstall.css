@@ -1,0 +1,160 @@
+.pwa-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(28, 20, 17, 0.68);
+  backdrop-filter: blur(9px);
+}
+
+.pwa-modal {
+  position: relative;
+  width: 100%;
+  max-width: 410px;
+  padding: 36px 30px 27px;
+  text-align: center;
+  border-radius: 25px;
+  color: #38271f;
+  background: linear-gradient(145deg, #fffaf4, #f1e1d1);
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+  animation: pwaAppear 0.3s ease;
+}
+
+@keyframes pwaAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pwa-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #ead9ca;
+  color: #50382d;
+  cursor: pointer;
+}
+
+.pwa-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 20px;
+  border-radius: 24px;
+  color: #fff8ef;
+  background: linear-gradient(135deg, #795747, #bd9475);
+  box-shadow: 0 10px 25px rgba(105, 72, 53, 0.22);
+}
+
+.pwa-eyebrow {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #9b745b;
+}
+
+.pwa-modal h2 {
+  margin: 12px 0;
+  font-size: 25px;
+  line-height: 1.25;
+  color: #493126;
+}
+
+.pwa-description {
+  margin: 0 auto 25px;
+  max-width: 310px;
+  color: #806b5e;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pwa-install-primary {
+  width: 100%;
+  min-height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: none;
+  border-radius: 13px;
+  color: white;
+  background: linear-gradient(135deg, #76513e, #a77b5e);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pwa-install-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pwa-later {
+  margin-top: 16px;
+  border: none;
+  background: transparent;
+  color: #826a5a;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pwa-footer {
+  display: block;
+  margin-top: 22px;
+  color: #a58b7b;
+  font-size: 10px;
+}
+
+.pwa-unavailable {
+  margin: 12px 0;
+  color: #8a5b43;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.pwa-ios-guide {
+  display: grid;
+  gap: 13px;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.pwa-ios-guide div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.65);
+  color: #624838;
+  font-size: 13px;
+}
+
+.pwa-ios-guide svg {
+  flex-shrink: 0;
+  color: #916b50;
+}
+
+@media (max-width: 480px) {
+  .pwa-modal {
+    padding: 32px 22px 24px;
+  }
+
+  .pwa-modal h2 {
+    font-size: 23px;
+  }
+}

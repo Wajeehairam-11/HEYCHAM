@@ -1,0 +1,230 @@
+/* HOME FRIENDS MOODS */
+
+.home-moods-section {
+  margin: 30px 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.home-moods-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.home-moods-eyebrow {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #c27c79;
+  margin-bottom: 7px;
+}
+
+.home-moods-heading h2 {
+  font-size: 23px;
+  font-weight: 750;
+  margin: 0;
+}
+
+.home-moods-heading p {
+  font-size: 13px;
+  color: var(--text-secondary, #888);
+  margin: 6px 0 0;
+}
+
+.home-moods-view {
+  border: none;
+  background: rgba(194, 124, 121, 0.12);
+  color: #c27c79;
+  padding: 10px 17px;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.home-moods-list {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 2px 15px;
+  scrollbar-width: thin;
+}
+
+.home-mood-card {
+  flex: 0 0 245px;
+  min-width: 0;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(194, 124, 121, 0.17);
+  background: var(--card-bg, #fff);
+  box-shadow: 0 5px 20px rgba(50, 30, 30, 0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-mood-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 25px rgba(50, 30, 30, 0.08);
+}
+
+.home-mood-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-mood-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.home-mood-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1d9d7;
+  color: #8d5555;
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.home-mood-identity {
+  min-width: 0;
+}
+
+.home-mood-identity h3 {
+  font-size: 13px;
+  margin: 0;
+  font-weight: 750;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.home-mood-identity span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary, #999);
+  margin-top: 3px;
+}
+
+.home-mood-content {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 20px;
+  min-height: 55px;
+}
+
+.home-mood-emoji {
+  font-size: 35px;
+  flex-shrink: 0;
+}
+
+.home-mood-content strong {
+  font-size: 16px;
+}
+
+.home-mood-content p {
+  font-size: 12px;
+  color: var(--text-secondary, #888);
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.home-mood-expiry {
+  margin-top: 17px;
+  font-size: 10px;
+  color: var(--text-secondary, #999);
+}
+
+.home-moods-empty {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  border: 1px dashed rgba(194, 124, 121, 0.3);
+  border-radius: 18px;
+  background: rgba(194, 124, 121, 0.04);
+  color: var(--text-secondary, #888);
+  font-size: 13px;
+}
+
+.home-moods-empty-emoji {
+  font-size: 30px;
+}
+
+.home-moods-empty h3 {
+  color: var(--text-primary, #444);
+  font-size: 14px;
+  margin: 0 0 5px;
+}
+
+.home-moods-empty p {
+  margin: 0;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .home-moods-heading h2 {
+    font-size: 20px;
+  }
+
+  .home-mood-card {
+    flex-basis: 220px;
+  }
+}
+
+/* FRIENDS MOODS — DARK GLASS */
+
+html[data-theme="dark"] .home-mood-card {
+  background: rgba(28, 28, 30, 0.55) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .home-moods-empty {
+  background: rgba(28, 28, 30, 0.4) !important;
+  color: #a8a8a8 !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+html[data-theme="dark"] .home-moods-empty h3,
+html[data-theme="dark"] .home-mood-identity h3,
+html[data-theme="dark"] .home-mood-content strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .home-moods-view {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #ffffff !important;
+}
+
+/* HEYCHAM — CLOSE FRIENDS STORY RING */
+
+.home-story-close-friends {
+  background: conic-gradient(
+    #25c76f,
+    #8ee6ae,
+    #19a85a,
+    #25c76f
+  ) !important;
+
+  padding: 3px !important;
+  border-radius: 50%;
+}
+
+.home-story-close-friends img,
+.home-story-close-friends span {
+  border: 3px solid var(--home-bg, #fff) !important;
+  border-radius: 50%;
+}

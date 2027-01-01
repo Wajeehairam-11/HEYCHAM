@@ -1,0 +1,1777 @@
+/* ==========================================
+   HEYCHAM — GLOBAL BASE
+   Champagne × Mocha
+========================================== */
+
+:root {
+  --champagne: #E8D8C3;
+  --mocha: #765747;
+  --mocha-dark: #604435;
+
+  --app-bg: #FAF6F1;
+  --surface: #FFFFFF;
+  --surface-soft: #F4ECE3;
+
+  --text-primary: #49382F;
+  --text-secondary: #947F70;
+  --text-muted: #A58D7C;
+  --text-light: #FFFFFF;
+
+  --border: #E9DED2;
+  --border-strong: #D8C5B2;
+
+  --primary: #765747;
+  --primary-hover: #604435;
+  --primary-soft: #E8D8C3;
+
+  --bg-main: #FAF6F1;
+  --bg-soft: #F4ECE3;
+  --bg-card: #FFFFFF;
+  --bg-input: #F4ECE3;
+
+  --shadow: 0 4px 20px rgba(73, 56, 47, 0.06);
+  --shadow-sm: 0 3px 12px rgba(73, 56, 47, 0.08);
+  --shadow-md: 0 8px 25px rgba(73, 56, 47, 0.12);
+
+  --font-main: Inter, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  font-family: var(--font-main);
+  color: var(--text-primary);
+  background: var(--app-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: light;
+}
+
+/* GLOBAL RESET */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+
+  font-family: var(--font-main);
+  font-size: 14px;
+  line-height: 1.5;
+
+  color: var(--text-primary);
+  background: var(--app-bg);
+
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0;
+  padding: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  text-align: left;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin-top: 0;
+}
+
+::selection {
+  background: var(--champagne);
+  color: var(--mocha-dark);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D8C5B2;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--mocha);
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  body {
+    font-size: 14px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    max-width: 100%;
+    min-height: 100%;
+  }
+
+  body {
+    font-size: 13px;
+  }
+
+  img,
+  video {
+    max-width: 100%;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  body {
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   GLOBAL DARK MODE
+========================================== */
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --champagne: #49353D;
+  --mocha: #D6A58F;
+  --mocha-dark: #EDC2AD;
+
+  --app-bg: #211A1E;
+  --surface: #30252B;
+  --surface-soft: #3B2D34;
+
+  --text-primary: #F3E8DF;
+  --text-secondary: #C1A99B;
+  --text-muted: #B29C91;
+  --text-light: #FFFFFF;
+
+  --border: #493840;
+  --border-strong: #604653;
+
+  --primary: #D6A58F;
+  --primary-hover: #EDC2AD;
+  --primary-soft: #49353D;
+
+  --bg-main: #211A1E;
+  --bg-soft: #30252B;
+  --bg-card: #30252B;
+  --bg-input: #3B2D34;
+
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0 3px 12px rgba(0, 0, 0, 0.18);
+  --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.24);
+
+  background: var(--app-bg);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root {
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] strong {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background: var(--bg-input);
+  color: var(--text-primary);
+  border-color: var(--border);
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--text-muted);
+}
+
+html[data-theme="dark"] ::selection {
+  background: #76505E;
+  color: #FFF3EB;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #59434D;
+}
+
+html[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #A77B6C;
+}
+
+/* DARK MODE — COMMON APP SURFACES */
+
+html[data-theme="dark"] .hey-layout,
+html[data-theme="dark"] .layout-main,
+html[data-theme="dark"] .layout-content {
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+/* CHAT */
+
+html[data-theme="dark"] .chats-page,
+html[data-theme="dark"] .chats-sidebar,
+html[data-theme="dark"] .chat-main {
+  background: #211A1E !important;
+  color: #F3E8DF !important;
+  border-color: #493840 !important;
+}
+
+html[data-theme="dark"] .chats-sidebar-header,
+html[data-theme="dark"] .conversation-list,
+html[data-theme="dark"] .conversation-item,
+html[data-theme="dark"] .chat-empty-small,
+html[data-theme="dark"] .chats-search-box {
+  background: #30252B !important;
+  color: #F3E8DF !important;
+  border-color: #493840 !important;
+}
+
+html[data-theme="dark"] .chats-page h1,
+html[data-theme="dark"] .chats-page h2,
+html[data-theme="dark"] .chats-page h3,
+html[data-theme="dark"] .chats-page strong,
+html[data-theme="dark"] .chat-main h2,
+html[data-theme="dark"] .chat-main h3 {
+  color: #F3E8DF !important;
+}
+
+html[data-theme="dark"] .chats-page p,
+html[data-theme="dark"] .chats-page span,
+html[data-theme="dark"] .chats-page small {
+  color: #C1A99B;
+}
+
+/* SETTINGS */
+
+html[data-theme="dark"] .settings-page,
+html[data-theme="dark"] .settings-content,
+html[data-theme="dark"] .settings-section,
+html[data-theme="dark"] .settings-options {
+  background: #211A1E !important;
+  color: #F3E8DF !important;
+}
+
+html[data-theme="dark"] .settings-option,
+html[data-theme="dark"] .settings-back-btn,
+html[data-theme="dark"] .password-modal,
+html[data-theme="dark"] .password-form,
+html[data-theme="dark"] .password-modal-header {
+  background: #30252B !important;
+  color: #F3E8DF !important;
+  border-color: #493840 !important;
+}
+
+html[data-theme="dark"] .password-modal h2,
+html[data-theme="dark"] .password-modal h3,
+html[data-theme="dark"] .password-modal strong,
+html[data-theme="dark"] .settings-page h1,
+html[data-theme="dark"] .settings-page h2,
+html[data-theme="dark"] .settings-page h3 {
+  color: #F3E8DF !important;
+}
+
+html[data-theme="dark"] .password-modal p,
+html[data-theme="dark"] .password-modal small,
+html[data-theme="dark"] .password-modal label {
+  color: #C1A99B !important;
+}
+
+html[data-theme="dark"] .password-modal input,
+html[data-theme="dark"] .password-modal textarea,
+html[data-theme="dark"] .password-modal select {
+  background: #3B2D34 !important;
+  color: #F3E8DF !important;
+  border-color: #604653 !important;
+}
+
+html[data-theme="dark"] .password-modal-overlay {
+  background: rgba(0, 0, 0, 0.72) !important;
+}
+
+
+
+
+
+
+
+
+/* ==================================================
+   HEYCHAM — PURE BLACK & WHITE DARK APPEARANCE
+   Champagne × Mocha Light Theme remains unchanged.
+================================================== */
+
+/* HEYCHAM — INSTAGRAM + SNAPCHAT INSPIRED DARK THEME */
+
+html[data-theme="dark"] {
+  --bg-main: #000000;
+  --bg-soft: #121212;
+  --bg-card: #121212;
+  --bg-input: #262626;
+
+  --text-primary: #ffffff;
+  --text-secondary: #a8a8a8;
+  --text-muted: #737373;
+
+  --border: #303030;
+  --border-strong: #454545;
+
+  --primary: #ffffff;
+  --primary-hover: #e6e6e6;
+  --primary-soft: #262626;
+  --bg-hover: #1c1c1c;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 25px rgba(0, 0, 0, 0.45);
+
+  color-scheme: dark;
+}
+
+/* GLOBAL BACKGROUNDS */
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root,
+html[data-theme="dark"] main,
+html[data-theme="dark"] .hey-layout,
+html[data-theme="dark"] .layout-main,
+html[data-theme="dark"] .layout-content,
+html[data-theme="dark"] .app-container,
+html[data-theme="dark"] .main-content,
+html[data-theme="dark"] .home-page-content,
+html[data-theme="dark"] .home-page,
+html[data-theme="dark"] .chats-page,
+html[data-theme="dark"] .chats-layout,
+html[data-theme="dark"] .chats-sidebar,
+html[data-theme="dark"] .chat-main,
+html[data-theme="dark"] .pulse-page,
+html[data-theme="dark"] .pulse-container,
+html[data-theme="dark"] .discover-page,
+html[data-theme="dark"] .profile-page,
+html[data-theme="dark"] .public-profile-page,
+html[data-theme="dark"] .settings-page,
+html[data-theme="dark"] .settings-content,
+html[data-theme="dark"] .games-page,
+html[data-theme="dark"] .play-zone-page,
+html[data-theme="dark"] .vibe-page,
+html[data-theme="dark"] .stories-page,
+html[data-theme="dark"] .streaks-page,
+html[data-theme="dark"] .auth-page {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+}
+
+/* CARDS AND PANELS */
+
+html[data-theme="dark"] :is(
+  [class*="card"],
+  [class*="panel"],
+  [class*="modal"],
+  [class*="section"],
+  [class*="container"],
+  [class*="options"],
+  [class*="tab-content"],
+  [class*="dropdown"],
+  [class*="popup"],
+  [class*="menu"]
+) {
+  background-color: #111111 !important;
+  border-color: #292929 !important;
+  color: #FFFFFF !important;
+}
+
+/* INPUTS */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select,
+html[data-theme="dark"] [contenteditable="true"] {
+  background: #1A1A1A !important;
+  color: #FFFFFF !important;
+  border-color: #333333 !important;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #999999 !important;
+}
+
+/* TEXT */
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] label {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] small,
+html[data-theme="dark"] span {
+  color: inherit;
+}
+
+/* BUTTONS */
+
+html[data-theme="dark"] button {
+  border-color: #333333;
+}
+
+html[data-theme="dark"] button:not(.mobile-active):not(.active) {
+  color: #FFFFFF;
+}
+
+/* NAVIGATION */
+
+html[data-theme="dark"] .mobile-bottom-nav,
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .app-sidebar,
+html[data-theme="dark"] .top-navbar,
+html[data-theme="dark"] .app-header {
+  background: #080808 !important;
+  border-color: #292929 !important;
+}
+
+html[data-theme="dark"] .mobile-bottom-nav button,
+html[data-theme="dark"] .sidebar button,
+html[data-theme="dark"] .app-sidebar a {
+  color: #CCCCCC !important;
+}
+
+html[data-theme="dark"] .mobile-bottom-nav .mobile-active,
+html[data-theme="dark"] .sidebar .active {
+  color: #FFFFFF !important;
+}
+
+/* CHAT */
+
+html[data-theme="dark"] .chats-sidebar-header,
+html[data-theme="dark"] .conversation-list,
+html[data-theme="dark"] .conversation-item,
+html[data-theme="dark"] .chat-empty-small,
+html[data-theme="dark"] .chats-search-box,
+html[data-theme="dark"] .chat-window,
+html[data-theme="dark"] .chat-window-header,
+html[data-theme="dark"] .chat-composer,
+html[data-theme="dark"] .chat-info-panel {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-color: #292929 !important;
+}
+
+/* SETTINGS */
+
+html[data-theme="dark"] .settings-option,
+html[data-theme="dark"] .settings-back-btn,
+html[data-theme="dark"] .password-modal,
+html[data-theme="dark"] .password-form,
+html[data-theme="dark"] .password-modal-header {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-color: #292929 !important;
+}
+
+/* STORIES AND PROFILE */
+
+html[data-theme="dark"] .story-circle,
+html[data-theme="dark"] .profile-topbar,
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .public-profile-card {
+  background: #111111 !important;
+  color: #FFFFFF !important;
+  border-color: #292929 !important;
+}
+
+/* ACCENTS AND DECORATIVE ELEMENTS */
+
+html[data-theme="dark"] .discover-empty button,
+html[data-theme="dark"] .settings-option-icon,
+html[data-theme="dark"] .settings-choice:hover,
+html[data-theme="dark"] .settings-logout-btn,
+html[data-theme="dark"] .pulse-page button {
+  background: #222222 !important;
+  color: #FFFFFF !important;
+  border-color: #444444 !important;
+}
+
+/* PRESERVE USER MEDIA */
+
+html[data-theme="dark"] img,
+html[data-theme="dark"] video,
+html[data-theme="dark"] canvas,
+html[data-theme="dark"] .profile-avatar,
+html[data-theme="dark"] .profile-photo {
+  filter: none !important;
+}
+
+/* SCROLLBARS AND FOCUS */
+
+html[data-theme="dark"] * {
+  scrollbar-color: #444444 #080808;
+}
+
+html[data-theme="dark"] *:focus-visible {
+  outline-color: #FFFFFF !important;
+}
+
+
+
+/* =========================================
+   HEYCHAM — PURE BLACK & WHITE CHAT DARK MODE
+========================================= */
+
+html[data-theme="dark"] .chats-page,
+html[data-theme="dark"] .chat-main,
+html[data-theme="dark"] .chat-messages,
+html[data-theme="dark"] .chat-messages.wallpaper-default {
+  background: #000 !important;
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .chat-header,
+html[data-theme="dark"] .chat-input-area,
+html[data-theme="dark"] .chat-settings-panel {
+  background: #000 !important;
+  color: #fff !important;
+  border-color: #333 !important;
+}
+
+html[data-theme="dark"] .chat-input-area input,
+html[data-theme="dark"] .chat-settings-button,
+html[data-theme="dark"] .chat-settings-heading button,
+html[data-theme="dark"] .chat-setting-section select {
+  background: #111 !important;
+  color: #fff !important;
+  border-color: #333 !important;
+}
+
+html[data-theme="dark"] .message-row.theirs .message-bubble {
+  background: #1a1a1a !important;
+  color: #fff !important;
+  border: 1px solid #333 !important;
+}
+
+html[data-theme="dark"] .message-row.mine .message-bubble {
+  background: #fff !important;
+  color: #000 !important;
+  border: 1px solid #fff !important;
+}
+
+html[data-theme="dark"] .chat-attach-button,
+html[data-theme="dark"] .chat-avatar,
+html[data-theme="dark"] .chat-placeholder-icon {
+  background: #1a1a1a !important;
+  color: #fff !important;
+  border-color: #333 !important;
+}
+
+html[data-theme="dark"] .chat-settings-heading h3,
+html[data-theme="dark"] .chat-setting-item strong,
+html[data-theme="dark"] .chat-setting-label strong,
+html[data-theme="dark"] .chat-header-details h2 {
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .chat-settings-heading span,
+html[data-theme="dark"] .chat-setting-item small,
+html[data-theme="dark"] .chat-header-details span,
+html[data-theme="dark"] .chat-input-area input::placeholder {
+  color: #aaa !important;
+}
+/* HEYCHAM — FINAL PURE BLACK & WHITE CHAT FIX */
+
+html[data-theme="dark"] .chats-page,
+html[data-theme="dark"] .chat-main,
+html[data-theme="dark"] .chat-messages,
+html[data-theme="dark"] .chat-messages.wallpaper-default {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .chat-header,
+html[data-theme="dark"] .chat-input-area,
+html[data-theme="dark"] .chat-settings-panel {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+
+html[data-theme="dark"] .conversation-item.active {
+  background: #1a1a1a !important;
+  border-left-color: #ffffff !important;
+}
+
+html[data-theme="dark"] .chat-avatar,
+html[data-theme="dark"] .welcome-avatar,
+html[data-theme="dark"] .chat-placeholder-icon {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border: 1px solid #333333 !important;
+}
+
+html[data-theme="dark"] .heycham-call-buttons button,
+html[data-theme="dark"] .chat-settings-button,
+html[data-theme="dark"] .chat-attach-button {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border: 1px solid #333333 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .story-mention-preview {
+  background: #111111 !important;
+  border: 1px solid #333333 !important;
+}
+
+html[data-theme="dark"] .story-mention-preview strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .chat-input-area input {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border-color: #333333 !important;
+}
+
+html[data-theme="dark"] .chat-input-area input::placeholder {
+  color: #aaaaaa !important;
+}
+
+html[data-theme="dark"] .message-row.theirs .message-bubble {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+  border: 1px solid #333333 !important;
+}
+
+html[data-theme="dark"] .message-row.mine .message-bubble {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+}
+
+html[data-theme="dark"] .chat-header-details h2,
+html[data-theme="dark"] .chat-settings-heading h3,
+html[data-theme="dark"] .chat-setting-item strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .chat-header-details span,
+html[data-theme="dark"] .chat-setting-item small {
+  color: #aaaaaa !important;
+}
+/* FINAL CHAT ELEMENTS — DARK MODE */
+
+html[data-theme="dark"] .story-mention-message,
+html[data-theme="dark"] .story-mention-message .story-mention-preview {
+  background: #111111 !important;
+  color: #ffffff !important;
+  border: 1px solid #333333 !important;
+}
+
+html[data-theme="dark"] .chats-page button {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .chats-page .new-chat-button,
+html[data-theme="dark"] .chats-page button[aria-label*="New"] {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+}
+
+html[data-theme="dark"] .top-nav a.active,
+html[data-theme="dark"] .top-nav button.active {
+  background: #1a1a1a !important;
+  color: #ffffff !important;
+}
+
+/* HEYCHAM — GLOBAL DARK SURFACES */
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] #root,
+html[data-theme="dark"] .app-container,
+html[data-theme="dark"] .main-content,
+html[data-theme="dark"] .layout-main,
+html[data-theme="dark"] .layout-content,
+html[data-theme="dark"] .home-page-content,
+html[data-theme="dark"] .discover-page,
+html[data-theme="dark"] .profile-page,
+html[data-theme="dark"] .public-profile-page,
+html[data-theme="dark"] .chats-page,
+html[data-theme="dark"] .pulse-page {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .create-post-card,
+html[data-theme="dark"] .quick-card,
+html[data-theme="dark"] .empty-feed,
+html[data-theme="dark"] .discover-user-card,
+html[data-theme="dark"] .discover-search,
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .public-profile-card,
+html[data-theme="dark"] .pulse-card,
+html[data-theme="dark"] .pulse-request-card,
+html[data-theme="dark"] .pulse-user-card,
+html[data-theme="dark"] .pulse-empty,
+html[data-theme="dark"] .pulse-section {
+  background: #121212 !important;
+  color: #ffffff !important;
+  border-color: #303030 !important;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]),
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  background-color: #262626;
+  color: #ffffff;
+  border-color: #303030;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #a8a8a8;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] strong {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] small {
+  color: #a8a8a8;
+}
+
+/* =========================================
+   HEYCHAM HOME — PREMIUM DARK APPEARANCE
+========================================= */
+
+html[data-theme="dark"] .home-page-content {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Stories section */
+html[data-theme="dark"] .home-page-content .stories-section,
+html[data-theme="dark"] .home-page-content .stories-list {
+  background: #121212 !important;
+  border-color: #303030 !important;
+}
+
+html[data-theme="dark"] .home-page-content .story-circle {
+  background: #262626 !important;
+  color: #ffffff !important;
+  border: 2px solid #777777 !important;
+}
+
+html[data-theme="dark"] .home-page-content .story-item:hover .story-circle {
+  background: #333333 !important;
+}
+
+html[data-theme="dark"] .home-page-content .story-item span,
+html[data-theme="dark"] .home-page-content .story-empty {
+  color: #a8a8a8 !important;
+}
+
+html[data-theme="dark"] .home-page-content .story-empty {
+  border-color: #303030 !important;
+}
+
+/* Create post card */
+html[data-theme="dark"] .home-page-content .create-post-card {
+  background: #121212 !important;
+  border: 1px solid #303030 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .home-page-content .post-input {
+  background: #262626 !important;
+  color: #ffffff !important;
+  border: 1px solid #303030 !important;
+}
+
+html[data-theme="dark"] .home-page-content .post-input:hover {
+  background: #333333 !important;
+}
+
+html[data-theme="dark"] .home-page-content .create-post-bottom {
+  border-color: #303030 !important;
+}
+
+html[data-theme="dark"] .home-page-content .create-post-bottom button {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .home-page-content .create-post-bottom .post-button {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: 1px solid #ffffff !important;
+}
+
+html[data-theme="dark"] .home-page-content .create-post-bottom .post-button:hover {
+  background: #dddddd !important;
+  color: #000000 !important;
+}
+
+/* Empty feed */
+html[data-theme="dark"] .home-page-content .empty-feed {
+  background: #121212 !important;
+  color: #ffffff !important;
+  border: 1px solid #303030 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .home-page-content .empty-feed h3 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .home-page-content .empty-feed p {
+  color: #a8a8a8 !important;
+}
+
+html[data-theme="dark"] .home-page-content .discover-button {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #ffffff !important;
+}
+
+/* Home headings */
+html[data-theme="dark"] .home-page-content .section-heading h2 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .home-page-content .section-heading p {
+  color: #a8a8a8 !important;
+}
+
+
+
+/* HEYCHAM — DARK GLASS HOME DESIGN */
+
+html[data-theme="dark"] .home-page-content .stories-list,
+html[data-theme="dark"] .home-page-content .create-post-card,
+html[data-theme="dark"] .home-page-content .empty-feed,
+html[data-theme="dark"] .home-page-content .mood-card {
+  background: rgba(18, 18, 18, 0.48) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: none !important;
+}
+
+/* Transparent top header */
+html[data-theme="dark"] .top-header,
+html[data-theme="dark"] .mobile-top-header,
+html[data-theme="dark"] .app-header {
+  background: rgba(0, 0, 0, 0.35) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(255, 255, 255, 0.08) !important;
+  box-shadow: none !important;
+}
+
+/* Transparent bottom navigation */
+@media (max-width: 700px) {
+  html[data-theme="dark"] .mobile-bottom-nav {
+    background: rgba(0, 0, 0, 0.38) !important;
+    backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
+    border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="dark"] .mobile-bottom-nav button {
+    color: #aaaaaa !important;
+  }
+
+  html[data-theme="dark"] .mobile-bottom-nav button.mobile-active {
+    color: #ffffff !important;
+  }
+}
+
+/* Mood card text */
+html[data-theme="dark"] .mood-card h3,
+html[data-theme="dark"] .mood-card p {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .mood-card button {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* =========================================
+   HEYCHAM — CHATS DARK GLASS FINAL FIX
+========================================= */
+
+html[data-theme="dark"] .chats-page {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+}
+
+html[data-theme="dark"] .chats-sidebar {
+  background: #000000 !important;
+  border-right-color: rgba(255, 255, 255, 0.10) !important;
+}
+
+html[data-theme="dark"] .chats-sidebar-header {
+  background: transparent !important;
+}
+
+html[data-theme="dark"] .chats-eyebrow,
+html[data-theme="dark"] .chats-sidebar-header h1,
+html[data-theme="dark"] .chats-section-label {
+  color: #ffffff !important;
+}
+
+/* Search */
+html[data-theme="dark"] .chats-search-box {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .chats-search-box input {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .chats-search-box input::placeholder {
+  color: #999999 !important;
+}
+
+html[data-theme="dark"] .chats-search-box button {
+  color: #ffffff !important;
+}
+
+/* Conversation list */
+html[data-theme="dark"] .conversation-list {
+  background: #000000 !important;
+}
+
+html[data-theme="dark"] .conversation-item {
+  background: rgba(255, 255, 255, 0.035) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .conversation-item:hover,
+html[data-theme="dark"] .conversation-item.active {
+  background: rgba(255, 255, 255, 0.10) !important;
+  border-left-color: #ffffff !important;
+}
+
+html[data-theme="dark"] .conversation-details strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .conversation-details span,
+html[data-theme="dark"] .conversation-details p {
+  color: #aaaaaa !important;
+}
+
+html[data-theme="dark"] .conversation-action-icon {
+  color: #ffffff !important;
+}
+
+/* New chat button */
+html[data-theme="dark"] .new-chat-button {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Preserve real profile photos */
+html[data-theme="dark"] .chat-avatar,
+html[data-theme="dark"] .welcome-avatar {
+  color: #ffffff;
+}
+
+/* Chat main */
+html[data-theme="dark"] .chat-main,
+html[data-theme="dark"] .chat-messages {
+  background: #000000 !important;
+}
+
+html[data-theme="dark"] .chat-header,
+html[data-theme="dark"] .chat-input-area {
+  background: rgba(18, 18, 18, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+  color: #ffffff !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+html[data-theme="dark"] .chat-header-details h2,
+html[data-theme="dark"] .chat-placeholder h2,
+html[data-theme="dark"] .chat-welcome h3 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .chat-header-details span,
+html[data-theme="dark"] .chat-placeholder p,
+html[data-theme="dark"] .chat-welcome p {
+  color: #aaaaaa !important;
+}
+
+html[data-theme="dark"] .chat-input-area input {
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .chat-input-area input::placeholder {
+  color: #999999 !important;
+}
+
+html[data-theme="dark"] .chat-input-area button:not(.chat-attach-button) {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* =========================================
+   HEYCHAM — CHAT LIST DARK MODE OVERRIDE
+   High priority selectors
+========================================= */
+
+html[data-theme="dark"] body .chats-page .chats-sidebar {
+  background: #000000 !important;
+  color: #ffffff !important;
+  border-color: rgba(255,255,255,0.10) !important;
+}
+
+/* Search bar */
+html[data-theme="dark"] body .chats-page .chats-sidebar .chats-search-box {
+  background: rgba(255,255,255,0.07) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,0.13) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .chats-page .chats-sidebar .chats-search-box input {
+  background: transparent !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] body .chats-page .chats-sidebar .chats-search-box input::placeholder {
+  color: #999999 !important;
+}
+
+html[data-theme="dark"] body .chats-page .chats-sidebar .chats-search-box svg,
+html[data-theme="dark"] body .chats-page .chats-sidebar .chats-search-box button {
+  color: #ffffff !important;
+}
+
+/* All Messages heading */
+html[data-theme="dark"] body .chats-page .chats-sidebar .chats-section-label {
+  background: transparent !important;
+  color: #a8a8a8 !important;
+}
+
+/* Conversation list background */
+html[data-theme="dark"] body .chats-page .chats-sidebar .conversation-list {
+  background: #000000 !important;
+}
+
+/* Individual conversation rows */
+html[data-theme="dark"] body .chats-page .chats-sidebar .conversation-list > .conversation-item {
+  background: rgba(255,255,255,0.045) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] body .chats-page .chats-sidebar .conversation-list > .conversation-item:hover,
+html[data-theme="dark"] body .chats-page .chats-sidebar .conversation-list > .conversation-item.active {
+  background: rgba(255,255,255,0.11) !important;
+  color: #ffffff !important;
+  border-left: 3px solid #ffffff !important;
+}
+
+/* Conversation names and previews */
+html[data-theme="dark"] body .chats-page .conversation-details strong,
+html[data-theme="dark"] body .chats-page .conversation-details .conversation-name-row {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] body .chats-page .conversation-details span,
+html[data-theme="dark"] body .chats-page .conversation-details small,
+html[data-theme="dark"] body .chats-page .conversation-details p {
+  color: #aaaaaa !important;
+}
+
+/* Preserve actual user profile photos */
+html[data-theme="dark"] body .chats-page .chat-avatar img {
+  filter: none !important;
+}
+
+/* HEYCHAM — INDIVIDUAL CHAT GLASS HEADER & FOOTER */
+
+@media (max-width: 700px) {
+  html[data-theme="dark"] body .chats-page.chat-open .chat-header {
+    background: rgba(0, 0, 0, 0.48) !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.10) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="dark"] body .chats-page.chat-open .chat-input-area {
+    background: rgba(0, 0, 0, 0.48) !important;
+    background-image: none !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    box-shadow: none !important;
+  }
+
+  html[data-theme="dark"] body .chats-page.chat-open .chat-input-area input {
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  html[data-theme="dark"] body .chats-page.chat-open .chat-input-area input::placeholder {
+    color: #aaaaaa !important;
+  }
+}
+
+/* =========================================
+   HEYCHAM — INDIVIDUAL CHAT PREMIUM DARK
+========================================= */
+
+@media (max-width: 700px) {
+
+  /* CHAT HEADER — TRANSPARENT GLASS */
+  html[data-theme="dark"] .chats-page.chat-open .chat-main .chat-header {
+    background: rgba(0, 0, 0, 0.35) !important;
+    background-color: rgba(0, 0, 0, 0.35) !important;
+    background-image: none !important;
+    border-bottom: 1px solid rgba(255,255,255,0.10) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    box-shadow: none !important;
+  }
+
+  /* MESSAGE AREA — PURE BLACK */
+  html[data-theme="dark"] .chats-page.chat-open .chat-main,
+  html[data-theme="dark"] .chats-page.chat-open .chat-messages {
+    background: #000000 !important;
+    background-image: none !important;
+  }
+
+  /* MESSAGE COMPOSER — TRANSPARENT GLASS */
+  html[data-theme="dark"] .chats-page.chat-open .chat-main form.chat-input-area {
+    background: rgba(0, 0, 0, 0.35) !important;
+    background-color: rgba(0, 0, 0, 0.35) !important;
+    background-image: none !important;
+    border-top: 1px solid rgba(255,255,255,0.10) !important;
+    backdrop-filter: blur(24px) !important;
+    -webkit-backdrop-filter: blur(24px) !important;
+    box-shadow: none !important;
+  }
+
+  /* MESSAGE INPUT */
+  html[data-theme="dark"] .chat-input-area input:not(.chat-file-input) {
+    background: rgba(255,255,255,0.07) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.13) !important;
+  }
+
+  html[data-theme="dark"] .chat-input-area input::placeholder {
+    color: #a8a8a8 !important;
+  }
+
+  /* ATTACH BUTTON */
+  html[data-theme="dark"] .chat-input-area .chat-attach-button {
+    background: rgba(255,255,255,0.10) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.12) !important;
+  }
+
+  /* SEND BUTTON */
+  html[data-theme="dark"] .chat-input-area button[type="submit"] {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* STORY MENTION — REMOVE PEACH MESSAGE BUBBLE */
+  html[data-theme="dark"]
+  .chats-page.chat-open
+  .message-row.mine
+  .message-bubble:has(.story-mention-message) {
+    background: rgba(255,255,255,0.07) !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255,255,255,0.13) !important;
+    border-radius: 18px !important;
+    box-shadow: none !important;
+  }
+
+  /* STORY PREVIEW — DARK GLASS */
+  html[data-theme="dark"] .story-mention-preview {
+    background: rgba(0,0,0,0.35) !important;
+    border: 1px solid rgba(255,255,255,0.10) !important;
+    color: #ffffff !important;
+  }
+
+  html[data-theme="dark"] .story-mention-preview strong {
+    color: #ffffff !important;
+  }
+
+  html[data-theme="dark"] .story-mention-preview p {
+    color: #dddddd !important;
+  }
+
+  /* Keep story thumbnail original */
+  html[data-theme="dark"] .story-mention-preview img {
+    filter: none !important;
+  }
+
+  /* Message timestamp */
+  html[data-theme="dark"] .message-row.mine .message-meta {
+    color: #aaaaaa !important;
+  }
+}
+
+/* DISCOVER — TRANSPARENT EMPTY STATE */
+
+html[data-theme="dark"] .discover-page .discover-empty {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+html[data-theme="dark"] .discover-page .discover-empty * {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+
+/* DISCOVER — REMOVE GREY EMPTY-STATE BOX */
+
+html[data-theme="dark"] .discover-empty {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-theme="dark"] .discover-empty::before,
+html[data-theme="dark"] .discover-empty::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* DISCOVER — COMPLETELY TRANSPARENT EMPTY STATE */
+
+html[data-theme="dark"] .discover-page .discover-results,
+html[data-theme="dark"] .discover-page .discover-empty {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-theme="dark"] .discover-page .discover-empty::before,
+html[data-theme="dark"] .discover-page .discover-empty::after,
+html[data-theme="dark"] .discover-page .discover-results::before,
+html[data-theme="dark"] .discover-page .discover-results::after {
+  content: none !important;
+  display: none !important;
+}
+
+
+/* DISCOVER — TRANSPARENT EMPTY STATE */
+html[data-theme="dark"] .discover-page .discover-results,
+html[data-theme="dark"] .discover-page .discover-empty {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-theme="dark"] .discover-page .discover-empty h3 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .discover-page .discover-empty p {
+  color: #a8a8a8 !important;
+}
+
+/* DISCOVER — REMOVE EMPTY STATE BOX COMPLETELY */
+html[data-theme="dark"] .discover-page .discover-results {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .discover-page .discover-empty {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+
+  border-radius: 0 !important;
+  padding: 35px 12px !important;
+  margin: 0 !important;
+}
+
+html[data-theme="dark"] .discover-page .discover-empty::before,
+html[data-theme="dark"] .discover-page .discover-empty::after {
+  display: none !important;
+  content: none !important;
+}
+
+html[data-theme="dark"] .discover-page .discover-empty h3 {
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .discover-page .discover-empty p {
+  color: #a8a8a8 !important;
+}
+
+/* HEYCHAM — DISCOVER EMPTY STATE: NO CARD */
+
+html[data-theme="dark"] .discover-page .discover-container .discover-results,
+html[data-theme="dark"] .discover-page .discover-container .discover-empty,
+html[data-theme="dark"] .discover-page .discover-container .discover-empty-icon {
+  background: none !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+html[data-theme="dark"] .discover-page .discover-empty::before,
+html[data-theme="dark"] .discover-page .discover-empty::after,
+html[data-theme="dark"] .discover-page .discover-results::before,
+html[data-theme="dark"] .discover-page .discover-results::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* HEYCHAM — DISCOVER EMPTY CARD TRANSPARENT */
+html[data-theme="dark"] .discover-page .discover-empty,
+html[data-theme="dark"] .discover-page .discover-empty-default,
+html[data-theme="dark"] .discover-page .discover-results {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* DISCOVER — REMOVE CONTAINER BACKGROUND */
+html[data-theme="dark"] .discover-page .discover-container {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* =========================================
+   HEYCHAM — FINAL DARK GLASS CHAT + STORIES
+   Light theme remains unchanged
+========================================= */
+
+/* 1. HOME — YOUR MOMENT / STORY AVATAR */
+html[data-theme="dark"] .home-page-content .story-circle {
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .home-page-content .story-item:hover .story-circle {
+  background: rgba(255, 255, 255, 0.10) !important;
+}
+
+/* 2. BOTH SIDES — MESSAGE BUBBLES */
+html[data-theme="dark"] .chat-messages .message-row .message-bubble {
+  background: rgba(255, 255, 255, 0.07) !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html[data-theme="dark"] .chat-messages .message-row .message-bubble p,
+html[data-theme="dark"] .chat-messages .message-row .message-bubble span {
+  color: #ffffff !important;
+}
+
+/* Message time */
+html[data-theme="dark"] .message-bubble .message-time {
+  color: #aaaaaa !important;
+}
+
+/* 3. SEEN TICK — BLUE */
+html[data-theme="dark"] .message-seen-icon {
+  color: #38bdf8 !important;
+  stroke: #38bdf8 !important;
+}
+
+/* Delivered tick — soft grey */
+html[data-theme="dark"] .message-delivered-icon {
+  color: #a8a8a8 !important;
+  stroke: #a8a8a8 !important;
+}
+
+/* 4. MISSED CALL BANNER */
+html[data-theme="dark"] .chat-messages .missed-call-activity {
+  background: rgba(255, 255, 255, 0.07) !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+html[data-theme="dark"] .missed-call-activity-icon {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .missed-call-activity-content strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .missed-call-activity-content span {
+  color: #aaaaaa !important;
+}
+
+/* ===== FINAL DARK MODE OVERRIDES ===== */
+
+/* Story avatar */
+html[data-theme="dark"] .home-page-content .story-circle,
+html[data-theme="dark"] .story-circle {
+  background: rgba(255, 255, 255, 0.06) !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+/* Received + sent messages */
+html[data-theme="dark"] .message-row.theirs .message-bubble,
+html[data-theme="dark"] .message-row.mine .message-bubble {
+  background: rgba(255, 255, 255, 0.07) !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: none !important;
+}
+
+/* Message text */
+html[data-theme="dark"] .message-row .message-bubble,
+html[data-theme="dark"] .message-row .message-bubble * {
+  color: #fff !important;
+}
+
+/* Seen tick */
+html[data-theme="dark"] .message-seen-icon {
+  color: #38bdf8 !important;
+  stroke: #38bdf8 !important;
+}
+
+/* Delivered tick */
+html[data-theme="dark"] .message-delivered-icon,
+html[data-theme="dark"] .message-sent-icon {
+  color: #a8a8a8 !important;
+  stroke: #a8a8a8 !important;
+}
+
+/* Call banner */
+html[data-theme="dark"] .missed-call-activity {
+  background: rgba(255, 255, 255, 0.07) !important;
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  background-image: none !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .missed-call-activity-icon {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .missed-call-activity-content strong {
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .missed-call-activity-content span {
+  color: #aaa !important;
+}
+
+html[data-theme="dark"] .home-page-content .story-circle {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 2px solid rgba(255, 255, 255, 0.25) !important;
+  box-shadow: none !important;
+}
+
+
+/* =========================================
+   HEYCHAM — TRANSPARENT HOME + TEXT-ONLY CHAT
+========================================= */
+
+/* HOME — REMOVE ALL BOXES AND GREY SURFACES */
+html[data-theme="dark"] .home-page-content,
+html[data-theme="dark"] .home-page-content *:not(img):not(video):not(canvas) {
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  outline-color: transparent !important;
+}
+
+/* HOME — ALL TEXT PURE WHITE */
+html[data-theme="dark"] .home-page-content,
+html[data-theme="dark"] .home-page-content * {
+  color: #ffffff !important;
+}
+
+/* HOME — KEEP THE PAGE BLACK */
+html[data-theme="dark"] .home-page-content {
+  background: #000000 !important;
+}
+
+/* HOME — STORY AVATARS */
+html[data-theme="dark"] .home-page-content .story-circle {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* HOME — PRESERVE REAL MEDIA */
+html[data-theme="dark"] .home-page-content img,
+html[data-theme="dark"] .home-page-content video {
+  background: transparent !important;
+  filter: none !important;
+}
+
+/* CHAT — BOTH SIDES TEXT ONLY */
+html[data-theme="dark"] .message-row.mine .message-bubble,
+html[data-theme="dark"] .message-row.theirs .message-bubble {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+}
+
+/* CHAT — MESSAGE CONTENT */
+html[data-theme="dark"] .message-bubble *,
+html[data-theme="dark"] .message-row {
+  color: #ffffff !important;
+}
+
+/* CHAT — REMOVE GREY TEXT */
+html[data-theme="dark"] .message-bubble p,
+html[data-theme="dark"] .message-bubble span,
+html[data-theme="dark"] .message-bubble small,
+html[data-theme="dark"] .message-bubble strong {
+  color: #ffffff !important;
+}
+
+/* CHAT — KEEP SEEN TICK DISTINCT */
+html[data-theme="dark"] .message-seen-icon {
+  color: #38bdf8 !important;
+}
+
+/* CHAT — BLACK CONVERSATION BACKGROUND */
+html[data-theme="dark"] .chat-messages,
+html[data-theme="dark"] .chat-main,
+html[data-theme="dark"] .chats-page {
+  background: #000000 !important;
+}
+
+
+/* HEYCHAM HOME — PURE TRANSPARENT DARK MODE */
+
+html[data-theme="dark"] .home-page-content,
+html[data-theme="dark"] .home-page-content * {
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .home-page-content .stories-section,
+html[data-theme="dark"] .home-page-content .stories-list,
+html[data-theme="dark"] .home-page-content .create-post-card,
+html[data-theme="dark"] .home-page-content .empty-feed,
+html[data-theme="dark"] .home-page-content .mood-card,
+html[data-theme="dark"] .home-page-content .story-empty {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Story avatars — original photo only, no outer circle */
+html[data-theme="dark"] .home-page-content .story-circle {
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Post input */
+html[data-theme="dark"] .home-page-content .post-input {
+  background: transparent !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: none !important;
+}
+
+html[data-theme="dark"] .home-page-content .create-post-bottom {
+  border: none !important;
+}
+
+/* Text */
+html[data-theme="dark"] .home-page-content h1,
+html[data-theme="dark"] .home-page-content h2,
+html[data-theme="dark"] .home-page-content h3,
+html[data-theme="dark"] .home-page-content h4,
+html[data-theme="dark"] .home-page-content strong,
+html[data-theme="dark"] .home-page-content span,
+html[data-theme="dark"] .home-page-content p {
+  color: #ffffff !important;
+}
+
+/* Keep action buttons visible */
+html[data-theme="dark"] .home-page-content .post-button,
+html[data-theme="dark"] .home-page-content .discover-button {
+  background: #ffffff !important;
+  color: #000000 !important;
+  border: none !important;
+}
+
+/* Remove hover grey backgrounds */
+html[data-theme="dark"] .home-page-content .story-item:hover .story-circle,
+html[data-theme="dark"] .home-page-content .post-input:hover {
+  background: transparent !important;
+}

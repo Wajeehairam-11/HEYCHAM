@@ -1,0 +1,14 @@
+{
+  "watch": ["."],
+  "ext": "js,json",
+  "ignore": [
+    "node_modules/**",
+    "uploads/**",
+    "logs/**",
+    ".env",
+    "*.log"
+  ],
+  "delay": 2000,
+  "signal": "SIGUSR2",
+  "legacyWatch": false
+}

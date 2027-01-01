@@ -1,0 +1,1487 @@
+/* ========================================
+   PULSE PAGE
+======================================== */
+
+.pulse-page {
+  min-height: 100%;
+  background: transparent;
+  color: #49382F;
+  padding-bottom: 40px;
+}
+
+.pulse-header {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 8px 20px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: transparent;
+  border: none;
+}
+
+.pulse-back {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border: none;
+  background: #F4ECE3;
+  color: #765747;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pulse-back:hover {
+  background: #E8D8C3;
+}
+
+.pulse-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.pulse-heading h1 {
+  margin: 0;
+  color: #49382F;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.pulse-heading p {
+  margin: 5px 0 0;
+  color: #947F70;
+  font-size: 13px;
+}
+
+.pulse-unread-badge {
+  background: #765747;
+  color: #FFFFFF;
+  border-radius: 20px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ========================================
+   CONTENT
+======================================== */
+
+.pulse-content {
+  max-width: 850px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+/* ========================================
+   TABS
+======================================== */
+
+.pulse-tabs {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #E9DED2;
+  scrollbar-width: none;
+}
+
+.pulse-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.pulse-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  padding: 12px 16px;
+  border: 1px solid #E9DED2;
+  background: #FFFFFF;
+  color: #765747;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.pulse-tab:hover {
+  background: #F4ECE3;
+}
+
+.pulse-tab.active {
+  background: #765747;
+  color: #FFFFFF;
+  border-color: #765747;
+}
+
+.pulse-tab-count {
+  background: #E8D8C3;
+  color: #49382F;
+  border-radius: 20px;
+  padding: 3px 7px;
+  font-size: 11px;
+}
+
+/* ========================================
+   SECTION
+======================================== */
+
+.pulse-section {
+  margin-top: 30px;
+}
+
+.pulse-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.pulse-section-heading h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.pulse-section-heading p {
+  color: #947F70;
+  font-size: 13px;
+  margin: 5px 0 0;
+}
+
+.pulse-section-heading > span {
+  background: #E8D8C3;
+  color: #49382F;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   LIST AND CARDS
+======================================== */
+
+.pulse-list {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.pulse-card,
+.pulse-notification {
+  background: #FFFFFF;
+  border: 1px solid #E9DED2;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  transition: 0.2s ease;
+}
+
+.pulse-card:hover {
+  border-color: #D8C4B1;
+}
+
+.pulse-user {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.pulse-user img,
+.pulse-avatar-placeholder,
+.pulse-message-user img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.pulse-avatar-placeholder {
+  background: #E8D8C3;
+  color: #765747;
+  display: grid;
+  place-items: center;
+}
+
+.pulse-user-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.pulse-user-info strong {
+  font-size: 14px;
+  color: #49382F;
+  overflow-wrap: anywhere;
+}
+
+.pulse-user-info span,
+.pulse-user-info small {
+  color: #947F70;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   MESSAGE REQUEST CARDS
+======================================== */
+
+.message-request-card {
+  justify-content: space-between;
+}
+
+.pulse-message-user {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pulse-message-user .pulse-avatar-placeholder {
+  flex-shrink: 0;
+}
+
+.pulse-user-info .message-preview {
+  color: #947F70;
+  font-size: 12px;
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 340px;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.pulse-actions {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.pulse-actions button {
+  border: none;
+  border-radius: 9px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: 0.2s ease;
+}
+
+.pulse-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pulse-accept {
+  background: #765747;
+  color: #FFFFFF;
+}
+
+.pulse-accept:hover:not(:disabled) {
+  background: #5F4436;
+}
+
+.pulse-reject {
+  background: #F4ECE3;
+  color: #765747;
+}
+
+.pulse-reject:hover:not(:disabled) {
+  background: #E8D8C3;
+}
+
+/* ========================================
+   EMPTY AND LOADING STATES
+======================================== */
+
+.pulse-empty,
+.pulse-state {
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #947F70;
+  padding: 25px;
+}
+
+.pulse-empty > svg {
+  color: #765747;
+  margin-bottom: 8px;
+}
+
+.pulse-empty h3 {
+  color: #49382F;
+  margin: 10px 0 5px;
+  font-size: 17px;
+}
+
+.pulse-empty p {
+  font-size: 13px;
+  max-width: 340px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   ERROR
+======================================== */
+
+.pulse-error {
+  margin-top: 18px;
+  padding: 12px 15px;
+  border: 1px solid #E8C8BC;
+  border-radius: 12px;
+  background: #FFF3EF;
+  color: #A14E3D;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.pulse-error button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* ========================================
+   NOTIFICATIONS
+======================================== */
+
+.pulse-notification {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: #49382F;
+  font-family: inherit;
+}
+
+.pulse-notification:hover {
+  border-color: #D8C4B1;
+}
+
+.pulse-notification.unread {
+  background: #F4ECE3;
+}
+
+.pulse-notification-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #E8D8C3;
+  color: #765747;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.pulse-notification-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pulse-notification-info strong {
+  font-size: 14px;
+}
+
+.pulse-notification-info p {
+  font-size: 13px;
+  color: #947F70;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.pulse-notification-info small {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #A89585;
+  font-size: 11px;
+}
+
+.pulse-unread-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #765747;
+  flex-shrink: 0;
+}
+
+.pulse-read-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  color: #765747;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+.pulse-loader {
+  animation: pulse-spin 1s linear infinite;
+}
+
+@keyframes pulse-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 650px) {
+  .pulse-header {
+    padding: 8px 12px 18px;
+    gap: 12px;
+  }
+
+  .pulse-heading h1 {
+    font-size: 22px;
+  }
+
+  .pulse-content {
+    margin: 20px auto;
+    padding: 0 12px;
+  }
+
+  .pulse-tabs {
+    gap: 7px;
+  }
+
+  .pulse-tab {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .pulse-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pulse-message-user {
+    width: 100%;
+  }
+
+  .pulse-actions {
+    width: 100%;
+  }
+
+  .pulse-actions button {
+    flex: 1;
+  }
+
+  .pulse-user-info .message-preview {
+    max-width: 230px;
+  }
+
+  .pulse-section-heading h2 {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 380px) {
+  .pulse-tab {
+    gap: 5px;
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+
+  .pulse-actions button {
+    padding: 9px 8px;
+    font-size: 11px;
+  }
+
+  .pulse-user-info .message-preview {
+    max-width: 190px;
+  }
+}
+/* =========================================
+   PULSE — BLACK & WHITE DARK THEME
+========================================= */
+
+html[data-theme="dark"] .pulse-page {
+  background: transparent !important;
+  color: #FFFFFF !important;
+}
+
+/* Header */
+html[data-theme="dark"] .pulse-heading h1,
+html[data-theme="dark"] .pulse-section-heading h2,
+html[data-theme="dark"] .pulse-empty h3 {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pulse-heading p,
+html[data-theme="dark"] .pulse-section-heading p,
+html[data-theme="dark"] .pulse-user-info span,
+html[data-theme="dark"] .pulse-user-info small,
+html[data-theme="dark"] .pulse-notification-info p,
+html[data-theme="dark"] .pulse-notification-info small,
+html[data-theme="dark"] .pulse-empty,
+html[data-theme="dark"] .pulse-state {
+  color: #BDBDBD !important;
+}
+
+html[data-theme="dark"] .pulse-back {
+  background: #1A1A1A !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pulse-unread-badge {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+/* Tabs */
+html[data-theme="dark"] .pulse-tabs {
+  border-color: #303030 !important;
+}
+
+html[data-theme="dark"] .pulse-tab {
+  background: #171717 !important;
+  color: #FFFFFF !important;
+  border-color: #333333 !important;
+}
+
+html[data-theme="dark"] .pulse-tab:hover {
+  background: #292929 !important;
+}
+
+html[data-theme="dark"] .pulse-tab.active {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border-color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pulse-tab-count,
+html[data-theme="dark"] .pulse-section-heading > span {
+  background: #303030 !important;
+  color: #FFFFFF !important;
+}
+
+/* Request and notification cards */
+html[data-theme="dark"] .pulse-card,
+html[data-theme="dark"] .pulse-notification {
+  background: #121212 !important;
+  color: #FFFFFF !important;
+  border-color: #303030 !important;
+}
+
+html[data-theme="dark"] .pulse-card:hover,
+html[data-theme="dark"] .pulse-notification:hover {
+  background: #1C1C1C !important;
+  border-color: #505050 !important;
+}
+
+html[data-theme="dark"] .pulse-user-info strong,
+html[data-theme="dark"] .pulse-notification-info strong {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pulse-notification.unread {
+  background: #202020 !important;
+}
+
+html[data-theme="dark"] .pulse-notification-icon,
+html[data-theme="dark"] .pulse-avatar-placeholder {
+  background: #292929 !important;
+  color: #FFFFFF !important;
+}
+
+/* Action buttons */
+html[data-theme="dark"] .pulse-accept {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html[data-theme="dark"] .pulse-accept:hover:not(:disabled) {
+  background: #DADADA !important;
+}
+
+html[data-theme="dark"] .pulse-reject {
+  background: #292929 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pulse-reject:hover:not(:disabled) {
+  background: #383838 !important;
+}
+
+/* Empty state */
+html[data-theme="dark"] .pulse-empty,
+html[data-theme="dark"] .pulse-state {
+  background: #121212 !important;
+  border: 1px solid #292929 !important;
+  color: #BDBDBD !important;
+}
+
+html[data-theme="dark"] .pulse-empty h3,
+html[data-theme="dark"] .pulse-state h3,
+html[data-theme="dark"] .pulse-state p {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pulse-empty > svg {
+  color: #FFFFFF !important;
+}
+
+/* Error */
+html[data-theme="dark"] .pulse-error {
+  background: #242424 !important;
+  color: #FFB4B4 !important;
+  border-color: #555555 !important;
+}
+
+/* Read all */
+html[data-theme="dark"] .pulse-read-all {
+  color: #FFFFFF !important;
+}
+
+/* Delete and clear controls */
+html[data-theme="dark"] .pulse-clear-btn,
+html[data-theme="dark"] .pulse-delete-btn {
+  background: #202020 !important;
+  border-color: #404040 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .pulse-clear-btn:hover,
+html[data-theme="dark"] .pulse-delete-btn:hover {
+  background: #333333 !important;
+}
+/* =========================================
+   PULSE — MOBILE RESPONSIVE OVERFLOW FIX
+========================================= */
+
+.pulse-page,
+.pulse-page * {
+  box-sizing: border-box;
+}
+
+.pulse-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+}
+
+.pulse-header,
+.pulse-content,
+.pulse-section,
+.pulse-list,
+.pulse-card,
+.pulse-notification {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pulse-heading,
+.pulse-section-heading > div,
+.pulse-user-info,
+.pulse-notification-info {
+  min-width: 0;
+}
+
+.pulse-heading p,
+.pulse-section-heading p,
+.pulse-empty p,
+.pulse-notification-info p,
+.pulse-user-info strong,
+.pulse-user-info span,
+.pulse-user-info small {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.pulse-tabs {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.pulse-tab {
+  flex-shrink: 0;
+  max-width: 100%;
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+  .pulse-header {
+    width: 100%;
+    padding: 12px 14px 16px;
+  }
+
+  .pulse-heading h1 {
+    font-size: 23px;
+  }
+
+  .pulse-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .pulse-content {
+    width: 100%;
+    margin: 12px auto 25px;
+    padding: 0 12px;
+  }
+
+  /* Two-column tabs instead of squeezed text */
+  .pulse-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    overflow: visible;
+    padding-bottom: 14px;
+  }
+
+  .pulse-tab {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    padding: 10px 8px;
+    justify-content: center;
+    gap: 6px;
+    white-space: normal;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.35;
+    border-radius: 13px;
+  }
+
+  .pulse-tab svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .pulse-tab span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pulse-tab-count {
+    flex-shrink: 0;
+    padding: 2px 6px;
+  }
+
+  .pulse-section {
+    margin-top: 22px;
+  }
+
+  .pulse-section-heading {
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .pulse-section-heading h2 {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+
+  .pulse-section-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .pulse-card {
+    width: 100%;
+    padding: 14px;
+    gap: 13px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .pulse-user,
+  .pulse-message-user {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pulse-user-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .pulse-user-info strong {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  .pulse-user-info span,
+  .pulse-user-info small {
+    line-height: 1.5;
+  }
+
+  .pulse-user-info .message-preview {
+    max-width: 100%;
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: unset;
+    line-height: 1.45;
+  }
+
+  .pulse-actions {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .pulse-actions button {
+    min-width: 0;
+    padding: 10px 7px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .pulse-notification {
+    width: 100%;
+    padding: 13px 11px;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .pulse-notification-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .pulse-notification-info {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+  }
+
+  .pulse-notification-info strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .pulse-notification-info p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .pulse-notification-info small {
+    flex-wrap: wrap;
+    line-height: 1.5;
+  }
+
+  .pulse-read-all {
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .pulse-empty {
+    padding: 22px 14px;
+  }
+
+  .pulse-empty h3 {
+    font-size: 16px;
+  }
+
+  .pulse-empty p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .pulse-error {
+    align-items: flex-start;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 380px) {
+  .pulse-content {
+    padding: 0 10px;
+  }
+
+  .pulse-header {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .pulse-tab {
+    font-size: 11px;
+    padding: 9px 5px;
+    gap: 4px;
+  }
+
+  .pulse-card {
+    padding: 12px;
+  }
+
+  .pulse-user img,
+  .pulse-message-user img,
+  .pulse-avatar-placeholder {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pulse-actions button {
+    font-size: 11px;
+    padding: 9px 5px;
+  }
+
+  .pulse-notification {
+    gap: 8px;
+    padding: 11px 9px;
+  }
+}
+/* PULSE DELETE AND CLEAR CONTROLS */
+
+.pulse-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pulse-clear-btn,
+.pulse-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #ead8cf;
+  border-radius: 9px;
+  background: #fff7f3;
+  color: #a6534d;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pulse-clear-btn {
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pulse-delete-btn {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.pulse-clear-btn:hover,
+.pulse-delete-btn:hover {
+  background: #f8e4df;
+  border-color: #d99b91;
+}
+
+.pulse-delete-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+html[data-theme="dark"] .pulse-clear-btn,
+html[data-theme="dark"] .pulse-delete-btn {
+  background: #493840;
+  border-color: #604653;
+  color: #f0b5a9;
+}
+
+@media (max-width: 480px) {
+  .pulse-heading-actions {
+    gap: 6px;
+  }
+
+  .pulse-clear-btn {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+}
+/* PULSE DELETE AND CLEAR CONTROLS */
+
+.pulse-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.pulse-clear-btn,
+.pulse-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid #ead8cf;
+  border-radius: 9px;
+  background: #fff7f3;
+  color: #a6534d;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pulse-clear-btn {
+  padding: 8px 11px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pulse-delete-btn {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+}
+
+.pulse-clear-btn:hover,
+.pulse-delete-btn:hover {
+  background: #f8e4df;
+  border-color: #d99b91;
+}
+
+.pulse-delete-btn:disabled,
+.pulse-clear-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pulse-notification-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.pulse-notification-row .pulse-notification {
+  flex: 1;
+  min-width: 0;
+}
+
+html[data-theme="dark"] .pulse-clear-btn,
+html[data-theme="dark"] .pulse-delete-btn {
+  background: #493840;
+  border-color: #604653;
+  color: #f0b5a9;
+}
+
+@media (max-width: 480px) {
+  .pulse-heading-actions {
+    gap: 6px;
+  }
+
+  .pulse-clear-btn {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  .pulse-delete-btn {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+/* =========================================
+   PULSE — TRANSPARENT SECTIONS (DARK MODE)
+========================================= */
+
+/* Remove brown/mocha panels */
+html[data-theme="dark"] .pulse-page,
+html[data-theme="dark"] .pulse-header,
+html[data-theme="dark"] .pulse-content,
+html[data-theme="dark"] .pulse-section {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Follow Requests, Message Requests, Games, Activity tabs */
+html[data-theme="dark"] .pulse-tab {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #D0D0D0 !important;
+  border: 1px solid #383838 !important;
+}
+
+/* Hover */
+html[data-theme="dark"] .pulse-tab:hover {
+  background: #1A1A1A !important;
+  color: #FFFFFF !important;
+}
+
+/* Selected tab */
+html[data-theme="dark"] .pulse-tab.active {
+  background: #262626 !important;
+  color: #FFFFFF !important;
+  border-color: #505050 !important;
+}
+
+/* Count badges */
+html[data-theme="dark"] .pulse-tab-count,
+html[data-theme="dark"] .pulse-section-heading > span {
+  background: #292929 !important;
+  color: #D0D0D0 !important;
+  border: 1px solid #383838 !important;
+}
+
+/* =========================================
+   HEYCHAM PULSE — MONOCHROME GLASS LAYOUT
+========================================= */
+
+html[data-theme="dark"] .pulse-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 12px 0 35px;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #fff !important;
+}
+
+/* Remove brown from the layout wrappers behind Pulse */
+html[data-theme="dark"] .layout-content:has(.pulse-page),
+html[data-theme="dark"] .layout-main:has(.pulse-page),
+html[data-theme="dark"] .hey-layout:has(.pulse-page) {
+  background: #000 !important;
+  background-image: none !important;
+}
+
+/* Header */
+html[data-theme="dark"] .pulse-header {
+  background: transparent !important;
+  border: none !important;
+}
+
+html[data-theme="dark"] .pulse-heading h1,
+html[data-theme="dark"] .pulse-section-heading h2 {
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .pulse-heading p,
+html[data-theme="dark"] .pulse-section-heading p {
+  color: #aaa !important;
+}
+
+/* Main content */
+html[data-theme="dark"] .pulse-content {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Navigation tabs — transparent glass */
+html[data-theme="dark"] .pulse-tabs {
+  background: transparent !important;
+  border-bottom: 1px solid #292929 !important;
+}
+
+html[data-theme="dark"] .pulse-tab {
+  background: rgba(255,255,255,0.035) !important;
+  color: #d0d0d0 !important;
+  border: 1px solid #333 !important;
+  border-radius: 12px !important;
+}
+
+html[data-theme="dark"] .pulse-tab svg,
+html[data-theme="dark"] .pulse-tab span {
+  color: inherit !important;
+}
+
+html[data-theme="dark"] .pulse-tab.active {
+  background: rgba(255,255,255,0.13) !important;
+  color: #fff !important;
+  border-color: #777 !important;
+}
+
+html[data-theme="dark"] .pulse-tab-count {
+  background: #333 !important;
+  color: #fff !important;
+}
+
+/* Section — completely transparent */
+html[data-theme="dark"] .pulse-section {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Empty state — subtle glass card */
+html[data-theme="dark"] .pulse-empty,
+html[data-theme="dark"] .pulse-state {
+  background: rgba(255,255,255,0.045) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  border-radius: 18px !important;
+  color: #aaa !important;
+}
+
+html[data-theme="dark"] .pulse-empty h3,
+html[data-theme="dark"] .pulse-state h3 {
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .pulse-empty p,
+html[data-theme="dark"] .pulse-state p {
+  color: #aaa !important;
+}
+
+html[data-theme="dark"] .pulse-empty svg {
+  color: #fff !important;
+}
+
+/* Request cards */
+html[data-theme="dark"] .pulse-card,
+html[data-theme="dark"] .pulse-notification {
+  background: rgba(255,255,255,0.045) !important;
+  border: 1px solid rgba(255,255,255,0.12) !important;
+  color: #fff !important;
+  border-radius: 15px !important;
+}
+
+html[data-theme="dark"] .pulse-user-info strong,
+html[data-theme="dark"] .pulse-notification-info strong {
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .pulse-user-info span,
+html[data-theme="dark"] .pulse-user-info small,
+html[data-theme="dark"] .pulse-notification-info p,
+html[data-theme="dark"] .pulse-notification-info small {
+  color: #aaa !important;
+}
+
+/* Buttons */
+html[data-theme="dark"] .pulse-accept {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+html[data-theme="dark"] .pulse-reject,
+html[data-theme="dark"] .pulse-delete-btn,
+html[data-theme="dark"] .pulse-clear-btn {
+  background: rgba(255,255,255,0.08) !important;
+  color: #fff !important;
+  border: 1px solid #444 !important;
+}
+
+/* Icons and badges */
+html[data-theme="dark"] .pulse-back,
+html[data-theme="dark"] .pulse-avatar-placeholder,
+html[data-theme="dark"] .pulse-notification-icon {
+  background: rgba(255,255,255,0.09) !important;
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .pulse-unread-badge {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+/* Keep light appearance untouched */
+
+
+/* =========================================
+   PULSE — FINAL PURE BLACK & WHITE THEME
+========================================= */
+
+html[data-theme="dark"] .pulse-page {
+  background: #000 !important;
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  box-shadow: none !important;
+}
+
+/* Remove mocha background from every main section */
+html[data-theme="dark"] .pulse-page .pulse-header,
+html[data-theme="dark"] .pulse-page .pulse-content,
+html[data-theme="dark"] .pulse-page .pulse-section,
+html[data-theme="dark"] .pulse-page .pulse-section-heading,
+html[data-theme="dark"] .pulse-page .pulse-list,
+html[data-theme="dark"] .pulse-page .pulse-tabs {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* Main headings */
+html[data-theme="dark"] .pulse-page h1,
+html[data-theme="dark"] .pulse-page h2,
+html[data-theme="dark"] .pulse-page h3,
+html[data-theme="dark"] .pulse-page h4,
+html[data-theme="dark"] .pulse-page strong {
+  color: #fff !important;
+}
+
+/* Secondary text */
+html[data-theme="dark"] .pulse-page p,
+html[data-theme="dark"] .pulse-page small,
+html[data-theme="dark"] .pulse-page .pulse-user-info span,
+html[data-theme="dark"] .pulse-page .pulse-notification-info small {
+  color: #bdbdbd !important;
+}
+
+/* Tabs */
+html[data-theme="dark"] .pulse-page .pulse-tab {
+  background: rgba(255,255,255,0.045) !important;
+  color: #ddd !important;
+  border: 1px solid #333 !important;
+}
+
+html[data-theme="dark"] .pulse-page .pulse-tab.active {
+  background: #fff !important;
+  color: #000 !important;
+  border-color: #fff !important;
+}
+
+html[data-theme="dark"] .pulse-page .pulse-tab.active svg,
+html[data-theme="dark"] .pulse-page .pulse-tab.active span {
+  color: #000 !important;
+}
+
+/* Empty state — black glass */
+html[data-theme="dark"] .pulse-page .pulse-empty,
+html[data-theme="dark"] .pulse-page .pulse-state {
+  background: rgba(255,255,255,0.035) !important;
+  background-color: rgba(255,255,255,0.035) !important;
+  border: 1px solid #292929 !important;
+  border-radius: 18px !important;
+  color: #bdbdbd !important;
+}
+
+html[data-theme="dark"] .pulse-page .pulse-empty h3,
+html[data-theme="dark"] .pulse-page .pulse-empty svg {
+  color: #fff !important;
+}
+
+/* Request and notification cards */
+html[data-theme="dark"] .pulse-page .pulse-card,
+html[data-theme="dark"] .pulse-page .pulse-notification {
+  background: rgba(255,255,255,0.045) !important;
+  border: 1px solid #292929 !important;
+  color: #fff !important;
+}
+
+html[data-theme="dark"] .pulse-page .pulse-notification.unread {
+  background: rgba(255,255,255,0.09) !important;
+}
+
+/* Buttons */
+html[data-theme="dark"] .pulse-page .pulse-accept {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+html[data-theme="dark"] .pulse-page .pulse-reject,
+html[data-theme="dark"] .pulse-page .pulse-delete-btn,
+html[data-theme="dark"] .pulse-page .pulse-clear-btn,
+html[data-theme="dark"] .pulse-page .pulse-back {
+  background: #1b1b1b !important;
+  color: #fff !important;
+  border: 1px solid #383838 !important;
+}
+
+/* Badges and icons */
+html[data-theme="dark"] .pulse-page .pulse-tab-count,
+html[data-theme="dark"] .pulse-page .pulse-section-heading > span,
+html[data-theme="dark"] .pulse-page .pulse-notification-icon,
+html[data-theme="dark"] .pulse-page .pulse-avatar-placeholder {
+  background: #242424 !important;
+  color: #fff !important;
+}
+
+/* No brown hover effects */
+html[data-theme="dark"] .pulse-page button:hover {
+  border-color: #777 !important;
+}
+
+html[data-theme="dark"] .pulse-page .pulse-error {
+  background: #1a1a1a !important;
+  color: #ffb4b4 !important;
+  border-color: #444 !important;
+}
+
+/* PULSE — FINAL BLACK & WHITE TRANSPARENT LAYOUT */
+
+html[data-theme="dark"] body .hey-layout .layout-main .layout-content,
+html[data-theme="dark"] body .hey-layout .layout-main .layout-content > .pulse-page,
+html[data-theme="dark"] body .hey-layout .layout-main .layout-content .pulse-page,
+html[data-theme="dark"] body .pulse-page,
+html[data-theme="dark"] body .pulse-page .pulse-container,
+html[data-theme="dark"] body .pulse-page .pulse-content,
+html[data-theme="dark"] body .pulse-page .pulse-section {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+/* PULSE — REMOVE EMPTY STATE BOX IN DARK MODE */
+html[data-theme="dark"] body .pulse-page .pulse-empty,
+html[data-theme="dark"] body .pulse-page .pulse-state {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* PULSE — TRANSPARENT ACTIVITY NOTIFICATIONS */
+html[data-theme="dark"] body .pulse-page .pulse-notification,
+html[data-theme="dark"] body .pulse-page .pulse-notification.unread {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: none !important;
+}
+
+/* Keep notification content visible */
+html[data-theme="dark"] body .pulse-page .pulse-notification-info,
+html[data-theme="dark"] body .pulse-page .pulse-notification-info strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] body .pulse-page .pulse-notification-info p,
+html[data-theme="dark"] body .pulse-page .pulse-notification-info small {
+  color: #bdbdbd !important;
+}

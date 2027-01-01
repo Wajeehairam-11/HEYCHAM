@@ -1,0 +1,797 @@
+.mood-page {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 32px 28px 60px;
+  color: #49382F;
+}
+
+.mood-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.mood-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #A17D64;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.mood-heading h1 {
+  font-size: clamp(27px, 4vw, 36px);
+  margin: 10px 0 7px;
+  color: #49382F;
+  font-weight: 800;
+}
+
+.mood-heading p {
+  margin: 0;
+  color: #927D70;
+  font-size: 14px;
+}
+
+.mood-refresh {
+  width: 43px;
+  height: 43px;
+  border: 1px solid #E9DED3;
+  background: #FFFFFF;
+  color: #765747;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.mood-refresh:hover {
+  background: #F3EAE0;
+}
+
+.mood-editor,
+.my-current-mood,
+.friend-mood-card {
+  background: #FFFFFF;
+  border: 1px solid #EEE4DA;
+  border-radius: 20px;
+}
+
+.mood-editor {
+  padding: 28px;
+}
+
+.mood-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.mood-section-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mood-step {
+  width: 31px;
+  height: 31px;
+  border-radius: 10px;
+  background: #F3E8DC;
+  color: #765747;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.mood-section-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  color: #49382F;
+}
+
+.mood-small-text {
+  font-size: 12px;
+  color: #A18C7D;
+}
+
+.mood-options {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.mood-option {
+  min-height: 105px;
+  padding: 13px 7px;
+  border: 1px solid #EEE5DC;
+  border-radius: 15px;
+  background: #FFFCF9;
+  color: #665044;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mood-option:hover {
+  background: var(--mood-color);
+  border-color: var(--mood-color);
+  transform: translateY(-2px);
+}
+
+.mood-option.selected {
+  background: var(--mood-color);
+  border: 2px solid #A47A60;
+  box-shadow: 0 4px 12px rgba(118, 87, 71, 0.12);
+}
+
+.mood-option-emoji {
+  font-size: 29px;
+}
+
+.mood-form-divider {
+  height: 1px;
+  background: #F0E8E0;
+  margin: 27px 0;
+}
+
+.mood-note-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  height: 53px;
+  background: #FFFCF9;
+  border: 1px solid #EDE2D8;
+  border-radius: 13px;
+  color: #A17D64;
+}
+
+.mood-note-wrapper input {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #49382F;
+  font-size: 13px;
+}
+
+.mood-note-wrapper input::placeholder {
+  color: #B5A397;
+}
+
+.mood-note-wrapper > span {
+  color: #AA988A;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.mood-duration-section {
+  margin-top: 23px;
+}
+
+.mood-duration-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  color: #765747;
+  font-weight: 700;
+  margin-bottom: 13px;
+}
+
+.mood-duration-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.mood-duration-options button {
+  border: 1px solid #E9DED3;
+  background: #FFFCF9;
+  color: #765747;
+  padding: 10px 19px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mood-duration-options button.active {
+  background: #765747;
+  border-color: #765747;
+  color: #FFFFFF;
+}
+
+.mood-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.mood-save-button,
+.mood-delete-button {
+  min-height: 46px;
+  padding: 0 20px;
+  border-radius: 12px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mood-save-button {
+  background: #765747;
+  color: #FFFFFF;
+  border: 1px solid #765747;
+}
+
+.mood-save-button:hover {
+  background: #604333;
+}
+
+.mood-save-button:disabled,
+.mood-delete-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mood-delete-button {
+  background: transparent;
+  border: 1px solid #E8D9CF;
+  color: #A36D5B;
+}
+
+.mood-delete-button:hover {
+  background: #FBF0EC;
+}
+
+.my-current-mood {
+  margin-top: 20px;
+  padding: 23px 25px;
+  background: linear-gradient(120deg, #F8EDE3, #FFF9F3);
+}
+
+.current-mood-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.current-mood-top h3 {
+  margin: 8px 0 0;
+  font-size: 18px;
+  color: #49382F;
+}
+
+.current-mood-emoji {
+  font-size: 38px;
+}
+
+.current-mood-note {
+  color: #765747;
+  font-size: 13px;
+  margin: 16px 0;
+}
+
+.current-mood-expiry,
+.friend-mood-expiry {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #9A8272;
+  font-size: 11px;
+}
+
+.friends-moods-section {
+  margin-top: 38px;
+}
+
+.friends-moods-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.friends-moods-heading h2 {
+  font-size: 22px;
+  color: #49382F;
+  margin: 7px 0 5px;
+}
+
+.friends-moods-heading p {
+  font-size: 13px;
+  color: #927D70;
+  margin: 0;
+}
+
+.friends-mood-count {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: #F1E4D8;
+  color: #765747;
+  border-radius: 11px;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.friends-mood-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.friend-mood-card {
+  padding: 20px;
+}
+
+.friend-mood-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.friend-mood-avatar {
+  width: 43px;
+  height: 43px;
+  object-fit: cover;
+  border-radius: 50%;
+  background: #EDE0D5;
+}
+
+.friend-mood-avatar.placeholder {
+  display: grid;
+  place-items: center;
+  color: #765747;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.friend-mood-identity h3 {
+  font-size: 13px;
+  margin: 0 0 4px;
+  color: #49382F;
+}
+
+.friend-mood-identity span {
+  font-size: 11px;
+  color: #A18C7D;
+}
+
+.friend-mood-content {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 22px 0;
+  padding: 14px;
+  background: #FBF6F1;
+  border-radius: 13px;
+}
+
+.friend-mood-emoji {
+  font-size: 32px;
+}
+
+.friend-mood-content strong {
+  color: #765747;
+  font-size: 14px;
+}
+
+.friend-mood-content p {
+  margin: 5px 0 0;
+  color: #927D70;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.mood-empty-state {
+  padding: 45px 20px;
+  text-align: center;
+  background: #FFFFFF;
+  border: 1px dashed #E5D7CA;
+  border-radius: 18px;
+}
+
+.mood-empty-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 15px;
+  background: #F4E9DE;
+  color: #8B6B56;
+  border-radius: 18px;
+}
+
+.mood-empty-state h3 {
+  color: #49382F;
+  font-size: 16px;
+  margin: 0 0 8px;
+}
+
+.mood-empty-state p {
+  max-width: 350px;
+  margin: auto;
+  color: #9A8779;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.mood-alert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 15px;
+  margin-bottom: 17px;
+  border-radius: 11px;
+  font-size: 13px;
+}
+
+.mood-error {
+  color: #A34F45;
+  background: #FFF0ED;
+  border: 1px solid #F3D4CE;
+}
+
+.mood-success {
+  color: #527C61;
+  background: #EDF7EF;
+  border: 1px solid #D5EADB;
+}
+
+.mood-loading {
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  color: #765747;
+  font-size: 13px;
+}
+
+.mood-spinner {
+  animation: mood-spin 1s linear infinite;
+}
+
+@keyframes mood-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* DARK MODE — BLACK & WHITE GLASS */
+
+html[data-theme="dark"] .mood-page {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-heading h1,
+html[data-theme="dark"] .mood-section-heading h2,
+html[data-theme="dark"] .friends-moods-heading h2,
+html[data-theme="dark"] .friend-mood-identity h3,
+html[data-theme="dark"] .mood-empty-state h3,
+html[data-theme="dark"] .current-mood-top h3 {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-heading p,
+html[data-theme="dark"] .friends-moods-heading p {
+  color: #A8A8A8;
+}
+
+html[data-theme="dark"] .mood-eyebrow {
+  color: #BDBDBD;
+}
+
+/* Main cards */
+html[data-theme="dark"] .mood-editor,
+html[data-theme="dark"] .friend-mood-card,
+html[data-theme="dark"] .mood-empty-state,
+html[data-theme="dark"] .mood-refresh {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+}
+
+/* Mood options */
+html[data-theme="dark"] .mood-option {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-option:hover {
+  background: var(--mood-color);
+  color: #171717;
+}
+
+html[data-theme="dark"] .mood-option.selected {
+  background: var(--mood-color);
+  color: #171717;
+  border: 2px solid #FFFFFF;
+  box-shadow: none;
+}
+
+/* Form */
+html[data-theme="dark"] .mood-note-wrapper {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-note-wrapper input {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-note-wrapper input::placeholder {
+  color: #888888;
+}
+
+html[data-theme="dark"] .mood-note-wrapper > span,
+html[data-theme="dark"] .mood-small-text {
+  color: #999999;
+}
+
+html[data-theme="dark"] .mood-form-divider {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .mood-step,
+html[data-theme="dark"] .friends-mood-count,
+html[data-theme="dark"] .mood-empty-icon {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-duration-label {
+  color: #E5E5E5;
+}
+
+html[data-theme="dark"] .mood-duration-options button {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-duration-options button.active {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+}
+
+/* Buttons */
+html[data-theme="dark"] .mood-save-button {
+  background: #FFFFFF;
+  color: #000000;
+  border-color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-save-button:hover {
+  background: #E5E5E5;
+}
+
+html[data-theme="dark"] .mood-delete-button {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-delete-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+html[data-theme="dark"] .mood-refresh {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-refresh:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Current mood */
+html[data-theme="dark"] .my-current-mood {
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="dark"] .current-mood-note {
+  color: #D0D0D0;
+}
+
+html[data-theme="dark"] .current-mood-expiry,
+html[data-theme="dark"] .friend-mood-expiry {
+  color: #999999;
+}
+
+/* Friends' moods */
+html[data-theme="dark"] .friend-mood-content {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+html[data-theme="dark"] .friend-mood-content strong {
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .friend-mood-content p {
+  color: #B0B0B0;
+}
+
+html[data-theme="dark"] .friend-mood-avatar {
+  background: #262626;
+}
+
+html[data-theme="dark"] .friend-mood-avatar.placeholder {
+  color: #FFFFFF;
+}
+
+/* Empty state */
+html[data-theme="dark"] .mood-empty-state {
+  background: transparent;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+html[data-theme="dark"] .mood-empty-icon {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+html[data-theme="dark"] .mood-empty-state p {
+  color: #A8A8A8;
+}
+
+/* Alerts */
+html[data-theme="dark"] .mood-error {
+  background: rgba(255, 70, 70, 0.09);
+  border-color: rgba(255, 100, 100, 0.2);
+  color: #FFAAAA;
+}
+
+html[data-theme="dark"] .mood-success {
+  background: rgba(70, 200, 120, 0.09);
+  border-color: rgba(70, 200, 120, 0.2);
+  color: #A5E5B9;
+}
+
+/* Loading */
+html[data-theme="dark"] .mood-loading {
+  color: #FFFFFF;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .mood-options {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .mood-page {
+    padding: 23px 15px 35px;
+  }
+
+  .mood-heading {
+    margin-bottom: 21px;
+  }
+
+  .mood-heading h1 {
+    font-size: 27px;
+  }
+
+  .mood-editor {
+    padding: 19px 15px;
+    border-radius: 17px;
+  }
+
+  .mood-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+  }
+
+  .mood-option {
+    min-height: 91px;
+    font-size: 11px;
+  }
+
+  .mood-option-emoji {
+    font-size: 26px;
+  }
+
+  .mood-section-heading h2 {
+    font-size: 15px;
+  }
+
+  .mood-small-text {
+    font-size: 10px;
+  }
+
+  .mood-duration-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+  }
+
+  .mood-duration-options button {
+    padding: 10px 5px;
+    font-size: 11px;
+  }
+
+  .mood-actions {
+    flex-direction: column;
+  }
+
+  .mood-save-button,
+  .mood-delete-button {
+    width: 100%;
+  }
+
+  .friends-mood-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .friends-moods-heading h2 {
+    font-size: 20px;
+  }
+
+  .my-current-mood {
+    padding: 19px;
+  }
+}
+
+@media (max-width: 360px) {
+  .mood-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* DARK MODE — SHARE MOOD BUTTON VISIBILITY FIX */
+
+html[data-theme="dark"] .mood-page .mood-save-button {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 1px solid #FFFFFF !important;
+  font-weight: 800 !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+
+html[data-theme="dark"] .mood-page .mood-save-button svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+}
+
+html[data-theme="dark"] .mood-page .mood-save-button:disabled {
+  background: #E5E5E5 !important;
+  color: #333333 !important;
+  opacity: 1 !important;
+}
+
+/* REMOVE GREY BACKGROUND BEHIND FRIENDS MOODS */
+
+html[data-theme="dark"] .mood-page .friends-moods-section {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}

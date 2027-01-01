@@ -1,0 +1,1034 @@
+.gp-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(40, 28, 23, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.gp-container {
+  width: min(100%, 620px);
+  max-height: 94vh;
+  overflow-y: auto;
+  background: #FAF6F1;
+  color: #49382F;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 20px 70px rgba(40, 28, 23, 0.2);
+}
+
+.gp-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid #E8D8C3;
+  padding-bottom: 18px;
+}
+
+.gp-header > div {
+  flex: 1;
+}
+
+.gp-header span,
+.gp-emoji > span,
+.gp-wyr > span {
+  font-size: 10px;
+  letter-spacing: 1.6px;
+  font-weight: 800;
+  color: #A17C63;
+}
+
+.gp-header h1 {
+  margin: 4px 0 0;
+  font-size: 23px;
+}
+
+.gp-back,
+.gp-control {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #E8D8C3;
+  background: #fff;
+  color: #765747;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.gp-stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  gap: 12px;
+}
+
+.gp-stats div,
+.gp-score-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #EDE1D5;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.gp-game-area {
+  min-height: 350px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 0;
+}
+
+.gp-footer {
+  border-top: 1px solid #E8D8C3;
+  padding-top: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: #A17C63;
+}
+
+.gp-exit-btn {
+  display: block;
+  margin: 16px auto 0;
+  border: none;
+  background: transparent;
+  color: #967762;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.gp-pause-screen,
+.gp-result-screen {
+  text-align: center;
+  width: 100%;
+}
+
+.gp-pause-screen > svg,
+.gp-result-screen > svg {
+  color: #B58A68;
+}
+
+.gp-pause-screen button,
+.gp-result-screen button,
+.gp-emoji button,
+.gp-next-question {
+  background: #765747;
+  color: white;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  margin-top: 16px;
+}
+
+/* ROCK PAPER SCISSORS */
+
+.gp-rps {
+  width: 100%;
+  text-align: center;
+}
+
+.gp-rps-options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.gp-rps-options button {
+  width: 115px;
+  height: 120px;
+  border: 1px solid #E8D8C3;
+  border-radius: 18px;
+  background: white;
+  color: #765747;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gp-rps-options span {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.gp-rps-result {
+  background: #EDE1D5;
+  padding: 16px;
+  border-radius: 15px;
+}
+
+/* 2048 */
+
+.gp-2048 {
+  width: 100%;
+  max-width: 360px;
+  text-align: center;
+}
+
+.gp-score-box {
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.gp-2048-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  background: #B9A18C;
+  padding: 9px;
+  border-radius: 15px;
+}
+
+.gp-2048-cell {
+  aspect-ratio: 1;
+  background: #E8D8C3;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-size: clamp(16px, 5vw, 25px);
+  font-weight: 800;
+  color: #49382F;
+}
+
+.tile-2 { background: #F4E9DC; }
+.tile-4 { background: #EAD4BD; }
+.tile-8 { background: #DDBB98; }
+.tile-16 { background: #D1A47D; color: white; }
+.tile-32 { background: #BC8966; color: white; }
+.tile-64 { background: #A87353; color: white; }
+.tile-128,
+.tile-256,
+.tile-512,
+.tile-1024,
+.tile-2048 {
+  background: #765747;
+  color: white;
+}
+
+.gp-mobile-arrows {
+  margin-top: 14px;
+}
+
+.gp-mobile-arrows button {
+  border: none;
+  background: #E8D8C3;
+  color: #49382F;
+  border-radius: 9px;
+  width: 43px;
+  height: 38px;
+  margin: 3px;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+/* MEMORY MATCH */
+
+.gp-memory {
+  width: 100%;
+  max-width: 390px;
+}
+
+.gp-memory-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.gp-memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.gp-memory-card {
+  aspect-ratio: 1;
+  border: 1px solid #D9C3AE;
+  border-radius: 13px;
+  background: #E8D8C3;
+  color: #765747;
+  font-size: 26px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gp-memory-card.revealed {
+  background: white;
+}
+
+/* SNAKE */
+
+.gp-snake {
+  width: 100%;
+  max-width: 360px;
+}
+
+.gp-snake-board {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 2px;
+  background: #E8D8C3;
+  padding: 6px;
+  border-radius: 12px;
+  aspect-ratio: 1;
+}
+
+.gp-snake-cell {
+  background: #FAF6F1;
+  border-radius: 3px;
+}
+
+.gp-snake-cell.snake-part {
+  background: #A17C63;
+}
+
+.gp-snake-cell.snake-head {
+  background: #49382F;
+}
+
+.gp-snake-cell.snake-food {
+  background: #D58D72;
+  border-radius: 50%;
+}
+
+.gp-snake-controls {
+  text-align: center;
+  margin-top: 12px;
+}
+
+.gp-snake-controls button {
+  width: 43px;
+  height: 38px;
+  border: none;
+  background: #E8D8C3;
+  color: #49382F;
+  border-radius: 9px;
+  margin: 3px;
+  font-size: 19px;
+}
+
+/* HANGMAN */
+
+.gp-hangman {
+  width: 100%;
+  text-align: center;
+}
+
+.gp-hangman-word {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 25px 0;
+}
+
+.gp-hangman-word span {
+  min-width: 22px;
+  border-bottom: 3px solid #A17C63;
+  font-size: 23px;
+  font-weight: 800;
+  padding-bottom: 5px;
+}
+
+.gp-alphabet {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 20px;
+}
+
+.gp-alphabet button {
+  width: 36px;
+  height: 38px;
+  border: 1px solid #E8D8C3;
+  border-radius: 8px;
+  background: white;
+  color: #765747;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gp-alphabet button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.gp-answer {
+  font-weight: 800;
+  margin-top: 18px;
+}
+
+/* WOULD YOU RATHER */
+
+.gp-wyr {
+  width: 100%;
+  text-align: center;
+}
+
+.gp-wyr h2 {
+  margin: 12px 0 25px;
+}
+
+.gp-wyr > button:not(.gp-next-question) {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 80px;
+  margin: 12px 0;
+  padding: 15px;
+  text-align: left;
+  border: 1px solid #E8D8C3;
+  border-radius: 15px;
+  background: white;
+  color: #49382F;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.gp-wyr > button span {
+  background: #E8D8C3;
+  padding: 10px 13px;
+  border-radius: 10px;
+}
+
+.gp-wyr > button.selected {
+  border-color: #A17C63;
+  background: #F0E4D8;
+}
+
+/* EMOJI GUESS */
+
+.gp-emoji {
+  width: 100%;
+  text-align: center;
+}
+
+.gp-emoji-clue {
+  font-size: clamp(45px, 10vw, 68px);
+  margin: 30px 0;
+}
+
+.gp-emoji input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #D9C3AE;
+  border-radius: 12px;
+  outline: none;
+  background: white;
+  color: #49382F;
+}
+
+.gp-emoji input:focus {
+  border-color: #A17C63;
+}
+
+@media (max-width: 600px) {
+  .gp-overlay {
+    padding: 0;
+    align-items: stretch;
+  }
+
+  .gp-container {
+    width: 100%;
+    max-height: 100%;
+    min-height: 100%;
+    border-radius: 0;
+    padding: 18px;
+  }
+
+  .gp-game-area {
+    min-height: 400px;
+  }
+
+  .gp-rps-options {
+    gap: 8px;
+  }
+
+  .gp-rps-options button {
+    width: 95px;
+    height: 105px;
+  }
+
+  .gp-memory-grid {
+    gap: 7px;
+  }
+
+  .gp-memory-card {
+    font-size: 22px;
+  }
+}
+
+html[data-theme="dark"] .gp-container {
+  background: #251D1A;
+  color: #F5E8DC;
+}
+
+html[data-theme="dark"] .gp-header {
+  border-color: #49382F;
+}
+
+html[data-theme="dark"] .gp-back,
+html[data-theme="dark"] .gp-control,
+html[data-theme="dark"] .gp-rps-options button,
+html[data-theme="dark"] .gp-memory-card.revealed,
+html[data-theme="dark"] .gp-wyr > button:not(.gp-next-question),
+html[data-theme="dark"] .gp-emoji input,
+html[data-theme="dark"] .gp-alphabet button {
+  background: #382B26;
+  color: #F5E8DC;
+  border-color: #5A4438;
+}
+/* ===== HEYCHAM GAMEPLAY MOBILE RESPONSIVE ===== */
+
+.gp-overlay,
+.gp-container {
+  box-sizing: border-box;
+}
+
+.gp-container {
+  width: min(100%, 620px);
+  min-width: 0;
+}
+
+.gp-game-area {
+  width: 100%;
+  min-width: 0;
+}
+
+.gp-game-area > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Laptop/Desktop keyboard instructions */
+.gp-keyboard-hint {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #947E70;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+  .gp-overlay {
+    padding: 0;
+    align-items: stretch;
+    overflow: hidden;
+  }
+
+  .gp-container {
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px 14px;
+    border-radius: 0;
+  }
+
+  .gp-header h1 {
+    font-size: 20px;
+  }
+
+  .gp-stats {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0;
+  }
+
+  .gp-stats div {
+    flex: 1;
+    justify-content: center;
+    padding: 9px;
+    font-size: 11px;
+  }
+
+  .gp-game-area {
+    min-height: 0;
+    padding: 20px 0;
+  }
+
+  .gp-2048,
+  .gp-snake,
+  .gp-memory {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .gp-2048-board {
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .gp-snake-board {
+    width: min(100%, 330px);
+    margin: auto;
+  }
+
+  .gp-memory-grid {
+    gap: 8px;
+  }
+
+  .gp-memory-card {
+    font-size: clamp(18px, 6vw, 25px);
+  }
+
+  .gp-rps-options {
+    gap: 8px;
+  }
+
+  .gp-rps-options button {
+    flex: 1;
+    min-width: 0;
+    max-width: 110px;
+  }
+
+  .gp-wyr h2 {
+    font-size: 19px;
+  }
+
+  .gp-alphabet {
+    gap: 6px;
+  }
+
+  .gp-alphabet button {
+    width: 34px;
+    height: 38px;
+  }
+
+  .gp-footer {
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  /* Mobile par arrow buttons aur laptop instructions hide */
+  .gp-mobile-arrows,
+  .gp-snake-controls,
+  .gp-keyboard-hint {
+    display: none !important;
+  }
+}
+
+/* Small mobile screens */
+@media (max-width: 360px) {
+  .gp-container {
+    padding: 13px 10px;
+  }
+
+  .gp-header h1 {
+    font-size: 18px;
+  }
+
+  .gp-2048-board {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .gp-memory-grid {
+    gap: 5px;
+  }
+
+  .gp-rps-options button {
+    height: 95px;
+    font-size: 12px;
+  }
+}
+/* Laptop keyboard instructions */
+.gp-keyboard-hint {
+  display: block;
+  text-align: center;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #947E70;
+}
+
+@media (max-width: 600px) {
+  .gp-keyboard-hint,
+  .gp-mobile-arrows,
+  .gp-snake-controls {
+    display: none !important;
+  }
+}
+/* GAME RESULT SUMMARY */
+.gp-result-summary {
+  margin: 18px auto;
+  padding: 14px;
+  max-width: 340px;
+  border-radius: 14px;
+  background: #EDE1D5;
+}
+
+.gp-result-summary p {
+  margin: 7px 0;
+  font-size: 14px;
+  color: #765747;
+}
+
+/* MOBILE GAME CONTROLS */
+.gp-mobile-arrows,
+.gp-snake-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  margin: 16px auto;
+}
+
+.gp-mobile-arrows > div,
+.gp-snake-controls > div {
+  display: flex;
+  gap: 8px;
+}
+
+.gp-mobile-arrows button,
+.gp-snake-controls button {
+  width: 44px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #E8D8C3;
+  border-radius: 12px;
+  background: #fff;
+  color: #765747;
+  cursor: pointer;
+}
+
+.gp-2048-board {
+  touch-action: none;
+}
+
+.gp-result-screen button + button,
+.gp-pause-screen button + button {
+  margin-left: 8px;
+}
+
+@media (max-width: 600px) {
+  .gp-result-screen button,
+  .gp-pause-screen button {
+    margin: 8px 4px;
+  }
+
+  .gp-result-summary {
+    width: 100%;
+  }
+
+  .gp-mobile-arrows button,
+  .gp-snake-controls button {
+    width: 48px;
+    height: 46px;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* =========================================
+   HEYCHAM GAMEPLAY — PURE BLACK & WHITE DARK
+========================================= */
+
+html[data-theme="dark"] .gp-overlay {
+  background: rgba(0, 0, 0, 0.88) !important;
+}
+
+html[data-theme="dark"] .gp-container {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #292929;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.7);
+}
+
+/* HEADER */
+
+html[data-theme="dark"] .gp-header {
+  border-color: #303030 !important;
+}
+
+html[data-theme="dark"] .gp-header h1,
+html[data-theme="dark"] .gp-header span {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-back,
+html[data-theme="dark"] .gp-control {
+  background: #1A1A1A !important;
+  color: #FFFFFF !important;
+  border-color: #333333 !important;
+}
+
+/* SCORE CARDS */
+
+html[data-theme="dark"] .gp-stats div,
+html[data-theme="dark"] .gp-score-box {
+  background: #171717 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #303030 !important;
+}
+
+/* GAME AREA */
+
+html[data-theme="dark"] .gp-game-area {
+  color: #FFFFFF !important;
+}
+
+/* RESULT AND PAUSE SCREENS */
+
+html[data-theme="dark"] .gp-result-screen,
+html[data-theme="dark"] .gp-pause-screen {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-result-screen h2,
+html[data-theme="dark"] .gp-pause-screen h2,
+html[data-theme="dark"] .gp-result-screen p,
+html[data-theme="dark"] .gp-pause-screen p {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-result-screen > svg,
+html[data-theme="dark"] .gp-pause-screen > svg {
+  color: #FFFFFF !important;
+}
+
+/* RESULT SUMMARY — screenshot wala white box */
+
+html[data-theme="dark"] .gp-result-summary {
+  background: #171717 !important;
+  border: 1px solid #303030 !important;
+}
+
+html[data-theme="dark"] .gp-result-summary p {
+  color: #D0D0D0 !important;
+}
+
+/* GAME BUTTONS */
+
+html[data-theme="dark"] .gp-pause-screen button,
+html[data-theme="dark"] .gp-result-screen button,
+html[data-theme="dark"] .gp-emoji button,
+html[data-theme="dark"] .gp-next-question {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+  border: 1px solid #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-exit-btn {
+  color: #FFFFFF !important;
+}
+
+/* ROCK PAPER SCISSORS */
+
+html[data-theme="dark"] .gp-rps,
+html[data-theme="dark"] .gp-rps h2 {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-rps-options button {
+  background: #171717 !important;
+  color: #FFFFFF !important;
+  border-color: #383838 !important;
+}
+
+html[data-theme="dark"] .gp-rps-result {
+  background: #171717 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #303030 !important;
+}
+
+/* 2048 */
+
+html[data-theme="dark"] .gp-2048 {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-2048-board {
+  background: #242424 !important;
+}
+
+html[data-theme="dark"] .gp-2048-cell {
+  background: #171717 !important;
+  color: #FFFFFF !important;
+  border: 1px solid #303030;
+}
+
+html[data-theme="dark"] .gp-2048-cell.tile-2 {
+  background: #303030 !important;
+}
+
+html[data-theme="dark"] .gp-2048-cell.tile-4 {
+  background: #414141 !important;
+}
+
+html[data-theme="dark"] .gp-2048-cell.tile-8,
+html[data-theme="dark"] .gp-2048-cell.tile-16 {
+  background: #595959 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-2048-cell.tile-32,
+html[data-theme="dark"] .gp-2048-cell.tile-64 {
+  background: #777777 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-2048-cell.tile-128,
+html[data-theme="dark"] .gp-2048-cell.tile-256,
+html[data-theme="dark"] .gp-2048-cell.tile-512,
+html[data-theme="dark"] .gp-2048-cell.tile-1024,
+html[data-theme="dark"] .gp-2048-cell.tile-2048 {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+html[data-theme="dark"] .gp-mobile-arrows button,
+html[data-theme="dark"] .gp-snake-controls button {
+  background: #202020 !important;
+  color: #FFFFFF !important;
+  border-color: #383838 !important;
+}
+
+/* MEMORY MATCH */
+
+html[data-theme="dark"] .gp-memory {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-memory-card {
+  background: #202020 !important;
+  color: #FFFFFF !important;
+  border-color: #383838 !important;
+}
+
+html[data-theme="dark"] .gp-memory-card.revealed {
+  background: #FFFFFF !important;
+  color: #000000 !important;
+}
+
+/* SNAKE */
+
+html[data-theme="dark"] .gp-snake-board {
+  background: #292929 !important;
+}
+
+html[data-theme="dark"] .gp-snake-cell {
+  background: #111111 !important;
+}
+
+html[data-theme="dark"] .gp-snake-cell.snake-part {
+  background: #A0A0A0 !important;
+}
+
+html[data-theme="dark"] .gp-snake-cell.snake-head {
+  background: #FFFFFF !important;
+}
+
+/* HANGMAN */
+
+html[data-theme="dark"] .gp-hangman {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-hangman-word span {
+  color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-alphabet button {
+  background: #1A1A1A !important;
+  color: #FFFFFF !important;
+  border-color: #383838 !important;
+}
+
+/* WOULD YOU RATHER */
+
+html[data-theme="dark"] .gp-wyr {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-wyr > span {
+  color: #AAAAAA !important;
+}
+
+html[data-theme="dark"] .gp-wyr > button:not(.gp-next-question) {
+  background: #171717 !important;
+  color: #FFFFFF !important;
+  border-color: #383838 !important;
+}
+
+html[data-theme="dark"] .gp-wyr > button span {
+  background: #303030 !important;
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-wyr > button.selected {
+  background: #292929 !important;
+  border-color: #FFFFFF !important;
+}
+
+/* EMOJI GUESS */
+
+html[data-theme="dark"] .gp-emoji {
+  color: #FFFFFF !important;
+}
+
+html[data-theme="dark"] .gp-emoji > span {
+  color: #AAAAAA !important;
+}
+
+html[data-theme="dark"] .gp-emoji input {
+  background: #171717 !important;
+  color: #FFFFFF !important;
+  border-color: #383838 !important;
+}
+
+html[data-theme="dark"] .gp-emoji input::placeholder {
+  color: #888888 !important;
+}
+
+html[data-theme="dark"] .gp-emoji input:focus {
+  border-color: #FFFFFF !important;
+}
+
+/* FOOTER */
+
+html[data-theme="dark"] .gp-footer {
+  color: #AAAAAA !important;
+  border-color: #303030 !important;
+}
+
+html[data-theme="dark"] .gp-keyboard-hint {
+  color: #AAAAAA !important;
+}
+
+/* DISABLED CONTROLS */
+
+html[data-theme="dark"] .gp-container button:disabled {
+  opacity: 0.4;
+}

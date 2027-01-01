@@ -1,0 +1,3032 @@
+.games-page {
+  width: 100%;
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 28px 30px 45px;
+  color: #49382F;
+}
+
+/* HEADER */
+
+.games-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+}
+
+.games-eyebrow,
+.games-section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #A47C65;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.games-heading h1 {
+  margin: 10px 0 7px;
+  font-size: 34px;
+  font-weight: 800;
+  color: #49382F;
+}
+
+.games-heading p {
+  margin: 0;
+  color: #947E70;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.games-heading-decoration {
+  width: 95px;
+  height: 95px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  color: #946C56;
+  background: #EAD9C8;
+  transform: rotate(7deg);
+}
+
+/* DAILY MYSTERY */
+
+.daily-mystery-card {
+  min-height: 230px;
+  padding: 30px 35px;
+  border-radius: 24px;
+  background: linear-gradient(115deg, #765747, #9C725D);
+  color: #FFF9F2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.mystery-content {
+  max-width: 560px;
+  position: relative;
+  z-index: 1;
+}
+
+.mystery-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #F4D6BA;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.mystery-content h2 {
+  margin: 16px 0 10px;
+  font-size: 27px;
+  color: #FFF9F2;
+}
+
+.mystery-content p {
+  max-width: 480px;
+  color: #F1E2D6;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mystery-play-btn {
+  margin-top: 13px;
+  padding: 12px 17px;
+  border: none;
+  border-radius: 11px;
+  background: #F7E9DA;
+  color: #654938;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.mystery-decoration {
+  width: 150px;
+  height: 150px;
+  flex-shrink: 0;
+  border: 1px solid #D9B9A1;
+  border-radius: 40px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  transform: rotate(12deg);
+}
+
+.mystery-decoration span {
+  font-size: 105px;
+  font-weight: 800;
+  color: #EED8C4;
+  opacity: 0.8;
+}
+
+.mystery-decoration svg {
+  position: absolute;
+  top: 5px;
+  right: -8px;
+  color: #F9E6D2;
+}
+
+/* SECTION */
+
+.games-section {
+  margin-top: 38px;
+}
+
+.games-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.games-section-heading h2 {
+  margin: 6px 0 0;
+  font-size: 23px;
+  color: #49382F;
+}
+
+.games-section-heading > svg {
+  color: #A47C65;
+}
+
+/* DAILY CHALLENGES */
+
+.daily-challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.daily-challenge-card {
+  border-radius: 19px;
+  padding: 23px;
+  border: 1px solid #EDE1D6;
+  background: #FFFCF9;
+}
+
+.quiz-card {
+  background: #F5EAE1;
+}
+
+.knowspace-card {
+  background: #F1EAE3;
+}
+
+.challenge-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #FFF9F3;
+  border-radius: 14px;
+  color: #8A634F;
+  margin-bottom: 16px;
+}
+
+.daily-challenge-card > span {
+  color: #A17D66;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.daily-challenge-card h3 {
+  margin: 7px 0;
+  font-size: 20px;
+  color: #49382F;
+}
+
+.daily-challenge-card p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #907C6D;
+  min-height: 44px;
+}
+
+.daily-challenge-card button {
+  margin-top: 12px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #765747;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+/* SEARCH */
+
+.games-search {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  background: #FFFCF9;
+  border: 1px solid #E9DED4;
+  padding: 0 16px;
+  height: 48px;
+  border-radius: 13px;
+  color: #A18B7C;
+  margin-bottom: 18px;
+}
+
+.games-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #49382F;
+  font-size: 14px;
+}
+
+/* CATEGORY FILTER */
+
+.games-categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 17px;
+}
+
+.games-categories button {
+  flex-shrink: 0;
+  padding: 10px 15px;
+  border: 1px solid #E8DCD0;
+  border-radius: 30px;
+  background: #FFFCF9;
+  color: #856C5B;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.games-categories button.active {
+  background: #765747;
+  border-color: #765747;
+  color: white;
+}
+
+/* GAMES GRID */
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.game-card {
+  position: relative;
+  min-width: 0;
+  background: #FFFCF9;
+  border: 1px solid #EDE2D8;
+  border-radius: 18px;
+  padding: 19px;
+  transition: transform 0.2s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-3px);
+}
+
+.game-card-icon {
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  margin-bottom: 14px;
+}
+
+.game-card-icon.peach {
+  background: #F4E2D3;
+  color: #986D53;
+}
+
+.game-card-icon.rose {
+  background: #F4E1E2;
+  color: #A66F73;
+}
+
+.game-card-icon.lavender {
+  background: #EAE3EF;
+  color: #816B91;
+}
+
+.game-card-icon.mint {
+  background: #E0ECE4;
+  color: #648674;
+}
+
+.game-tag {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #F5EEE7;
+  color: #94735E;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.game-card h3 {
+  margin: 12px 0 6px;
+  font-size: 16px;
+  color: #49382F;
+}
+
+.game-card > p {
+  min-height: 42px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #948174;
+}
+
+.game-card-footer {
+  margin-top: 17px;
+  padding-top: 13px;
+  border-top: 1px solid #F0E8E0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+}
+
+.game-card-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #9B8879;
+  font-size: 10px;
+}
+
+.game-card-footer button {
+  border: none;
+  background: transparent;
+  color: #765747;
+  font-size: 12px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.games-empty {
+  grid-column: 1 / -1;
+  padding: 45px 15px;
+  text-align: center;
+  color: #967D6D;
+}
+
+.games-empty h3 {
+  color: #49382F;
+}
+
+/* FRIENDS BANNER */
+
+.friends-game-banner {
+  margin-top: 38px;
+  padding: 23px;
+  border-radius: 20px;
+  background: #F0E6DC;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.friends-game-icon {
+  width: 53px;
+  height: 53px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  color: #946B4F;
+  background: #FFF8F0;
+}
+
+.friends-game-banner > div:nth-child(2) {
+  flex: 1;
+}
+
+.friends-game-banner span {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: 800;
+  color: #A17B62;
+}
+
+.friends-game-banner h2 {
+  margin: 5px 0;
+  font-size: 18px;
+  color: #49382F;
+}
+
+.friends-game-banner p {
+  margin: 0;
+  font-size: 12px;
+  color: #927C6D;
+}
+
+.friends-game-banner button {
+  padding: 11px 15px;
+  border: none;
+  border-radius: 10px;
+  background: #765747;
+  color: white;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+.games-footer-note {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  color: #A18B7B;
+  font-size: 12px;
+}
+
+/* DARK MODE */
+
+html[data-theme="dark"] .games-page {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .games-heading h1,
+html[data-theme="dark"] .games-section-heading h2,
+html[data-theme="dark"] .game-card h3,
+html[data-theme="dark"] .daily-challenge-card h3,
+html[data-theme="dark"] .friends-game-banner h2,
+html[data-theme="dark"] .games-empty h3 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .games-heading p,
+html[data-theme="dark"] .game-card > p,
+html[data-theme="dark"] .daily-challenge-card p,
+html[data-theme="dark"] .friends-game-banner p {
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .game-card,
+html[data-theme="dark"] .games-search,
+html[data-theme="dark"] .games-categories button,
+html[data-theme="dark"] .daily-challenge-card {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .games-search input {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .game-card-footer {
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .game-tag {
+  background: var(--bg-hover);
+  color: var(--text-secondary);
+}
+
+html[data-theme="dark"] .friends-game-banner {
+  background: var(--bg-card);
+}
+
+html[data-theme="dark"] .friends-game-icon,
+html[data-theme="dark"] .challenge-icon {
+  background: var(--bg-hover);
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .games-categories button.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .games-page {
+    padding: 20px 15px 35px;
+  }
+
+  .games-heading h1 {
+    font-size: 28px;
+  }
+
+  .games-heading-decoration {
+    width: 68px;
+    height: 68px;
+  }
+
+  .games-heading-decoration svg {
+    width: 38px;
+  }
+
+  .daily-mystery-card {
+    min-height: 220px;
+    padding: 24px 20px;
+  }
+
+  .mystery-content h2 {
+    font-size: 22px;
+  }
+
+  .mystery-decoration {
+    width: 75px;
+    height: 75px;
+    position: absolute;
+    right: -12px;
+    top: 15px;
+    opacity: 0.35;
+  }
+
+  .mystery-decoration span {
+    font-size: 65px;
+  }
+
+  .daily-challenge-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .game-card {
+    padding: 13px;
+  }
+
+  .game-card h3 {
+    font-size: 14px;
+  }
+
+  .game-card > p {
+    font-size: 11px;
+  }
+
+  .game-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .friends-game-banner {
+    flex-wrap: wrap;
+    padding: 17px;
+  }
+
+  .friends-game-banner > div:nth-child(2) {
+    min-width: 0;
+  }
+
+  .friends-game-banner button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 350px) {
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* MOBILE RESPONSIVE FIX */
+
+@media (max-width: 600px) {
+  .games-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 16px 12px 30px;
+    overflow-x: hidden;
+    box-sizing: border-box;
+  }
+
+  .games-page * {
+    box-sizing: border-box;
+  }
+
+  .games-heading {
+    gap: 10px;
+    align-items: center;
+  }
+
+  .games-heading > div:first-child {
+    min-width: 0;
+  }
+
+  .games-heading h1 {
+    font-size: 25px;
+    overflow-wrap: anywhere;
+  }
+
+  .games-heading p {
+    font-size: 12px;
+  }
+
+  .games-heading-decoration {
+    flex: 0 0 55px;
+    width: 55px;
+    height: 55px;
+    border-radius: 17px;
+  }
+
+  .daily-mystery-card {
+    width: 100%;
+    min-width: 0;
+    padding: 22px 17px;
+    border-radius: 18px;
+  }
+
+  .mystery-content {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mystery-content h2 {
+    max-width: 260px;
+    font-size: 20px;
+    line-height: 1.35;
+  }
+
+  .mystery-content p {
+    max-width: 100%;
+    font-size: 12px;
+  }
+
+  .mystery-decoration {
+    right: -20px;
+    top: 10px;
+    pointer-events: none;
+  }
+
+  .games-section {
+    margin-top: 28px;
+    min-width: 0;
+  }
+
+  .games-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .daily-challenge-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .daily-challenge-card {
+    min-width: 0;
+    padding: 18px;
+  }
+
+  .games-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .games-search input {
+    width: 100%;
+    font-size: 16px;
+  }
+
+  .games-categories {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .games-categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .games-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .game-card {
+    min-width: 0;
+    padding: 12px 10px;
+    border-radius: 14px;
+  }
+
+  .game-card h3 {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .game-card > p {
+    min-height: 58px;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .game-card-footer {
+    gap: 8px;
+  }
+
+  .game-card-footer > span {
+    font-size: 10px;
+    flex-wrap: wrap;
+  }
+
+  .game-card-footer button {
+    min-height: 36px;
+  }
+
+  .friends-game-banner {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .friends-game-banner > div:nth-child(2) {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .friends-game-banner h2 {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .friends-game-banner p {
+    font-size: 11px;
+  }
+
+  .friends-game-banner button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .games-footer-note {
+    text-align: center;
+    font-size: 11px;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .games-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .game-card > p {
+    min-height: auto;
+  }
+}
+/* ===== HEYCHAM GAMES MOBILE OVERFLOW FIX ===== */
+
+.games-page {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+.games-page * {
+  box-sizing: border-box;
+}
+
+.daily-mystery-card,
+.daily-challenge-card,
+.friends-game-banner {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .games-page {
+    width: 100%;
+    padding: 16px 14px 100px !important;
+    margin: 0 !important;
+    overflow-x: clip !important;
+  }
+
+  .daily-mystery-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    padding: 20px 16px !important;
+  }
+
+  .mystery-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .mystery-content h2,
+  .mystery-content p {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .mystery-decoration {
+    right: -35px;
+    max-width: 40%;
+    pointer-events: none;
+  }
+
+  .daily-challenge-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    gap: 14px;
+  }
+
+  .daily-challenge-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .games-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100%;
+    gap: 12px;
+  }
+
+  .game-card {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .games-search {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .games-search input {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .games-categories {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .friends-game-banner {
+    width: 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+
+  .games-footer-note {
+    display: block !important;
+    width: 100%;
+    margin-top: 25px;
+    padding-bottom: 20px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .games-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+/* =================================
+   GAME CARD ACTION BUTTONS
+================================= */
+
+.game-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 15px;
+}
+
+.game-card-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 7px 9px;
+  border: 1px solid #E8DCD0;
+  border-radius: 9px;
+  background: #F8F0E9;
+  color: #765747;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-card-actions button:hover {
+  background: #EAD9C8;
+}
+
+.game-card-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =================================
+   MODAL OVERLAY
+================================= */
+
+.game-modal-overlay,
+.game-board-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  background: rgba(40, 27, 22, 0.65);
+  backdrop-filter: blur(5px);
+}
+
+.game-invite-modal,
+.game-board-modal {
+  width: 100%;
+  max-width: 440px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #FFFCF9;
+  border: 1px solid #EDE1D6;
+  border-radius: 22px;
+  padding: 23px;
+  color: #49382F;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.2);
+}
+
+.game-modal-header,
+.game-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.game-modal-header span,
+.game-board-header span {
+  color: #A47C65;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.game-modal-header h2,
+.game-board-header h2 {
+  margin: 5px 0 0;
+  font-size: 21px;
+  color: #49382F;
+}
+
+.game-modal-header > button,
+.game-board-header > button {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 10px;
+  background: #F3EAE1;
+  color: #765747;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.game-modal-description {
+  margin: 15px 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #927C6D;
+}
+
+/* =================================
+   FRIEND LIST
+================================= */
+
+.game-friends-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.game-friend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #EDE1D6;
+  border-radius: 13px;
+  background: #FFFCF9;
+}
+
+.game-friend-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.game-friend-info img {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.game-friend-info h4 {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: #49382F;
+}
+
+.game-friend-info span {
+  font-size: 11px;
+  color: #A18B7B;
+}
+
+.game-friend-item > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 9px;
+  background: #765747;
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-friend-item > button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.game-no-friends,
+.game-loading {
+  padding: 30px 12px;
+  text-align: center;
+  color: #927C6D;
+}
+
+.game-no-friends h3 {
+  margin: 12px 0 7px;
+  color: #49382F;
+}
+
+.game-no-friends p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.game-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* =================================
+   TIC TAC TOE BOARD
+================================= */
+
+.game-board-modal {
+  max-width: 430px;
+}
+
+.game-board-header {
+  padding-bottom: 17px;
+  border-bottom: 1px solid #EDE1D6;
+}
+
+.game-board-header > button:first-child {
+  margin-right: 3px;
+}
+
+.game-board-header > div {
+  flex: 1;
+}
+
+.game-board-content {
+  padding-top: 20px;
+  text-align: center;
+}
+
+.game-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  border-radius: 30px;
+  background: #F4E9DF;
+  color: #765747;
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 23px;
+}
+
+.tic-tac-toe-board {
+  width: min(100%, 310px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.tic-cell {
+  min-width: 0;
+  border: 1px solid #EAD9C8;
+  border-radius: 15px;
+  background: #F8F0E9;
+  color: #765747;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.tic-cell:not(:disabled):hover {
+  background: #EAD9C8;
+  transform: scale(0.97);
+}
+
+.tic-cell:disabled {
+  cursor: not-allowed;
+}
+
+.tic-cell.x {
+  color: #A66F73;
+}
+
+.tic-cell.o {
+  color: #648674;
+}
+
+.game-turn-note {
+  margin: 20px 0;
+  color: #927C6D;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.game-result {
+  margin: 20px 0;
+  padding: 17px;
+  border-radius: 15px;
+  background: #F4E9DF;
+  color: #946B4F;
+}
+
+.game-result h3 {
+  margin: 8px 0 5px;
+  color: #49382F;
+}
+
+.game-result p {
+  margin: 0;
+  font-size: 12px;
+  color: #927C6D;
+}
+
+/* =================================
+   WAITING SCREEN
+================================= */
+
+.game-waiting {
+  padding: 35px 10px;
+  color: #946B4F;
+}
+
+.game-waiting h3 {
+  margin: 15px 0 8px;
+  color: #49382F;
+}
+
+.game-waiting p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #927C6D;
+}
+
+.game-waiting button,
+.game-back-btn {
+  margin-top: 17px;
+  padding: 11px 17px;
+  border: none;
+  border-radius: 10px;
+  background: #765747;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.game-back-btn {
+  width: 100%;
+}
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.game-error {
+  margin: 12px 0;
+  color: #B34E55;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.games-error-toast {
+  position: fixed;
+  z-index: 10000;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 400px);
+  padding: 13px 15px;
+  border: 1px solid #E8DCD0;
+  border-radius: 12px;
+  background: #FFFCF9;
+  color: #765747;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.games-error-toast button {
+  border: none;
+  background: transparent;
+  color: #765747;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+/* =================================
+   LOADING
+================================= */
+
+.spin {
+  animation: gameSpin 0.8s linear infinite;
+}
+
+@keyframes gameSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.game-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(40, 27, 22, 0.65);
+  color: white;
+}
+
+/* =================================
+   DARK MODE
+================================= */
+
+html[data-theme="dark"] .game-invite-modal,
+html[data-theme="dark"] .game-board-modal {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .game-modal-header h2,
+html[data-theme="dark"] .game-board-header h2,
+html[data-theme="dark"] .game-no-friends h3,
+html[data-theme="dark"] .game-result h3,
+html[data-theme="dark"] .game-waiting h3 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .game-friend-item {
+  background: var(--bg-card);
+  border-color: var(--border-color);
+}
+
+html[data-theme="dark"] .game-friend-info h4 {
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .game-card-actions button {
+  background: var(--bg-hover);
+  border-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+html[data-theme="dark"] .game-status,
+html[data-theme="dark"] .game-result {
+  background: var(--bg-hover);
+  color: var(--primary);
+}
+
+html[data-theme="dark"] .tic-cell {
+  background: var(--bg-hover);
+  border-color: var(--border-color);
+}
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+  .game-card-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .game-card-actions button {
+    width: 100%;
+    justify-content: center;
+    padding: 8px 5px;
+    font-size: 10px;
+  }
+
+  .game-invite-modal,
+  .game-board-modal {
+    padding: 18px;
+    border-radius: 18px;
+    max-height: 88vh;
+  }
+
+  .game-friend-item {
+    padding: 10px;
+  }
+
+  .game-friend-info img {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tic-tac-toe-board {
+    gap: 7px;
+  }
+
+  .tic-cell {
+    border-radius: 12px;
+  }
+}
+/* ===== FINAL HEYCHAM MOBILE GAMES LAYOUT ===== */
+
+.games-page {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.games-page * {
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  .games-page {
+    padding: 16px 14px 110px !important;
+    overflow-x: clip;
+  }
+
+  .games-heading {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .games-heading h1 {
+    font-size: 25px;
+  }
+
+  .daily-mystery-card,
+  .daily-challenge-card,
+  .friends-game-banner {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .daily-mystery-card {
+    padding: 20px 16px !important;
+  }
+
+  .daily-challenge-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  .game-card {
+    min-width: 0;
+    padding: 12px 10px;
+  }
+
+  .game-card-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .game-card-actions button {
+    width: 100%;
+    min-height: 36px;
+    font-size: 10px;
+  }
+
+  .game-card h3 {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .game-card > p {
+    min-height: 0;
+    font-size: 11px;
+  }
+
+  .game-card-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .game-card-footer button {
+    min-height: 38px;
+  }
+
+  .friends-game-banner {
+    flex-wrap: wrap;
+  }
+
+  .friends-game-banner button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .game-modal-overlay,
+  .game-board-overlay {
+    padding: 10px;
+    overflow-y: auto;
+  }
+
+  .game-invite-modal,
+  .game-board-modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .games-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .game-card-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .game-card-actions button {
+    flex: 1 1 100%;
+  }
+}
+/* GAME INVITE SEARCH */
+.game-friend-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  margin: 16px 0 20px;
+  background: #F7F0E9;
+  border: 1px solid #EDE1D6;
+  border-radius: 12px;
+  color: #927C6D;
+}
+
+.game-friend-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #49382F;
+  font-size: 14px;
+}
+
+.game-friend-search input::placeholder {
+  color: #A18B7B;
+}
+
+.game-friend-search > button {
+  border: none;
+  background: transparent;
+  color: #927C6D;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.game-invite-content {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.game-friend-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.game-friend-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.game-friend-section-heading > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #765747;
+}
+
+.game-friend-section-heading h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #49382F;
+}
+
+.game-friend-section-heading > span {
+  font-size: 11px;
+  color: #A18B7B;
+  background: #F3EAE1;
+  padding: 4px 9px;
+  border-radius: 20px;
+}
+
+.game-friend-empty {
+  margin: 0;
+  padding: 13px;
+  border-radius: 11px;
+  background: #FAF6F1;
+  color: #927C6D;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.game-invite-modal {
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+@media (max-width: 480px) {
+  .game-invite-modal {
+    padding: 18px;
+    max-height: 88dvh;
+  }
+
+  .game-friend-item {
+    padding: 10px;
+  }
+
+  .game-friend-info img {
+    width: 39px;
+    height: 39px;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* =========================================
+   HEYCHAM — PLAY ZONE COMPLETE PAGE LAYOUT
+========================================= */
+
+.games-page {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "playheading playheading"
+    "daily knowspace"
+    "brain sunday"
+    "library library"
+    "leaderboard leaderboard";
+  gap: 22px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+/* Hide old large Let's Play hero */
+.games-page > .games-heading {
+  display: none !important;
+}
+
+/* Let PlayZone children join main page grid */
+.games-page > .play-zone {
+  display: contents !important;
+}
+
+/* Play Zone heading */
+.games-page .pz-heading {
+  grid-area: playheading;
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 0;
+}
+
+/* Scoreboard button */
+.pz-scoreboard-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 13px;
+  background: #765747;
+  color: #fffaf5;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pz-scoreboard-trigger:hover {
+  background: #5f4335;
+}
+
+/* Scoreboard popup */
+.pz-scoreboard-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(35, 24, 20, 0.6);
+  backdrop-filter: blur(5px);
+}
+
+.pz-scoreboard-modal {
+  width: 100%;
+  max-width: 620px;
+  padding: 25px;
+  border-radius: 22px;
+  background: #fffaf6;
+}
+
+.pz-scoreboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.pz-scoreboard-header button {
+  border: none;
+  background: transparent;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+/* Scoreboard stats inside popup */
+.pz-scoreboard-modal .pz-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+/* Daily Mystery — first row left */
+.games-page .pz-daily-mystery-card {
+  grid-area: daily;
+  background: #fff0e7;
+  min-width: 0;
+}
+
+/* Knowspace — first row right */
+.games-page > .knowspace-section {
+  display: contents !important;
+}
+
+.games-page .knowspace-card {
+  grid-area: knowspace;
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  padding: 23px;
+  border: 1px solid #e9def5;
+  border-radius: 20px;
+  background: #f1eafa;
+  box-shadow: 0 5px 20px rgba(73, 56, 47, 0.035);
+}
+
+/* Brain Arena — second row left */
+.games-page .pz-brain-card {
+  grid-area: brain;
+  background: #eaf5ee;
+  min-width: 0;
+}
+
+/* Sunday Mystery — second row right */
+.games-page .pz-sunday-mystery-card {
+  grid-area: sunday;
+  background: #f8e9ed;
+  min-width: 0;
+}
+
+/* Games Library — full width */
+.games-page > .games-section:has(.games-grid) {
+  grid-area: library;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Friends Leaderboard — full width */
+.games-page .pz-friends-leaderboard-card {
+  grid-area: leaderboard;
+  width: 100%;
+  min-width: 0;
+}
+
+/* All Play Zone cards */
+.games-page .pz-card {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+}
+
+/* Keep existing Games Library grid */
+.games-page .games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Hide duplicate old placeholders, if present */
+.games-page .quiz-card,
+.games-page .daily-mystery-card,
+.games-page .friends-game-banner {
+  display: none !important;
+}
+
+/* Responsive tablet */
+@media (max-width: 850px) {
+  .games-page {
+    gap: 17px;
+  }
+
+  .games-page .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Responsive mobile */
+@media (max-width: 600px) {
+  .games-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "playheading"
+      "daily"
+      "knowspace"
+      "brain"
+      "sunday"
+      "library"
+      "leaderboard";
+    gap: 16px;
+  }
+
+  .games-page .pz-heading {
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .pz-scoreboard-trigger {
+    padding: 10px 13px;
+  }
+
+  .games-page .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .games-page .games-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* HEYCHAM PLAY ZONE — THEME COLOURS FIX */
+
+.games-page .play-zone .pz-daily-card {
+  background: linear-gradient(135deg, #fffaf1, #f0dfc9) !important;
+  border: 1px solid #dfc8aa !important;
+  color: #49372d !important;
+}
+
+.games-page .play-zone .pz-daily-card .pz-icon {
+  background: #e9d5b8 !important;
+  color: #805b36 !important;
+}
+
+.games-page .play-zone .knowspace-card {
+  background: linear-gradient(135deg, #f9e8cf, #eac99f) !important;
+  border: 1px solid #dfbd91 !important;
+  color: #553c2c !important;
+}
+
+.games-page .play-zone .knowspace-card .pz-icon {
+  background: #e5c18f !important;
+  color: #80552e !important;
+}
+
+.games-page .play-zone .pz-brain-card {
+  background: linear-gradient(135deg, #edf0e7, #d7e0ce) !important;
+  border: 1px solid #c5d2ba !important;
+  color: #344333 !important;
+}
+
+.games-page .play-zone .pz-brain-card .pz-icon {
+  background: #cbd9c1 !important;
+  color: #52694c !important;
+}
+
+.games-page .play-zone .pz-sunday-card {
+  background: linear-gradient(135deg, #49343a, #69494c) !important;
+  border: 1px solid #79575a !important;
+  color: #fff5e9 !important;
+}
+
+.games-page .play-zone .pz-sunday-card h3,
+.games-page .play-zone .pz-sunday-card h4,
+.games-page .play-zone .pz-sunday-card p,
+.games-page .play-zone .pz-sunday-card span {
+  color: #fff5e9 !important;
+}
+
+.games-page .play-zone .pz-sunday-card .pz-icon {
+  background: #79575a !important;
+  color: #f5d7ad !important;
+}
+
+/* MIND GAMES CARD */
+
+.games-page .mind-games-card {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(135deg, #493044, #302332 75%);
+  border: 1px solid rgba(215, 139, 155, 0.35);
+  color: #fff1df;
+  transition: all 0.25s ease;
+}
+
+.games-page .mind-games-card:hover {
+  transform: translateY(-5px);
+  border-color: #d78b9b;
+  box-shadow: 0 14px 30px rgba(20, 10, 20, 0.2);
+}
+
+.games-page .mind-games-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  background: rgba(241, 197, 138, 0.15);
+  color: #f1c58a;
+  border: 1px solid rgba(241, 197, 138, 0.25);
+}
+
+.games-page .mind-games-card > span {
+  display: block;
+  margin-top: 19px;
+  color: #e6a6a8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.games-page .mind-games-card h3 {
+  position: relative;
+  z-index: 2;
+  margin: 12px 0;
+  color: #fff1df;
+  font-size: 27px;
+}
+
+.games-page .mind-games-card p {
+  position: relative;
+  z-index: 2;
+  max-width: 390px;
+  color: #d4bdc9;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.games-page .mind-games-card button {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 10px;
+  background: #f1c58a;
+  color: #392536;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.games-page .mind-games-decoration {
+  position: absolute;
+  right: 25px;
+  bottom: 15px;
+  color: rgba(215, 139, 155, 0.10);
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+/* REMOVE OLD KNOWSPACE BOOK DESIGN */
+
+.games-page .knowspace-card {
+  background: linear-gradient(135deg, #493044, #302332) !important;
+  border: 1px solid rgba(215, 139, 155, 0.35) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 10px 28px rgba(20, 10, 20, 0.18) !important;
+  color: #fff1df !important;
+  min-height: 250px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Remove book spine */
+.games-page .knowspace-card::before {
+  display: none !important;
+  content: none !important;
+}
+
+/* Remove book footer decoration */
+.games-page .knowspace-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* New brain icon */
+.games-page .knowspace-card .challenge-icon {
+  background: rgba(241, 197, 138, 0.15) !important;
+  color: #f1c58a !important;
+  border: 1px solid rgba(241, 197, 138, 0.3) !important;
+  border-radius: 17px !important;
+  box-shadow: none !important;
+}
+
+.games-page .knowspace-card h3 {
+  color: #fff1df !important;
+  font-size: 26px;
+}
+
+.games-page .knowspace-card p {
+  color: #d4bdc9 !important;
+}
+
+.games-page .knowspace-card button {
+  background: #f1c58a !important;
+  color: #392536 !important;
+  border-radius: 12px !important;
+}
+/* MIND GAMES CARD ONLY */
+.games-page .mind-games-card {
+  background: linear-gradient(
+    135deg,
+    #493044,
+    #30212D,
+    #21151F
+  ) !important;
+
+  border: 1px solid #80566B !important;
+  color: #FFF1DF !important;
+}
+
+.games-page .mind-games-card h3,
+.games-page .mind-games-card p {
+  color: #FFF1DF !important;
+}
+
+.games-page .mind-games-card > span {
+  color: #E6A6A8 !important;
+}
+
+.games-page .mind-games-card .mind-games-icon {
+  background: #684453 !important;
+  color: #F1C58A !important;
+}
+
+.games-page .mind-games-card button {
+  background: #F1C58A !important;
+  color: #30212D !important;
+}
+
+.games-page .mind-games-card:hover {
+  border-color: #F1C58A !important;
+}
+/* MIND GAMES — SUNSET ECLIPSE LIGHT CARD */
+
+.games-page .mind-games-card {
+  background: linear-gradient(
+    135deg,
+    #FFF0D9 0%,
+    #F8DCC5 50%,
+    #F2C6B5 100%
+  ) !important;
+
+  border: 1px solid #E8B99F !important;
+  color: #493044 !important;
+}
+
+.games-page .mind-games-card h3 {
+  color: #493044 !important;
+}
+
+.games-page .mind-games-card p {
+  color: #765565 !important;
+}
+
+.games-page .mind-games-card > span {
+  color: #A66B68 !important;
+}
+
+.games-page .mind-games-card .mind-games-icon {
+  background: #F3D2B6 !important;
+  color: #80566B !important;
+  border: 1px solid #E8B99F !important;
+}
+
+.games-page .mind-games-card button {
+  background: #80566B !important;
+  color: #FFF1DF !important;
+}
+
+.games-page .mind-games-decoration {
+  color: rgba(128, 86, 107, 0.13) !important;
+}
+
+.games-page .mind-games-card:hover {
+  border-color: #D99A83 !important;
+  box-shadow: 0 12px 28px rgba(128, 86, 107, 0.15) !important;
+}
+
+/* =================================
+   PLAY ZONE — MOBILE RESPONSIVE
+   iPhone 14 / 390px and below
+================================= */
+
+@media screen and (max-width: 600px) {
+
+  .games-page {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 16px 14px 100px !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+  }
+
+  .games-page *,
+  .games-page *::before,
+  .games-page *::after {
+    box-sizing: border-box !important;
+  }
+
+  /* Main content */
+  .games-page main,
+  .games-page .games-container,
+  .games-page .games-content {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+  }
+
+  /* All card grids become single column */
+  .games-page .games-grid,
+  .games-page .games-layout,
+  .games-page .play-zone-grid,
+  .games-page .games-section,
+  .games-page .pz-grid,
+  .games-page .challenge-grid {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    gap: 16px !important;
+  }
+
+  /* Every game card */
+  .games-page .knowspace-card,
+  .games-page .mind-games-card,
+  .games-page .pz-card,
+  .games-page .daily-mystery-card,
+  .games-page .brain-arena-card,
+  .games-page .sunday-mystery-card,
+  .games-page .game-card,
+  .games-page .challenge-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    grid-column: 1 / -1 !important;
+    overflow: hidden !important;
+  }
+
+  /* Daily Mystery */
+  .games-page .mystery-envelope {
+    width: 100% !important;
+    min-height: 300px !important;
+    padding: 22px 16px !important;
+  }
+
+  /* Mind Games */
+  .games-page .mind-games-card {
+    min-height: 260px !important;
+    padding: 22px !important;
+  }
+
+  .games-page .mind-games-card h3 {
+    font-size: 23px !important;
+  }
+
+  .games-page .mind-games-card p {
+    max-width: 100% !important;
+    font-size: 13px !important;
+  }
+
+  /* Header */
+  .games-page .games-header,
+  .games-page .play-zone-header {
+    width: 100% !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .games-page .games-header h1,
+  .games-page .play-zone-header h1 {
+    font-size: 27px !important;
+  }
+
+  /* Scoreboard */
+  .games-page .scoreboard-button {
+    max-width: 100% !important;
+  }
+
+  /* Images and decorations */
+  .games-page img,
+  .games-page svg {
+    max-width: 100%;
+  }
+
+  /* No horizontal scrolling */
+  body {
+    overflow-x: hidden !important;
+  }
+}
+@media (max-width: 600px) {
+
+  /* Play Zone cards order */
+  .games-page .games-grid,
+  .games-page .games-layout,
+  .games-page .play-zone-grid {
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  /* Daily Mystery first */
+  .games-page .daily-mystery-card {
+    order: 1 !important;
+    width: 100% !important;
+  }
+
+  /* Mind Games second */
+  .games-page .mind-games-card {
+    order: 2 !important;
+    width: 100% !important;
+    min-height: 250px !important;
+  }
+}
+
+
+
+
+/* =========================================
+   HEYCHAM PLAY ZONE — FINAL RESPONSIVE LAYOUT
+   Mobile order + Sunset light theme
+========================================= */
+
+.games-page {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 1250px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: 24px clamp(12px, 3vw, 30px) 110px !important;
+  gap: 22px !important;
+  overflow-x: clip !important;
+  box-sizing: border-box !important;
+}
+
+.games-page *,
+.games-page *::before,
+.games-page *::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* Let PlayZone sections join the page flow */
+.games-page .play-zone {
+  display: contents !important;
+}
+
+/* Hide duplicate PlayZone heading */
+.games-page .pz-heading {
+  display: none !important;
+}
+
+/* Main Play Zone heading */
+.games-page .games-heading {
+  order: 1;
+  width: 100%;
+  margin: 0 !important;
+}
+
+/* Scoreboard trigger stays visible */
+.games-page .pz-scoreboard-trigger {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 100%;
+  border-radius: 13px;
+  white-space: normal;
+}
+
+/* Exact section order */
+.games-page .pz-stats-grid {
+  order: 2;
+}
+
+.games-page .pz-daily-mystery-card {
+  order: 3;
+}
+
+.games-page .knowspace-card {
+  order: 4;
+}
+
+.games-page .pz-brain-card {
+  order: 5;
+}
+
+.games-page .pz-sunday-mystery-card {
+  order: 6;
+}
+
+.games-page > .games-section:has(.games-grid) {
+  order: 7;
+}
+
+.games-page .pz-friends-leaderboard-card {
+  order: 8;
+}
+
+.games-page > .games-section:has(.games-grid),
+.games-page .pz-card,
+.games-page .knowspace-card,
+.games-page .pz-daily-mystery-card,
+.games-page .pz-brain-card,
+.games-page .pz-sunday-mystery-card,
+.games-page .pz-friends-leaderboard-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+/* Sunset light card colours */
+.games-page .pz-daily-mystery-card {
+  background: linear-gradient(145deg, #fff3df, #f3dfc5) !important;
+  border: 1px solid #e8cba8 !important;
+  color: #654735 !important;
+}
+
+.games-page .knowspace-card {
+  background: linear-gradient(145deg, #ffedda, #f5d9bd) !important;
+  border: 1px solid #e9c5a3 !important;
+  color: #654735 !important;
+}
+
+.games-page .pz-brain-card {
+  background: linear-gradient(145deg, #f9eddf, #f1dfc9) !important;
+  border: 1px solid #e8d0b4 !important;
+  color: #654735 !important;
+}
+
+.games-page .pz-sunday-mystery-card {
+  background: linear-gradient(145deg, #f7e5df, #efd2c7) !important;
+  border: 1px solid #e5c1b5 !important;
+  color: #654735 !important;
+}
+
+.games-page .pz-daily-mystery-card h3,
+.games-page .knowspace-card h3,
+.games-page .pz-brain-card h3,
+.games-page .pz-sunday-mystery-card h3,
+.games-page .pz-daily-mystery-card p,
+.games-page .knowspace-card p,
+.games-page .pz-brain-card p,
+.games-page .pz-sunday-mystery-card p,
+.games-page .pz-daily-mystery-card span,
+.games-page .knowspace-card span,
+.games-page .pz-brain-card span,
+.games-page .pz-sunday-mystery-card span {
+  color: #654735 !important;
+}
+
+/* Games library */
+.games-page .games-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  width: 100%;
+  gap: 16px;
+}
+
+.games-page .game-card {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  background: #fff8ee;
+  border-color: #ead9c5;
+  color: #654735;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+  .games-page .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* All mobile sizes */
+@media (max-width: 600px) {
+  .games-page {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    padding: 16px 13px 105px !important;
+    gap: 16px !important;
+  }
+
+  .games-page .games-heading {
+    width: 100%;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .games-page .games-heading h1 {
+    font-size: clamp(23px, 6vw, 28px);
+    line-height: 1.2;
+  }
+
+  .games-page .games-heading p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .games-page .games-heading-decoration {
+    flex: 0 0 52px;
+    width: 52px;
+    height: 52px;
+  }
+
+  .games-page .pz-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    padding: 14px !important;
+  }
+
+  .games-page .pz-card,
+  .games-page .knowspace-card,
+  .games-page .pz-daily-mystery-card,
+  .games-page .pz-brain-card,
+  .games-page .pz-sunday-mystery-card {
+    width: 100% !important;
+    min-height: 0 !important;
+    padding: 17px !important;
+    border-radius: 18px !important;
+  }
+
+  .games-page .games-section {
+    width: 100%;
+    margin-top: 8px !important;
+  }
+
+  .games-page .games-section-heading {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .games-page .games-section-heading h2 {
+    font-size: 20px;
+  }
+
+  .games-page .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px !important;
+  }
+
+  .games-page .game-card {
+    padding: 13px 11px !important;
+    border-radius: 15px !important;
+  }
+
+  .games-page .game-card h3 {
+    font-size: 14px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .games-page .game-card > p {
+    min-height: 0;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .games-page .game-card-actions {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .games-page .game-card-actions button {
+    width: 100%;
+    min-height: 35px;
+    font-size: 10px;
+  }
+
+  .games-page .game-card-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .games-page .game-card-footer button {
+    min-height: 34px;
+  }
+
+  .games-page .pz-scoreboard-trigger {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .games-page .games-footer-note {
+    width: 100%;
+    text-align: center;
+    padding-bottom: 15px;
+  }
+}
+
+/* Extra-small phones */
+@media (max-width: 360px) {
+  .games-page {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+  }
+
+  .games-page .games-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .games-page .game-card {
+    padding: 16px !important;
+  }
+}
+
+/* Prevent modal overflow on phones */
+@media (max-width: 600px) {
+  .game-modal-overlay,
+  .game-board-overlay,
+  .pz-scoreboard-overlay {
+    padding: 10px !important;
+  }
+
+  .game-invite-modal,
+  .game-board-modal,
+  .pz-scoreboard-modal {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: 88dvh !important;
+    overflow-y: auto;
+    padding: 17px !important;
+  }
+}
+/* =========================================
+   HEYCHAM PLAY ZONE — FINAL MOBILE FIX
+   ========================================= */
+
+@media screen and (max-width: 600px) {
+
+  .games-page {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 18px 14px 110px !important;
+    gap: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  .games-page > *,
+  .games-page .games-section,
+  .games-page .play-zone {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Play Zone heading */
+  .games-page .games-heading {
+    width: 100% !important;
+    margin: 0 0 22px !important;
+  }
+
+  /* Scoreboard button */
+  .games-page .pz-scoreboard-trigger {
+    display: inline-flex !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 10px 0 24px !important;
+  }
+
+  /* Scoreboard stats */
+  .games-page .pz-stats-grid {
+    width: 100% !important;
+    margin: 0 0 24px !important;
+  }
+
+  /* All main cards */
+  .games-page .pz-daily-mystery-card,
+  .games-page .knowspace-card,
+  .games-page .pz-brain-card,
+  .games-page .pz-sunday-mystery-card,
+  .games-page .pz-daily-card,
+  .games-page .mind-games-card,
+  .games-page .pz-friends-leaderboard-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    margin: 0 0 20px !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Mind Games — light Sunset theme */
+  .games-page .mind-games-card {
+    background: linear-gradient(
+      135deg,
+      #FFF0D9,
+      #F8DCC5,
+      #F2C6B5
+    ) !important;
+    color: #493044 !important;
+  }
+
+  /* Games Library */
+  .games-page > .games-section:has(.games-grid) {
+    width: 100% !important;
+    margin: 8px 0 24px !important;
+  }
+
+  .games-page .games-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+  }
+
+  .games-page .game-card {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Leaderboard */
+  .games-page .pz-friends-leaderboard-card {
+    margin-top: 8px !important;
+  }
+
+  /* Prevent horizontal scrolling */
+  .games-page * {
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Extra small phones */
+@media screen and (max-width: 360px) {
+  .games-page .games-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+/* =========================================
+   HEYCHAM — PLAY ZONE FINAL MOBILE FIX
+========================================= */
+
+@media (max-width: 600px) {
+
+  .games-page {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 18px 14px 110px !important;
+    gap: 18px !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Hide old Let's Play heading */
+  .games-page > .games-heading {
+    display: none !important;
+  }
+
+  /* Keep Play Zone content in normal page flow */
+  .games-page > .play-zone {
+    display: contents !important;
+  }
+
+  /* SHOW PLAY ZONE HEADING */
+  .games-page .pz-heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    gap: 13px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .games-page .pz-heading h2 {
+    display: block !important;
+    font-size: 27px !important;
+    margin: 7px 0 !important;
+  }
+
+  .games-page .pz-heading p {
+    display: block !important;
+    font-size: 13px !important;
+    margin: 0 !important;
+  }
+
+  /* SHOW SCOREBOARD BUTTON */
+  .games-page .pz-scoreboard-trigger {
+    display: inline-flex !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: fit-content !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 11px 17px !important;
+    margin: 3px 0 0 !important;
+    border: none !important;
+    border-radius: 13px !important;
+    background: #765747 !important;
+    color: #fffaf5 !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+  }
+
+  /* Remove unequal extra margins */
+  .games-page .games-section,
+  .games-page .pz-card,
+  .games-page .knowspace-card,
+  .games-page .pz-daily-mystery-card,
+  .games-page .pz-brain-card,
+  .games-page .pz-sunday-mystery-card,
+  .games-page .pz-friends-leaderboard-card {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Every main card same width */
+  .games-page .pz-card,
+  .games-page .knowspace-card,
+  .games-page .pz-daily-mystery-card,
+  .games-page .pz-brain-card,
+  .games-page .pz-sunday-mystery-card,
+  .games-page .pz-friends-leaderboard-card,
+  .games-page > .games-section:has(.games-grid) {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Consistent card spacing */
+  .games-page .pz-daily-mystery-card,
+  .games-page .knowspace-card,
+  .games-page .pz-brain-card,
+  .games-page .pz-sunday-mystery-card {
+    padding: 20px !important;
+    border-radius: 19px !important;
+  }
+
+  /* Games library */
+  .games-page .games-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .games-page .game-card {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  /* Scoreboard modal stats */
+  .games-page .pz-scoreboard-modal .pz-stats-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+/* Very small phones */
+@media (max-width: 360px) {
+  .games-page {
+    padding-left: 11px !important;
+    padding-right: 11px !important;
+  }
+
+  .games-page .games-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+/* PLAY ZONE — EQUAL SPACING BETWEEN ALL CARDS */
+
+@media (max-width: 600px) {
+
+  .games-page {
+    display: flex !important;
+    flex-direction: column !important;
+    row-gap: 18px !important;
+    column-gap: 0 !important;
+  }
+
+  /* Reset extra spacing from all page sections */
+  .games-page > * {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Daily Mystery */
+  .games-page .pz-daily-mystery-card {
+    margin: 0 !important;
+  }
+
+  /* Mind Games */
+  .games-page .knowspace-card {
+    margin: 0 !important;
+  }
+
+  /* Brain Arena */
+  .games-page .pz-brain-card {
+    margin: 0 !important;
+  }
+
+  /* Sunday Master Mystery */
+  .games-page .pz-sunday-mystery-card {
+    margin: 0 !important;
+  }
+
+  /* Games Library */
+  .games-page > .games-section:has(.games-grid) {
+    margin: 0 !important;
+  }
+
+  /* Leaderboard */
+  .games-page .pz-friends-leaderboard-card {
+    margin: 0 !important;
+  }
+
+  /* Remove spacing from nested card wrappers */
+  .games-page .daily-challenge-grid,
+  .games-page .knowspace-section {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+/* =========================================
+   FIX — FOUR PLAY ZONE CARDS EQUAL SPACING
+========================================= */
+
+@media screen and (max-width: 600px) {
+
+  .games-page {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 18px !important;
+  }
+
+  /* Reset individual card margins */
+  .games-page .pz-daily-mystery-card,
+  .games-page .knowspace-card,
+  .games-page .pz-brain-card,
+  .games-page .pz-sunday-mystery-card {
+    order: initial !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    margin-block: 0 !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* Remove spacing from parent wrappers */
+  .games-page .daily-challenge-grid,
+  .games-page .knowspace-section,
+  .games-page .play-zone-grid,
+  .games-page .games-layout {
+    display: contents !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+}
+
+/* =========================================
+   HEYCHAM GAMES — PREMIUM DARK GLASS THEME
+========================================= */
+
+html[data-theme="dark"] .games-page .pz-daily-mystery-card,
+html[data-theme="dark"] .games-page .knowspace-card,
+html[data-theme="dark"] .games-page .mind-games-card,
+html[data-theme="dark"] .games-page .pz-brain-card,
+html[data-theme="dark"] .games-page .pz-sunday-mystery-card,
+html[data-theme="dark"] .games-page .pz-friends-leaderboard-card,
+html[data-theme="dark"] .games-page .pz-card,
+html[data-theme="dark"] .games-page .pz-daily-card {
+  background: rgba(18, 18, 18, 0.72) !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Card headings */
+html[data-theme="dark"] .games-page .pz-card h1,
+html[data-theme="dark"] .games-page .pz-card h2,
+html[data-theme="dark"] .games-page .pz-card h3,
+html[data-theme="dark"] .games-page .pz-card h4,
+html[data-theme="dark"] .games-page .pz-daily-mystery-card h2,
+html[data-theme="dark"] .games-page .knowspace-card h3,
+html[data-theme="dark"] .games-page .pz-brain-card h3,
+html[data-theme="dark"] .games-page .pz-sunday-mystery-card h3,
+html[data-theme="dark"] .games-page .pz-friends-leaderboard-card h2,
+html[data-theme="dark"] .games-page .pz-friends-leaderboard-card h3 {
+  color: #ffffff !important;
+}
+
+/* Card descriptions and labels */
+html[data-theme="dark"] .games-page .pz-card p,
+html[data-theme="dark"] .games-page .pz-card span,
+html[data-theme="dark"] .games-page .pz-daily-mystery-card p,
+html[data-theme="dark"] .games-page .knowspace-card p,
+html[data-theme="dark"] .games-page .pz-brain-card p,
+html[data-theme="dark"] .games-page .pz-sunday-mystery-card p {
+  color: #a8a8a8 !important;
+}
+
+/* Icons */
+html[data-theme="dark"] .games-page .pz-card .pz-icon,
+html[data-theme="dark"] .games-page .challenge-icon,
+html[data-theme="dark"] .games-page .mind-games-icon {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Games library */
+html[data-theme="dark"] .games-page .game-card {
+  background: rgba(18, 18, 18, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .games-page .games-search,
+html[data-theme="dark"] .games-page .games-categories button {
+  background: rgba(28, 28, 30, 0.75) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+html[data-theme="dark"] .games-page .games-categories button.active {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Search text */
+html[data-theme="dark"] .games-page .games-search input {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .games-page .games-search input::placeholder {
+  color: #888888 !important;
+}
+
+/* Invite and Resume buttons */
+html[data-theme="dark"] .games-page .game-card-actions button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* Scoreboard trigger */
+html[data-theme="dark"] .games-page .pz-scoreboard-trigger {
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Footer */
+html[data-theme="dark"] .games-page .games-footer-note {
+  color: #a8a8a8 !important;
+}

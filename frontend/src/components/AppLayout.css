@@ -1,0 +1,1021 @@
+/* =========================================
+   HEYCHAM — CLEAN RESPONSIVE APP LAYOUT
+   Sunset Eclipse | Champagne × Mocha
+========================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.hey-layout {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: #FAF6F1;
+  color: #49382F;
+  overflow-x: clip;
+}
+
+.layout-sidebar {
+  display: none !important;
+}
+
+/* =========================================
+   MAIN
+========================================= */
+
+.layout-main {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.layout-header {
+  width: 100%;
+  min-height: 76px;
+  padding: 10px 3%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #FAF6F1;
+  border-bottom: 1px solid rgba(150, 120, 100, 0.12);
+}
+
+.layout-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  color: #49382F;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+
+.layout-brand-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 13px;
+  background: #E8D8C3;
+  color: #765747;
+}
+
+.layout-brand strong {
+  display: block;
+  color: #49382F;
+  font-size: 19px;
+  font-weight: 850;
+}
+
+.layout-brand small {
+  display: block;
+  margin-top: 3px;
+  color: #927B69;
+  font-size: 10px;
+}
+
+/* =========================================
+   DESKTOP NAVIGATION
+========================================= */
+
+.layout-desktop-navigation {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.layout-nav-link {
+  min-height: 42px;
+  padding: 9px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 11px;
+  color: #765747;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 650;
+  transition: 0.2s ease;
+}
+
+.layout-nav-link:hover,
+.layout-nav-link.layout-active {
+  background: #E8D8C3;
+  color: #49382F;
+}
+
+.layout-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.layout-nav-label {
+  white-space: nowrap;
+}
+
+/* =========================================
+   HEADER ACTIONS
+========================================= */
+
+.layout-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  flex-shrink: 0;
+}
+
+.layout-header-greeting {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #927B69;
+  font-size: 12px;
+}
+
+.layout-header-greeting strong {
+  color: #49382F;
+  font-size: 13px;
+}
+
+.layout-icon-button,
+.layout-user-avatar {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  position: relative;
+  border: 1px solid #E9DED2;
+  border-radius: 12px;
+  background: #F4ECE3;
+  color: #765747;
+  cursor: pointer;
+}
+
+.layout-icon-button:hover {
+  background: #E8D8C3;
+}
+
+.layout-user-avatar {
+  overflow: hidden;
+  border-radius: 50%;
+  font-weight: 700;
+}
+
+.layout-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.layout-header-badge,
+.layout-badge {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 20px;
+  background: #B85C52;
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.layout-header-badge {
+  top: -6px;
+  right: -6px;
+}
+
+.layout-badge {
+  top: -8px;
+  right: -11px;
+}
+
+/* =========================================
+   PAGE CONTENT
+========================================= */
+
+.layout-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  flex: 1 0 auto;
+  padding: 22px 3% 35px;
+  overflow-x: clip;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.layout-footer {
+  width: 100%;
+  min-height: 45px;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: #A58D7C;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+.layout-bottom-nav {
+  display: none;
+}
+
+.layout-mobile-menu,
+.layout-menu-toggle {
+  display: none !important;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+  .layout-header {
+    gap: 10px;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .layout-brand small {
+    display: none;
+  }
+
+  .layout-nav-link {
+    padding: 9px 8px;
+    gap: 5px;
+    font-size: 11px;
+  }
+
+  .layout-header-greeting {
+    display: none;
+  }
+
+  .layout-content {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 700px) {
+  .hey-layout {
+    width: 100%;
+    min-height: 100dvh;
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  .layout-main {
+    width: 100%;
+    min-height: calc(100dvh - 68px);
+  }
+
+  .layout-header {
+    width: 100%;
+    min-height: 60px;
+    padding: 8px 13px;
+    gap: 8px;
+  }
+
+  .layout-brand {
+    gap: 8px;
+  }
+
+  .layout-brand strong {
+    font-size: 16px;
+  }
+
+  .layout-brand-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+  }
+
+  .layout-brand small {
+    display: none;
+  }
+
+  .layout-desktop-navigation {
+    display: none;
+  }
+
+  .layout-header-greeting {
+    display: none;
+  }
+
+  .layout-header-actions {
+    margin-left: auto;
+    gap: 7px;
+  }
+
+  .layout-icon-button,
+  .layout-user-avatar {
+    width: 35px;
+    height: 35px;
+    border-radius: 10px;
+  }
+
+  /* PAGE */
+
+  .layout-content {
+    width: 100%;
+    min-height: 0;
+    flex: 1 0 auto;
+    padding: 16px 12px 28px;
+    overflow-x: clip;
+  }
+
+  /* BOTTOM NAV */
+
+  .layout-bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    min-height: calc(65px + env(safe-area-inset-bottom));
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: rgba(250, 246, 241, 0.97);
+    border-top: 1px solid #E9DED2;
+    backdrop-filter: blur(18px);
+    z-index: 500;
+  }
+
+  .layout-mobile-link {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: #A99584;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: 650;
+  }
+
+  .layout-mobile-link.layout-active {
+    color: #49382F;
+  }
+
+  .layout-mobile-link .layout-nav-icon {
+    min-height: 23px;
+  }
+
+  .layout-mobile-link .layout-nav-label {
+    white-space: nowrap;
+  }
+
+  /* FOOTER */
+
+  .layout-footer {
+    padding: 12px 10px;
+    font-size: 10px;
+  }
+
+  /* CHAT LIST */
+
+  .layout-fullscreen-chat {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  }
+
+  .layout-fullscreen-chat .layout-bottom-nav {
+    display: flex;
+  }
+
+  .layout-fullscreen-chat .layout-footer {
+    display: none;
+  }
+
+  /* STORIES */
+
+  .layout-fullscreen-story {
+    padding-bottom: 0;
+  }
+
+  .layout-fullscreen-story .layout-header {
+    display: none;
+  }
+
+  .layout-fullscreen-story .layout-content {
+    min-height: 100dvh;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .layout-fullscreen-story .layout-footer,
+  .layout-fullscreen-story .layout-bottom-nav {
+    display: none;
+  }
+
+  /* INDIVIDUAL CHAT */
+
+  .layout-individual-chat {
+    padding-bottom: 0 !important;
+  }
+
+  .layout-individual-chat .layout-header {
+    display: none !important;
+  }
+
+  .layout-individual-chat .layout-content {
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .layout-individual-chat .layout-footer,
+  .layout-individual-chat .layout-bottom-nav {
+    display: none !important;
+  }
+
+  /* Also handles selectedChat state without URL change */
+
+  .hey-layout:has(.chats-page.chat-open) {
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 0 !important;
+    overflow: hidden;
+  }
+
+  .hey-layout:has(.chats-page.chat-open) .layout-main {
+    height: 100dvh;
+    min-height: 100dvh;
+    overflow: hidden;
+  }
+
+  .hey-layout:has(.chats-page.chat-open) .layout-header,
+  .hey-layout:has(.chats-page.chat-open) .layout-footer,
+  .hey-layout:has(.chats-page.chat-open) .layout-bottom-nav {
+    display: none !important;
+  }
+
+  .hey-layout:has(.chats-page.chat-open) .layout-content {
+    height: 100dvh;
+    min-height: 100dvh;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .chats-page.chat-open {
+    height: 100dvh;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .chats-page.chat-open .chat-main {
+    height: 100dvh;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chats-page.chat-open .chat-messages {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+  .layout-header {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .layout-header-actions {
+    gap: 5px;
+  }
+
+  .layout-content {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .layout-mobile-link {
+    font-size: 8px;
+  }
+}
+
+/* =========================================
+   HEYCHAM — PREMIUM GLASS DARK MODE
+========================================= */
+
+html[data-theme="dark"] .hey-layout,
+html[data-theme="dark"] .layout-main,
+html[data-theme="dark"] .layout-content {
+  background: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* TOP HEADER — GLASS TRANSPARENT */
+html[data-theme="dark"] .layout-header {
+  background: rgba(0, 0, 0, 0.48) !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: none !important;
+}
+
+/* BRAND */
+html[data-theme="dark"] .layout-brand,
+html[data-theme="dark"] .layout-brand strong,
+html[data-theme="dark"] .layout-brand small,
+html[data-theme="dark"] .layout-header-greeting,
+html[data-theme="dark"] .layout-header-greeting strong {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .layout-brand-icon,
+html[data-theme="dark"] .layout-icon-button {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+/* DESKTOP NAVIGATION */
+html[data-theme="dark"] .layout-nav-link {
+  color: #aaaaaa !important;
+}
+
+html[data-theme="dark"] .layout-nav-link:hover,
+html[data-theme="dark"] .layout-nav-link.layout-active {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #ffffff !important;
+}
+
+/* USER AVATAR — preserve profile photo */
+html[data-theme="dark"] .layout-user-avatar {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+/* DESKTOP FOOTER */
+html[data-theme="dark"] .layout-footer {
+  background: transparent !important;
+  color: #aaaaaa !important;
+  border: none !important;
+}
+
+/* MOBILE BOTTOM NAV — GLASS TRANSPARENT */
+@media (max-width: 700px) {
+  html[data-theme="dark"] .layout-bottom-nav {
+    background: rgba(0, 0, 0, 0.48) !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.10) !important;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: none !important;
+  }
+
+  html[data-theme="dark"] .layout-mobile-link {
+    color: #a8a8a8 !important;
+    background: transparent !important;
+  }
+
+  html[data-theme="dark"] .layout-mobile-link.layout-active {
+    color: #ffffff !important;
+  }
+
+  html[data-theme="dark"] .layout-more-button {
+    color: #ffffff !important;
+    background: transparent !important;
+  }
+}
+
+
+/* ==========================================
+   HEYCHAM — GLOBAL RESPONSIVE WIDTH SYSTEM
+   Applies to every page
+========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  min-width: 320px;
+  margin: 0;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+.hey-layout,
+.layout-main,
+.layout-content {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.layout-main {
+  flex: 1 1 auto;
+}
+
+.layout-content {
+  flex: 1 0 auto;
+  min-height: 0;
+}
+
+/* All direct page containers */
+.layout-content > * {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Prevent flex and grid children from forcing overflow */
+.layout-content * {
+  min-width: 0;
+}
+
+/* Media responsiveness */
+.layout-content img,
+.layout-content video,
+.layout-content iframe {
+  max-width: 100%;
+}
+
+.layout-content img {
+  height: auto;
+  object-fit: cover;
+}
+
+/* Text should wrap inside available width */
+.layout-content h1,
+.layout-content h2,
+.layout-content h3,
+.layout-content p,
+.layout-content span,
+.layout-content strong {
+  overflow-wrap: anywhere;
+}
+
+/* Forms and controls */
+.layout-content input,
+.layout-content textarea,
+.layout-content select {
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+  .layout-content {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 700px) {
+  .hey-layout {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .layout-main {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .layout-content {
+    width: 100%;
+    max-width: 100%;
+    padding: 14px 12px 30px;
+    overflow-x: clip;
+  }
+
+  .layout-content > * {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .layout-footer {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .layout-bottom-nav {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .layout-content {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .layout-header {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+/* DARK MODE */
+html[data-theme="dark"] .layout-content {
+  background: var(--app-bg);
+}
+
+/* =========================================
+   MOBILE NAVIGATION — CLEAN 5 + MORE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+  .layout-bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 7px calc(5px + env(safe-area-inset-bottom));
+  }
+
+  .layout-mobile-link {
+    flex: 1 1 0;
+    width: 0;
+    min-width: 0;
+    max-width: none;
+    min-height: 49px;
+    padding: 4px 1px;
+    gap: 4px;
+    overflow: hidden;
+  }
+
+  .layout-mobile-link .layout-nav-icon {
+    min-height: 23px;
+  }
+
+  .layout-mobile-link .layout-nav-label {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-align: center;
+    white-space: nowrap;
+    font-size: 9px;
+  }
+
+  .layout-more-button {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  /* MORE MENU BACKDROP */
+
+  .layout-more-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 498;
+    background: rgba(30, 20, 20, 0.25);
+  }
+
+  /* MORE MENU */
+
+  .layout-more-menu {
+    position: fixed;
+    z-index: 499;
+    left: 12px;
+    right: 12px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+    padding: 17px;
+    border: 1px solid #E9DED2;
+    border-radius: 19px;
+    background: #FAF6F1;
+    box-shadow: 0 12px 35px rgba(60, 40, 30, 0.18);
+  }
+
+  .layout-more-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #49382F;
+    font-size: 14px;
+  }
+
+  .layout-more-heading button {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: #E8D8C3;
+    color: #49382F;
+    font-size: 21px;
+    cursor: pointer;
+  }
+
+  .layout-more-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px 5px;
+  }
+
+  .layout-more-grid .layout-mobile-link {
+    width: 100%;
+    min-height: 65px;
+    border-radius: 12px;
+  }
+
+  .layout-more-grid .layout-mobile-link:hover,
+  .layout-more-grid .layout-mobile-link.layout-active {
+    background: #E8D8C3;
+    color: #49382F;
+  }
+}
+
+/* DARK MODE */
+
+@media (max-width: 700px) {
+  html[data-theme="dark"] .layout-more-menu {
+    background: #211A1E;
+    border-color: var(--border);
+  }
+
+  html[data-theme="dark"] .layout-more-heading {
+    color: #F3E8DF;
+  }
+
+  html[data-theme="dark"] .layout-more-heading button {
+    background: #49353D;
+    color: #F3E8DF;
+  }
+
+  html[data-theme="dark"] .layout-more-grid .layout-mobile-link:hover,
+  html[data-theme="dark"] .layout-more-grid .layout-mobile-link.layout-active {
+    background: #49353D;
+    color: #EDC2AD;
+  }
+}
+
+
+/* =========================================
+   HEYCHAM — MORE MENU DARK GLASS FIX
+========================================= */
+
+@media (max-width: 700px) {
+  html[data-theme="dark"] .layout-more-menu {
+    background: rgba(18, 18, 18, 0.72) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  html[data-theme="dark"] .layout-more-heading {
+    color: #ffffff !important;
+  }
+
+  html[data-theme="dark"] .layout-more-heading button {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: #ffffff !important;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  html[data-theme="dark"] .layout-more-grid .layout-mobile-link:hover,
+  html[data-theme="dark"] .layout-more-grid .layout-mobile-link.layout-active {
+    background: rgba(255, 255, 255, 0.12) !important;
+    color: #ffffff !important;
+  }
+}
+
+/* TOP RIGHT PROFILE — DARK GLASS FIX */
+
+html[data-theme="dark"] .layout-header .layout-user-avatar {
+  background: rgba(255, 255, 255, 0.09) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+
+html[data-theme="dark"] .layout-header .layout-user-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+
+
+
+
+
+.layout-install-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 10px 15px;
+  border: 1px solid #b99a80;
+  border-radius: 11px;
+  background: #76513e;
+  color: #fffaf4;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.layout-install-button:hover {
+  background: #916c53;
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .layout-install-button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
