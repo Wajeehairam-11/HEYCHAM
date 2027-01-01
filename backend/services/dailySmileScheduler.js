@@ -82,6 +82,25 @@ Display Until: ${smile.displayUntil.toLocaleString("en-IN", {
 
 const rotateDailySmile = async () => {
   const now = new Date();
+    const launchDate = process.env.DAILY_SMILE_LAUNCH_DATE;
+
+  if (
+    !launchDate ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(launchDate)
+  ) {
+    throw new Error(
+      "Invalid DAILY_SMILE_LAUNCH_DATE. Use YYYY-MM-DD."
+    );
+  }
+
+  const indiaToday = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Kolkata",
+  }).format(now);
+
+  if (indiaToday < launchDate) {
+    console.log(`Daily Smile waiting for launch: ${launchDate}`);
+    return;
+  }
   const lockToken = crypto.randomUUID();
 
   try {

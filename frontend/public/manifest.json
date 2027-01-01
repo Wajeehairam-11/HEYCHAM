@@ -2,13 +2,23 @@
   "id": "/",
   "name": "HEYCHAM — Chat. Connect. Repeat.",
   "short_name": "HEYCHAM",
-  "description": "Chat. Connect. Repeat.",
+  "description": "Connect, communicate and share experiences with HEYCHAM.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
   "orientation": "portrait",
   "background_color": "#F5E9DC",
   "theme_color": "#F5E9DC",
+  "categories": [
+    "social",
+    "communication",
+    "entertainment"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
       "src": "/icon-192.png",

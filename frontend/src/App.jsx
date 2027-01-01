@@ -46,7 +46,7 @@ import DailySmileAdmin from "./pages/DailySmileAdmin";
 import SmileStudio from "./pages/SmileStudio";
 import PlayZoneAdmin from "./pages/PlayZoneAdmin";
 
-const ADMIN_EMAIL = "paisaura.official@gmail.com";
+const ADMIN_EMAIL = "heycham.official@gmail.com";
 
 // PROTECTED ROUTE
 function ProtectedRoute({ children }) {

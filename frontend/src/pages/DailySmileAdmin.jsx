@@ -50,7 +50,7 @@ function DailySmileAdmin() {
     const { user, loading: authLoading } = useAuth();
 
 const isAdmin =
-  user?.email?.toLowerCase() === "paisaura.official@gmail.com";
+  user?.email?.toLowerCase() === "heycham.official@gmail.com";
   const [posts, setPosts] = useState([]);
   const [todayPost, setTodayPost] = useState(null);
 

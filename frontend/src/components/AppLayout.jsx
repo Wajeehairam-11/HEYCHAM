@@ -24,7 +24,10 @@ import {
 import { useAuth } from "../context/AuthContext";
 import { useSocket } from "../context/SocketContext";
 import api from "../services/api";
-import { unlockNotificationSounds } from "../utils/notificationSounds";
+import {
+  unlockNotificationSounds,
+  playNotificationSound,
+} from "../utils/notificationSounds";
 
 import { Download } from "lucide-react";
 import { usePWAInstall } from "../context/PWAInstallContext";
@@ -42,7 +45,7 @@ const navigation = [
 ];
 
 
-const ADMIN_EMAIL = "paisaura.official@gmail.com";
+const ADMIN_EMAIL = "heycham.official@gmail.com";
 
 function AppLayout({ children }) {
   const { user } = useAuth();
@@ -202,12 +205,8 @@ useEffect(() => {
 
     if (senderId === myId) return;
 
-    if (!window.location.pathname.startsWith("/chats")) {
-  import("../utils/notificationSounds").then(
-    ({ playNotificationSound }) => {
-      playNotificationSound("message");
-    }
-  );
+   if (!window.location.pathname.startsWith("/chats")) {
+  playNotificationSound("message");
 }
 
     fetchCounts();

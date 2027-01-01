@@ -1,4 +1,4 @@
-const CACHE_NAME = "heycham-v1";
+const CACHE_NAME = "heycham-v2";
 
 // Install service worker
 self.addEventListener("install", (event) => {
@@ -7,16 +7,28 @@ self.addEventListener("install", (event) => {
 
 // Activate service worker
 self.addEventListener("activate", (event) => {
-  event.waitUntil(self.clients.claim());
+  event.waitUntil(
+    (async () => {
+      const keys = await caches.keys();
+
+      await Promise.all(
+        keys
+          .filter((key) => key.startsWith("heycham-") && key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      );
+
+      await self.clients.claim();
+    })()
+  );
 });
 
-// Receive push notification
+// Receive push notifications
 self.addEventListener("push", (event) => {
   let data = {};
 
   try {
     data = event.data ? event.data.json() : {};
-  } catch (error) {
+  } catch {
     data = {
       title: "HEYCHAM",
       body: "You have a new notification.",
@@ -26,37 +38,34 @@ self.addEventListener("push", (event) => {
   const title = data.title || "HEYCHAM";
 
   const options = {
-  body: data.body || "You have a new notification.",
+    body: data.body || "You have a new notification.",
 
-  icon: data.icon || "/favicon.svg",
+    icon: data.icon || "/icon-192.png",
+    badge: data.badge || "/icon-192.png",
 
-  badge: data.badge || "/favicon.svg",
+    image: data.image || undefined,
 
-  image: data.image || undefined,
+    data: {
+      url: data.url || "/",
+    },
 
-  data: {
-    url: data.url || "/",
-  },
+    vibrate: [200, 100, 200],
 
-  vibrate: [200, 100, 200],
+    tag: data.tag || `heycham-${Date.now()}`,
 
-  tag: data.tag || `heycham-${Date.now()}`,
+    renotify: true,
+    silent: false,
+    requireInteraction: true,
 
-  renotify: true,
-
-  silent: false,
-
-  requireInteraction: true,
-
-  timestamp: Date.now(),
-};
+    timestamp: Date.now(),
+  };
 
   event.waitUntil(
     self.registration.showNotification(title, options)
   );
 });
 
-// Open the correct conversation when notification is clicked
+// Notification click
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
 
@@ -65,8 +74,9 @@ self.addEventListener("notificationclick", (event) => {
     self.location.origin
   );
 
-  // Prevent navigation to an external website
-  if (target.origin !== self.location.origin) return;
+  if (target.origin !== self.location.origin) {
+    return;
+  }
 
   event.waitUntil(
     (async () => {

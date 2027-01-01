@@ -168,9 +168,33 @@ const sendAdminAlert = async ({
   }
 };
 
+const sendVerificationEmail = async ({
+  to,
+  subject,
+  text,
+  html,
+}) => {
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    throw new Error("SMTP email configuration is incomplete.");
+  }
+
+  if (!to) {
+    throw new Error("Recipient email is required.");
+  }
+
+  return transporter.sendMail({
+    from: `"HEYCHAM" <${process.env.SMTP_USER}>`,
+    to,
+    subject,
+    text,
+    html,
+  });
+};
+
 module.exports = {
   verifyEmailConfig,
   sendAdminAlert,
+  sendVerificationEmail,
  sendPasswordResetOtp: async ({ to, otp }) => {
   if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
     throw new Error("SMTP email configuration is incomplete.");

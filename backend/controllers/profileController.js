@@ -49,17 +49,16 @@ exports.requestEmailChange = async (req, res) => {
       });
     }
 
-    const existingUser = await User.findOne({
-      email: newEmail,
-      _id: { $ne: user._id },
-    });
+    const emailAccountCount = await User.countDocuments({
+  email: newEmail,
+});
 
-    if (existingUser) {
-      return res.status(409).json({
-        success: false,
-        message: "This email is already registered.",
-      });
-    }
+if (emailAccountCount >= 4) {
+  return res.status(409).json({
+    success: false,
+    message: "This email has already been used for 4 HEYCHAM accounts.",
+  });
+}
 
     const now = new Date();
 
@@ -188,17 +187,16 @@ exports.verifyEmailChange = async (req, res) => {
       });
     }
 
-    const existingUser = await User.findOne({
-      email: user.pendingEmail,
-      _id: { $ne: user._id },
-    });
+    const emailAccountCount = await User.countDocuments({
+  email: user.pendingEmail,
+});
 
-    if (existingUser) {
-      return res.status(409).json({
-        success: false,
-        message: "This email is already registered.",
-      });
-    }
+if (emailAccountCount >= 4) {
+  return res.status(409).json({
+    success: false,
+    message: "This email has already been used for 4 HEYCHAM accounts.",
+  });
+}
 
     user.email = user.pendingEmail;
     user.pendingEmail = null;

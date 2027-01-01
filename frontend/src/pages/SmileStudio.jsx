@@ -45,7 +45,7 @@ export default function SmileStudio() {
 
   const isAdmin =
     user?.email?.trim().toLowerCase() ===
-    "paisaura.official@gmail.com";
+    "heycham.official@gmail.com";
 
   const loadDashboard = async () => {
     try {
