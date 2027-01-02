@@ -26,6 +26,7 @@ const {
   restoreChat,
   reactToMessage,
   toggleSaveMessage,
+  updateSavedMessageNote,
   getSavedMessages,
   editMessage,
   deleteMessageForMe,
@@ -105,6 +106,10 @@ router.patch(
 router.post("/messages/:messageId/reaction", reactToMessage);
 
 router.patch("/messages/:messageId/save", toggleSaveMessage);
+router.patch(
+  "/messages/:messageId/note",
+  updateSavedMessageNote
+);
 router.get("/messages/saved", getSavedMessages);
 
 router.patch("/messages/:messageId/edit", editMessage);

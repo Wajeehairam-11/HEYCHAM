@@ -119,6 +119,9 @@ const [secretActionLoading, setSecretActionLoading] = useState(false);
 const [savedMessages, setSavedMessages] = useState([]);
 const [showChatMemories, setShowChatMemories] = useState(false);
 const [loadingSavedMessages, setLoadingSavedMessages] = useState(false);
+const [editingMemoryNoteId, setEditingMemoryNoteId] = useState(null);
+const [memoryNoteDraft, setMemoryNoteDraft] = useState("");
+const [savingMemoryNote, setSavingMemoryNote] = useState(false);
 const activeChatMemories = savedMessages.filter(
   (memory) =>
     String(
@@ -1295,23 +1298,7 @@ const handleCopyMessage = async (message) => {
 
   try {
     await navigator.clipboard.writeText(text);
-
-        setSavedMessages((previous) => {
-      if (data.isSaved) {
-        const alreadySaved = previous.some(
-          (item) => item._id === message._id
-        );
-
-        return alreadySaved
-          ? previous
-          : [{ ...message }, ...previous];
-      }
-
-      return previous.filter(
-        (item) => item._id !== message._id
-      );
-    });
-
+    closeMessageMenu();
   } catch (error) {
     console.error("Copy failed:", error);
     alert("Unable to copy message.");
@@ -1369,6 +1356,37 @@ const loadSavedMessages = async () => {
     );
   } finally {
     setLoadingSavedMessages(false);
+  }
+};
+
+const handleSaveMemoryNote = async (message) => {
+  if (!message?._id || savingMemoryNote) return;
+
+  try {
+    setSavingMemoryNote(true);
+
+    const { data } = await api.patch(
+      `/chats/messages/${message._id}/note`,
+      { note: memoryNoteDraft }
+    );
+
+    setSavedMessages((previous) =>
+      previous.map((item) =>
+        String(item._id) === String(message._id)
+          ? { ...item, savedNote: data.note || "" }
+          : item
+      )
+    );
+
+    setEditingMemoryNoteId(null);
+    setMemoryNoteDraft("");
+  } catch (error) {
+    alert(
+      error.response?.data?.message ||
+        "Unable to save note."
+    );
+  } finally {
+    setSavingMemoryNote(false);
   }
 };
 
@@ -3249,7 +3267,54 @@ const isOnline = !isGroup &&
             </div>
 
             {renderMessageMedia(memory)}
+{editingMemoryNoteId === memory._id ? (
+  <div className="chat-memory-note-editor">
+    <textarea
+      value={memoryNoteDraft}
+      onChange={(event) =>
+        setMemoryNoteDraft(event.target.value)
+      }
+      placeholder="Write a personal note..."
+      maxLength={1000}
+    />
 
+    <div className="chat-memory-note-actions">
+      <button
+        type="button"
+        onClick={() => handleSaveMemoryNote(memory)}
+        disabled={savingMemoryNote}
+      >
+        {savingMemoryNote ? "Saving..." : "Save Note"}
+      </button>
+
+      <button
+        type="button"
+        onClick={() => {
+          setEditingMemoryNoteId(null);
+          setMemoryNoteDraft("");
+        }}
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+) : (
+  <div className="chat-memory-note">
+    {memory.savedNote && (
+      <p>{memory.savedNote}</p>
+    )}
+
+    <button
+      type="button"
+      onClick={() => {
+        setEditingMemoryNoteId(memory._id);
+        setMemoryNoteDraft(memory.savedNote || "");
+      }}
+    >
+      {memory.savedNote ? "Edit Note" : "Add a note"}
+    </button>
+  </div>
+)}
             <button
               type="button"
               onClick={async () => {
@@ -3766,7 +3831,52 @@ if (message.messageType === "missed_call") {
               )}
 
               {renderMessageMedia(message)}
+{editingMemoryNoteId === message._id ? (
+  <div className="chat-memory-note-editor">
+    <textarea
+      value={memoryNoteDraft}
+      onChange={(event) =>
+        setMemoryNoteDraft(event.target.value)
+      }
+      placeholder="Write a personal note..."
+      maxLength={1000}
+    />
 
+    <div className="chat-memory-note-actions">
+      <button
+        type="button"
+        onClick={() => handleSaveMemoryNote(message)}
+        disabled={savingMemoryNote}
+      >
+        {savingMemoryNote ? "Saving..." : "Save Note"}
+      </button>
+
+      <button
+        type="button"
+        onClick={() => {
+          setEditingMemoryNoteId(null);
+          setMemoryNoteDraft("");
+        }}
+      >
+        Cancel
+      </button>
+    </div>
+  </div>
+) : (
+  <div className="chat-memory-note">
+    {message.savedNote && <p>{message.savedNote}</p>}
+
+    <button
+      type="button"
+      onClick={() => {
+        setEditingMemoryNoteId(message._id);
+        setMemoryNoteDraft(message.savedNote || "");
+      }}
+    >
+      {message.savedNote ? "Edit Note" : "Add a note"}
+    </button>
+  </div>
+)}
               <button
                 type="button"
                 onClick={async () => {

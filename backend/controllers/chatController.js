@@ -2951,6 +2951,80 @@ exports.toggleSaveMessage = async (req, res) => {
   }
 };
 
+// Add / Update private note on saved message
+exports.updateSavedMessageNote = async (req, res) => {
+  try {
+    const { messageId } = req.params;
+    const userId = req.user.id;
+    const { note } = req.body;
+
+    if (typeof note !== "string" || note.length > 1000) {
+      return res.status(400).json({
+        success: false,
+        message: "Note must be under 1000 characters.",
+      });
+    }
+
+    const message = await Message.findById(messageId);
+
+    if (!message || message.isDeleted) {
+      return res.status(404).json({
+        success: false,
+        message: "Message not found.",
+      });
+    }
+
+    const conversation = await Conversation.findOne({
+      _id: message.conversation,
+      participants: userId,
+    });
+
+    if (!conversation) {
+      return res.status(403).json({
+        success: false,
+        message: "Not authorized.",
+      });
+    }
+
+    const isSaved = message.savedBy.some(
+      (id) => String(id) === String(userId)
+    );
+
+    if (!isSaved) {
+      return res.status(400).json({
+        success: false,
+        message: "Save this message before adding a note.",
+      });
+    }
+
+    message.savedNotes = message.savedNotes.filter(
+      (item) => String(item.user) !== String(userId)
+    );
+
+    if (note.trim()) {
+      message.savedNotes.push({
+        user: userId,
+        text: note.trim(),
+      });
+    }
+
+    await message.save();
+
+    return res.json({
+      success: true,
+      note: note.trim(),
+    });
+
+  } catch (error) {
+    console.error("Update saved message note error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Could not update note.",
+    });
+  }
+};
+
 // GET all saved messages for current user
 exports.getSavedMessages = async (req, res) => {
   try {
@@ -2976,9 +3050,21 @@ exports.getSavedMessages = async (req, res) => {
       .sort({ createdAt: -1 })
       .lean();
 
+      const safeMessages = messages.map((message) => {
+  const myNote = (message.savedNotes || []).find(
+    (item) => String(item.user) === String(userId)
+  );
+
+  return {
+    ...message,
+    savedNote: myNote?.text || "",
+    savedNotes: undefined,
+  };
+});
+
     return res.json({
       success: true,
-      messages,
+      messages: safeMessages,
     });
   } catch (error) {
     console.error("Get saved messages error:", error);

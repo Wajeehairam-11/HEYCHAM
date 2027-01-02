@@ -15,6 +15,23 @@ const reactionSchema = new mongoose.Schema(
   { _id: false }
 );
 
+const savedNoteSchema = new mongoose.Schema(
+  {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
+    text: {
+      type: String,
+      trim: true,
+      maxlength: 1000,
+      default: "",
+    },
+  },
+  { _id: false }
+);
+
 const messageSchema = new mongoose.Schema(
   {
     conversation: {
@@ -193,6 +210,11 @@ storyMention: {
         ref: "User",
       },
     ],
+
+    savedNotes: {
+  type: [savedNoteSchema],
+  default: [],
+},
 
     // Delete message only for selected users
     deletedFor: [
