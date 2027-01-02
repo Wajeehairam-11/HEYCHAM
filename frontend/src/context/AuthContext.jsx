@@ -31,11 +31,9 @@ const applyAppPreferences = (settings = {}) => {
   const languageConfig =
     LANGUAGE_CONFIG[language] || LANGUAGE_CONFIG.en;
 
-  // Apply theme globally
   document.documentElement.dataset.theme = theme;
   localStorage.setItem("heycham_theme", theme);
 
-  // Apply language and direction globally
   document.documentElement.lang = languageConfig.lang;
   document.documentElement.dir = languageConfig.dir;
 
@@ -46,14 +44,13 @@ export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Apply preferences whenever user/settings change
   useEffect(() => {
     if (user) {
       applyAppPreferences(user.settings || {});
     }
   }, [user]);
 
-  // Restore saved preferences before authentication loads
+  // RESTORE SAVED DEVICE PREFERENCES
   useEffect(() => {
     const savedTheme = localStorage.getItem("heycham_theme");
     const savedLanguage = localStorage.getItem("heycham_language");
@@ -72,31 +69,39 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
+  // RESTORE AUTHENTICATION SESSION
   useEffect(() => {
+    let mounted = true;
+
     const checkAuth = async () => {
-      const token = localStorage.getItem("heycham_token");
-
-      if (!token) {
-        setLoading(false);
-        return;
-      }
-
       try {
+        // API interceptor automatically refreshes an expired token.
+        // It also attempts refresh when no access token exists.
         const response = await API.get("/auth/me");
+
+        if (!mounted) return;
 
         const loggedInUser = response.data.user;
 
         setUser(loggedInUser);
         applyAppPreferences(loggedInUser.settings || {});
-      } catch {
+      } catch (error) {
+        if (!mounted) return;
+
         localStorage.removeItem("heycham_token");
         setUser(null);
       } finally {
-        setLoading(false);
+        if (mounted) {
+          setLoading(false);
+        }
       }
     };
 
     checkAuth();
+
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   const register = async (formData) => {
@@ -121,21 +126,34 @@ export const AuthProvider = ({ children }) => {
     return response.data;
   };
 
-  const logout = () => {
-    localStorage.removeItem("heycham_token");
-    setUser(null);
+  // LOGOUT AND REVOKE BACKEND SESSION
+  const logout = async () => {
+    try {
+      await API.post(
+        "/auth/logout",
+        {},
+        { skipAuthRefresh: true }
+      );
+    } catch (error) {
+      console.error("Logout request failed:", error);
+    } finally {
+      localStorage.removeItem("heycham_token");
+      setUser(null);
 
-    // Keep the selected appearance and language on the device.
-    const savedTheme = localStorage.getItem("heycham_theme") || "light";
-    const savedLanguage = localStorage.getItem("heycham_language") || "en";
+      const savedTheme =
+        localStorage.getItem("heycham_theme") || "light";
 
-    document.documentElement.dataset.theme = savedTheme;
+      const savedLanguage =
+        localStorage.getItem("heycham_language") || "en";
 
-    const config =
-      LANGUAGE_CONFIG[savedLanguage] || LANGUAGE_CONFIG.en;
+      document.documentElement.dataset.theme = savedTheme;
 
-    document.documentElement.lang = config.lang;
-    document.documentElement.dir = config.dir;
+      const config =
+        LANGUAGE_CONFIG[savedLanguage] || LANGUAGE_CONFIG.en;
+
+      document.documentElement.lang = config.lang;
+      document.documentElement.dir = config.dir;
+    }
   };
 
   const updateUser = (updatedUser) => {

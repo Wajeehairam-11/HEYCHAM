@@ -1,6 +1,7 @@
 const User = require("../models/User");
 const AdminEvent = require("../models/AdminEvent");
 const FailedLoginAttempt = require("../models/FailedLoginAttempt");
+const RefreshSession = require("../models/RefreshSession");
 const jwt = require("jsonwebtoken");
 const crypto = require("crypto");
 
@@ -156,16 +157,39 @@ const notifyAdmin = async ({
   }
 };
 
-// GENERATE JWT TOKEN
+// GENERATE SHORT-LIVED ACCESS TOKEN
 const generateToken = (userId) => {
   return jwt.sign(
     { id: userId },
     process.env.JWT_SECRET,
-    { expiresIn: "7d" }
+    { expiresIn: "15m" }
   );
 };
 
+// GENERATE REFRESH TOKEN
+const generateRefreshToken = () => {
+  return crypto.randomBytes(64).toString("hex");
+};
 
+// HASH REFRESH TOKEN BEFORE DATABASE STORAGE
+const hashRefreshToken = (token) => {
+  return crypto
+    .createHash("sha256")
+    .update(token)
+    .digest("hex");
+};
+
+// REFRESH SESSION CONFIGURATION
+const REFRESH_TOKEN_COOKIE = "heycham_refresh";
+const REFRESH_SESSION_DAYS = 30;
+
+const getRefreshCookieOptions = () => ({
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
+  path: "/api/auth",
+  maxAge: REFRESH_SESSION_DAYS * 24 * 60 * 60 * 1000,
+});
 
 // REGISTER
 exports.register = async (req, res) => {
@@ -237,6 +261,30 @@ if (emailAccountCount >= 4) {
     });
 
     const token = generateToken(user._id);
+
+    // CREATE REFRESH SESSION
+const refreshToken = generateRefreshToken();
+
+const expiresAt = new Date(
+  Date.now() +
+    REFRESH_SESSION_DAYS * 24 * 60 * 60 * 1000
+);
+
+await RefreshSession.create({
+  user: user._id,
+  tokenHash: hashRefreshToken(refreshToken),
+  familyId: crypto.randomBytes(16).toString("hex"),
+  expiresAt,
+  userAgent: req.headers["user-agent"] || "",
+  lastUsedAt: new Date(),
+});
+
+// SET REFRESH TOKEN COOKIE
+res.cookie(
+  REFRESH_TOKEN_COOKIE,
+  refreshToken,
+  getRefreshCookieOptions()
+);
 
     // NEW REGISTRATION ALERT
     await notifyAdmin({
@@ -320,7 +368,7 @@ exports.login = async (req, res) => {
 
     const normalizedUsername = username.trim().toLowerCase();
 
-    let user = await User.findOne({
+    const user = await User.findOne({
       username: normalizedUsername,
     }).select("+password");
 
@@ -361,6 +409,18 @@ exports.login = async (req, res) => {
       user.deletionScheduledAt = null;
 
       await user.save();
+
+      // REVOKE ALL REFRESH SESSIONS
+await RefreshSession.updateMany(
+  {
+    user: user._id,
+    revokedAt: null,
+  },
+  {
+    $set: { revokedAt: new Date() },
+  }
+);
+
     } else if (user.isActive === false) {
       return res.status(401).json({
         success: false,
@@ -368,6 +428,7 @@ exports.login = async (req, res) => {
       });
     }
 
+    // RESET FAILED LOGIN TRACKING
     await FailedLoginAttempt.findOneAndUpdate(
       { email: normalizedUsername },
       {
@@ -385,9 +446,34 @@ exports.login = async (req, res) => {
       { $set: { lastSeen: new Date() } }
     );
 
+    // GENERATE ACCESS TOKEN
     const token = generateToken(user._id);
-    const userData = user.toJSON();
 
+    // GENERATE REFRESH SESSION
+    const refreshToken = generateRefreshToken();
+
+    const expiresAt = new Date(
+      Date.now() +
+        REFRESH_SESSION_DAYS * 24 * 60 * 60 * 1000
+    );
+
+    await RefreshSession.create({
+      user: user._id,
+      tokenHash: hashRefreshToken(refreshToken),
+      familyId: crypto.randomBytes(16).toString("hex"),
+      expiresAt,
+      userAgent: req.headers["user-agent"] || "",
+      lastUsedAt: new Date(),
+    });
+
+    // SET SECURE HTTP-ONLY COOKIE
+    res.cookie(
+      REFRESH_TOKEN_COOKIE,
+      refreshToken,
+      getRefreshCookieOptions()
+    );
+
+    const userData = user.toJSON();
     userData.name = userData.name || userData.fullName || "";
 
     return res.status(200).json({
@@ -403,6 +489,124 @@ exports.login = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Unable to login.",
+    });
+  }
+};
+
+// REFRESH ACCESS TOKEN
+exports.refreshSession = async (req, res) => {
+  try {
+    const refreshToken = req.cookies?.[REFRESH_TOKEN_COOKIE];
+
+    if (!refreshToken) {
+      return res.status(401).json({
+        success: false,
+        message: "Refresh session not found.",
+      });
+    }
+
+    const tokenHash = hashRefreshToken(refreshToken);
+
+    const session = await RefreshSession.findOne({
+      tokenHash,
+      revokedAt: null,
+      expiresAt: { $gt: new Date() },
+    });
+
+    if (!session) {
+      res.clearCookie(
+        REFRESH_TOKEN_COOKIE,
+        getRefreshCookieOptions()
+      );
+
+      return res.status(401).json({
+        success: false,
+        message: "Session expired. Please login again.",
+      });
+    }
+
+    const user = await User.findById(session.user);
+
+    if (!user || user.isActive === false) {
+      session.revokedAt = new Date();
+      await session.save();
+
+      res.clearCookie(
+        REFRESH_TOKEN_COOKIE,
+        getRefreshCookieOptions()
+      );
+
+      return res.status(401).json({
+        success: false,
+        message: "Account unavailable.",
+      });
+    }
+
+    // ROTATE REFRESH TOKEN
+    const newRefreshToken = generateRefreshToken();
+
+    session.tokenHash = hashRefreshToken(newRefreshToken);
+    session.expiresAt = new Date(
+      Date.now() +
+        REFRESH_SESSION_DAYS * 24 * 60 * 60 * 1000
+    );
+    session.lastUsedAt = new Date();
+
+    await session.save();
+
+    res.cookie(
+      REFRESH_TOKEN_COOKIE,
+      newRefreshToken,
+      getRefreshCookieOptions()
+    );
+
+    return res.status(200).json({
+      success: true,
+      token: generateToken(user._id),
+    });
+
+  } catch (error) {
+    console.error("Refresh session error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to refresh session.",
+    });
+  }
+};
+
+// LOGOUT AND REVOKE REFRESH SESSION
+exports.logout = async (req, res) => {
+  try {
+    const refreshToken = req.cookies?.[REFRESH_TOKEN_COOKIE];
+
+    if (refreshToken) {
+      await RefreshSession.findOneAndUpdate(
+        {
+          tokenHash: hashRefreshToken(refreshToken),
+          revokedAt: null,
+        },
+        {
+          $set: { revokedAt: new Date() },
+        }
+      );
+    }
+
+    res.clearCookie(
+      REFRESH_TOKEN_COOKIE,
+      getRefreshCookieOptions()
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Logged out successfully.",
+    });
+  } catch (error) {
+    console.error("Logout error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Unable to logout.",
     });
   }
 };
@@ -492,7 +696,16 @@ exports.changePassword = async (req, res) => {
     user.password = newPassword;
     await user.save();
 
-    
+    // REVOKE ALL EXISTING REFRESH SESSIONS
+await RefreshSession.updateMany(
+  {
+    user: user._id,
+    revokedAt: null,
+  },
+  {
+    $set: { revokedAt: new Date() },
+  }
+);
 
     return res.status(200).json({
       success: true,
@@ -775,6 +988,17 @@ exports.confirmPasswordReset = async (req, res) => {
     user.passwordResetOtpRequestedAt = null;
 
     await user.save();
+
+    // REVOKE ALL EXISTING REFRESH SESSIONS
+await RefreshSession.updateMany(
+  {
+    user: user._id,
+    revokedAt: null,
+  },
+  {
+    $set: { revokedAt: new Date() },
+  }
+);
 
     return res.status(200).json({
       success: true,

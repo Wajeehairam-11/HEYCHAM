@@ -5,6 +5,8 @@ const {
   register,
   login,
   getMe,
+  refreshSession,
+  logout,
   changePassword,
   requestAccountDeletion,
   requestPasswordResetOtp,
@@ -15,6 +17,8 @@ const protect = require("../middleware/authMiddleware");
 
 router.post("/register", register);
 router.post("/login", login);
+router.post("/refresh", refreshSession);
+router.post("/logout", logout);
 
 router.get("/me", protect, getMe);
 router.patch("/change-password", protect, changePassword);

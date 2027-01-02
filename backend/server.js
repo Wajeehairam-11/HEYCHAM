@@ -35,6 +35,7 @@ const adminContentRoutes = require("./routes/adminContentRoutes");
 const storyRoutes = require("./routes/storyRoutes");
 const adminEventRoutes = require("./routes/adminEventRoutes");
 const feedbackRoutes = require("./routes/feedbackRoutes");
+const cookieParser = require("cookie-parser");
 const {
   startAdminEmailRetryScheduler,
 } = require("./services/adminEmailRetryScheduler");
@@ -67,7 +68,7 @@ const server = http.createServer(app);
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "http://localhost:5174",
+  "c",
   "http://192.168.31.227:5174",
   "https://heycham.vercel.app",
   process.env.FRONTEND_URL,
@@ -81,6 +82,8 @@ app.use(
     credentials: true,
   })
 );
+
+app.use(cookieParser());
 
 app.use(express.json({ limit: "10kb" }));
 app.use(express.urlencoded({ extended: true }));

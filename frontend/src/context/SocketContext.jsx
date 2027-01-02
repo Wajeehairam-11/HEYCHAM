@@ -1,4 +1,11 @@
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
+
 import { io } from "socket.io-client";
 import { useAuth } from "./AuthContext";
 
@@ -13,6 +20,7 @@ const SOCKET_URL =
 
 export function SocketProvider({ children }) {
   const { isAuthenticated } = useAuth();
+
   const socketRef = useRef(null);
   const [socket, setSocket] = useState(null);
 
@@ -25,6 +33,7 @@ export function SocketProvider({ children }) {
     }
 
     const token = localStorage.getItem("heycham_token");
+
     if (!token) return;
 
     const connection = io(SOCKET_URL, {
@@ -38,6 +47,24 @@ export function SocketProvider({ children }) {
     socketRef.current = connection;
     setSocket(connection);
 
+    const handleTokenRefresh = () => {
+      const updatedToken = localStorage.getItem("heycham_token");
+
+      if (!updatedToken || !socketRef.current) return;
+
+      socketRef.current.auth = {
+        token: updatedToken,
+      };
+
+      socketRef.current.disconnect();
+      socketRef.current.connect();
+    };
+
+    window.addEventListener(
+      "heycham-token-refreshed",
+      handleTokenRefresh
+    );
+
     connection.on("connect", () => {
       console.log("HEYCHAM global socket connected");
     });
@@ -47,7 +74,13 @@ export function SocketProvider({ children }) {
     });
 
     return () => {
+      window.removeEventListener(
+        "heycham-token-refreshed",
+        handleTokenRefresh
+      );
+
       connection.disconnect();
+
       socketRef.current = null;
       setSocket(null);
     };
