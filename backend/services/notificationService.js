@@ -57,8 +57,10 @@ const sendPushNotification = async ({
   try {
     if (
       !process.env.VAPID_PUBLIC_KEY ||
-      !process.env.VAPID_PRIVATE_KEY
+      !process.env.VAPID_PRIVATE_KEY ||
+      !process.env.VAPID_SUBJECT
     ) {
+      console.error("PUSH ERROR: VAPID configuration missing");
       return;
     }
 
@@ -66,46 +68,64 @@ const sendPushNotification = async ({
       user: recipient,
     });
 
-    if (!subscriptions.length) return;
+    console.log("PUSH CHECK:", {
+      recipient: recipient.toString(),
+      subscriptions: subscriptions.length,
+      type,
+    });
 
-   const payload = JSON.stringify({
-  title: "HEYCHAM",
+    if (!subscriptions.length) {
+      console.log("PUSH SKIPPED: No subscription found");
+      return;
+    }
 
-  body: appLockEnabled
-    ? "You have a new notification."
-    : type === "message"
-      ? `${senderName || "Someone"}: ${message}`
-      : message,
+    const payload = JSON.stringify({
+      title: "HEYCHAM",
+      body: appLockEnabled
+        ? "You have a new notification."
+        : type === "message"
+          ? `${senderName || "Someone"}: ${message}`
+          : message,
 
-  url: navigation.page
-  ? `/${navigation.page}${
-      navigation.conversationId
-        ? `?conversationId=${navigation.conversationId}`
-        : ""
-    }`
-  : "/",
+      url: navigation.page
+        ? `/${navigation.page}${
+            navigation.conversationId
+              ? `?conversationId=${navigation.conversationId}`
+              : ""
+          }`
+        : "/",
 
-  icon: appLockEnabled
-    ? "/favicon.svg"
-    : senderAvatar || "/favicon.svg",
+      icon: appLockEnabled
+        ? "/favicon.svg"
+        : senderAvatar || "/favicon.svg",
 
-  badge: "/favicon.svg",
+      badge: "/favicon.svg",
+      tag: `heycham-${Date.now()}`,
+    });
 
-  tag: `heycham-${Date.now()}`,
-});
-
-    await Promise.allSettled(
+    const results = await Promise.allSettled(
       subscriptions.map(async (item) => {
         try {
-          await webpush.sendNotification(
-  item.subscription,
-  payload,
-  {
-    TTL: 60 * 60,
-    urgency: "high",
-  }
-);
+          const response = await webpush.sendNotification(
+            item.subscription,
+            payload,
+            {
+              TTL: 3600,
+              urgency: "high",
+            }
+          );
+
+          console.log("PUSH SENT SUCCESSFULLY:", {
+            statusCode: response.statusCode,
+          });
+
+          return response;
         } catch (error) {
+          console.error("PUSH DELIVERY FAILED:", {
+            statusCode: error.statusCode,
+            message: error.message,
+          });
+
           if (
             error.statusCode === 404 ||
             error.statusCode === 410
@@ -113,17 +133,24 @@ const sendPushNotification = async ({
             await PushSubscription.deleteOne({
               _id: item._id,
             });
-          } else {
-            console.error(
-              "Web Push delivery error:",
-              error.message
-            );
+
+            console.log("Expired subscription deleted");
           }
+
+          throw error;
         }
       })
     );
+
+    console.log("PUSH FINAL RESULTS:", results.map((result) => ({
+      status: result.status,
+      error: result.status === "rejected"
+        ? result.reason?.message
+        : undefined,
+    })));
+
   } catch (error) {
-    console.error("Push notification service error:", error);
+    console.error("PUSH SERVICE ERROR:", error.message);
   }
 };
 

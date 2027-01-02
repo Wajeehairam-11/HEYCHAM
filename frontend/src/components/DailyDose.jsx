@@ -17,9 +17,10 @@ export default function DailyDose() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  const loadDailySmile = useCallback(async () => {
-    setLoading(true);
-    setError(false);
+  const loadDailySmile = useCallback(async (showLoader = true) => {
+    if (showLoader) {
+      setLoading(true);
+    }
 
     try {
       const response = await api.get("/daily-smile/today");
@@ -29,19 +30,26 @@ export default function DailyDose() {
       } else {
         setSmile(null);
       }
+
+      setError(false);
     } catch (err) {
       console.error("Daily Smile:", err);
-      setError(true);
+
+      // Keep existing content visible if background refresh fails.
+      setError((previousError) => smile ? previousError : true);
     } finally {
-      setLoading(false);
+      if (showLoader) {
+        setLoading(false);
+      }
     }
-  }, []);
+  }, [smile]);
 
   useEffect(() => {
-    loadDailySmile();
+    loadDailySmile(true);
 
-    // Refresh automatically when the current 24-hour post expires.
-    const interval = setInterval(loadDailySmile, 60 * 1000);
+    const interval = setInterval(() => {
+      loadDailySmile(false);
+    }, 60 * 1000);
 
     return () => clearInterval(interval);
   }, [loadDailySmile]);
@@ -63,7 +71,7 @@ export default function DailyDose() {
     );
   }
 
-  if (error) {
+  if (error && !smile) {
     return (
       <section className="daily-dose daily-dose-error">
         <div className="dose-error-icon">
@@ -78,7 +86,7 @@ export default function DailyDose() {
         <button
           type="button"
           className="dose-retry-button"
-          onClick={loadDailySmile}
+          onClick={() => loadDailySmile(true)}
           disabled={loading}
         >
           <RefreshCw size={16} />
@@ -139,15 +147,8 @@ export default function DailyDose() {
             )}
           </div>
 
-          <Sparkles
-            className="dose-sparkle dose-sparkle-one"
-            size={17}
-          />
-
-          <Sparkles
-            className="dose-sparkle dose-sparkle-two"
-            size={13}
-          />
+          <Sparkles className="dose-sparkle dose-sparkle-one" size={17} />
+          <Sparkles className="dose-sparkle dose-sparkle-two" size={13} />
 
           <span className="dose-orbit" />
         </div>

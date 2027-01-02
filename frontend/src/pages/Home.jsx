@@ -2,6 +2,7 @@ import { Plus } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import api from "../services/api";
 
 import DailyDose from "../components/DailyDose";
 import "../components/DailyDose.css";
@@ -27,66 +28,54 @@ function Home() {
   const currentUserId = user?._id || user?.id;
 
   // LOAD STORIES
-  useEffect(() => {
-    let cancelled = false;
+useEffect(() => {
+  let cancelled = false;
 
-    async function loadStories() {
-      try {
-        const response = await fetch(`${API_BASE}/stories`, {
-          headers: {
-            Authorization: `Bearer ${getToken()}`,
-          },
-        });
+  async function loadStories() {
+    try {
+      const response = await api.get("/stories");
 
-        const data = await response.json();
-
-        if (response.ok && data.success && !cancelled) {
-          setGroups(data.stories || []);
-        }
-      } catch (error) {
-        console.error("Unable to load stories:", error);
-      } finally {
-        if (!cancelled) setLoading(false);
+      if (!cancelled && response.data.success) {
+        setGroups(response.data.stories || []);
       }
+    } catch (error) {
+      console.error("Unable to load stories:", error);
+    } finally {
+      if (!cancelled) setLoading(false);
     }
+  }
 
-    loadStories();
+  loadStories();
 
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
-  // LOAD FRIENDS' MOODS
-  useEffect(() => {
-    let cancelled = false;
+ // LOAD FRIENDS' MOODS
+useEffect(() => {
+  let cancelled = false;
 
-    async function loadFriendsMoods() {
-      try {
-        const response = await fetch(`${API_BASE}/profile/moods`, {
-          headers: {
-            Authorization: `Bearer ${getToken()}`,
-          },
-        });
+  async function loadFriendsMoods() {
+    try {
+      const response = await api.get("/profile/moods");
 
-        const data = await response.json();
-
-        if (response.ok && !cancelled) {
-          setFriendsMoods(data.friendsMoods || []);
-        }
-      } catch (error) {
-        console.error("Unable to load friends' moods:", error);
-      } finally {
-        if (!cancelled) setMoodsLoading(false);
+      if (!cancelled) {
+        setFriendsMoods(response.data.friendsMoods || []);
       }
+    } catch (error) {
+      console.error("Unable to load friends' moods:", error);
+    } finally {
+      if (!cancelled) setMoodsLoading(false);
     }
+  }
 
-    loadFriendsMoods();
+  loadFriendsMoods();
 
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  return () => {
+    cancelled = true;
+  };
+}, []);
 
   const myGroup = groups.find(
     (group) => String(group.user?._id) === String(currentUserId)

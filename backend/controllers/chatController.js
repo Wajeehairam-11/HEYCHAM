@@ -2951,6 +2951,44 @@ exports.toggleSaveMessage = async (req, res) => {
   }
 };
 
+// GET all saved messages for current user
+exports.getSavedMessages = async (req, res) => {
+  try {
+    const userId = req.user.id;
+
+    // Only include conversations where the user is a participant.
+    const conversations = await Conversation.find({
+      participants: userId,
+    }).select("_id");
+
+    const conversationIds = conversations.map(
+      (conversation) => conversation._id
+    );
+
+    const messages = await Message.find({
+      savedBy: userId,
+      conversation: { $in: conversationIds },
+      isDeleted: false,
+      deletedFor: { $ne: userId },
+    })
+      .populate("sender", "name fullName username avatar")
+      .populate("conversation")
+      .sort({ createdAt: -1 })
+      .lean();
+
+    return res.json({
+      success: true,
+      messages,
+    });
+  } catch (error) {
+    console.error("Get saved messages error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Could not fetch saved messages.",
+    });
+  }
+};
 
 // Edit own message
 exports.editMessage = async (req, res) => {
@@ -3078,6 +3116,19 @@ exports.deleteMessageForEveryone = async (req, res) => {
     const conversation = await Conversation.findById(
       message.conversation
     );
+
+    if (conversation && String(conversation.lastMessage) === String(message._id)) {
+  const latestMessage = await Message.findOne({
+    conversation: conversation._id,
+    isDeleted: false,
+    deletedForEveryone: false,
+  }).sort({ createdAt: -1 });
+
+  conversation.lastMessage = latestMessage?._id || null;
+  conversation.lastMessageAt = latestMessage?.createdAt || null;
+
+  await conversation.save();
+}
 
     const io = req.app.get("io");
 

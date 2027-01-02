@@ -66,6 +66,26 @@ export default function Chats() {
 const navigate = useNavigate();
   const currentUserId = getUserId(user);
 
+useEffect(() => {
+  const updateChatViewport = () => {
+    const height = window.visualViewport?.height || window.innerHeight;
+    document.documentElement.style.setProperty(
+      "--chat-viewport-height",
+      `${height}px`
+    );
+  };
+
+  updateChatViewport();
+
+  window.addEventListener("resize", updateChatViewport);
+  window.visualViewport?.addEventListener("resize", updateChatViewport);
+
+  return () => {
+    window.removeEventListener("resize", updateChatViewport);
+    window.visualViewport?.removeEventListener("resize", updateChatViewport);
+  };
+}, []);
+
   const [conversations, setConversations] = useState([]);
 
   // GROUP CREATION STATES
@@ -96,7 +116,16 @@ const [secretActionLoading, setSecretActionLoading] = useState(false);
 
   const [selectedChat, setSelectedChat] = useState(null);
   const [messages, setMessages] = useState([]);
-const [callActivities, setCallActivities] = useState([]);
+const [savedMessages, setSavedMessages] = useState([]);
+const [showChatMemories, setShowChatMemories] = useState(false);
+const [loadingSavedMessages, setLoadingSavedMessages] = useState(false);
+const activeChatMemories = savedMessages.filter(
+  (memory) =>
+    String(
+      memory.conversation?._id || memory.conversation
+    ) === String(selectedChat?._id)
+);
+  const [callActivities, setCallActivities] = useState([]);
 const [showCallHistory, setShowCallHistory] = useState(false);
 const [loadingCallHistory, setLoadingCallHistory] = useState(false);
 const [clearingCallHistory, setClearingCallHistory] = useState(false);
@@ -639,6 +668,26 @@ if (isIncoming && !isActive) {
       }));
     };
 
+    const handleMessageDeleted = (payload = {}) => {
+  const { messageId } = payload;
+
+  if (!messageId) return;
+
+  setMessages((previous) =>
+    previous.filter(
+      (message) => String(message._id) !== String(messageId)
+    )
+  );
+
+  setSelectedMessageIds((previous) =>
+    previous.filter((id) => String(id) !== String(messageId))
+  );
+
+  setActiveMessageMenu((previous) =>
+    String(previous) === String(messageId) ? null : previous
+  );
+};
+
     const handleMessageDelivered = (payload) => {
       const { messageId, deliveredAt } = payload || {};
 
@@ -719,6 +768,7 @@ if (isIncoming && !isActive) {
     socket.on("message_delivered", handleMessageDelivered);
     socket.on("messages_delivered", handleMessagesDelivered);
     socket.on("messages_read", handleMessagesRead);
+socket.on("message_deleted", handleMessageDeleted);
 
     if (socket.connected) {
       loadConversations();
@@ -734,6 +784,7 @@ if (isIncoming && !isActive) {
       socket.off("message_delivered", handleMessageDelivered);
       socket.off("messages_delivered", handleMessagesDelivered);
       socket.off("messages_read", handleMessagesRead);
+socket.off("message_deleted", handleMessageDeleted);
 
       socketRef.current = null;
 
@@ -1168,6 +1219,7 @@ const closeMessageMenu = () => {
 const startMessageSelection = (message) => {
   setIsMessageSelectionMode(true);
   setSelectedMessageIds([message._id]);
+  
   closeMessageMenu();
 };
 
@@ -1243,7 +1295,23 @@ const handleCopyMessage = async (message) => {
 
   try {
     await navigator.clipboard.writeText(text);
-    closeMessageMenu();
+
+        setSavedMessages((previous) => {
+      if (data.isSaved) {
+        const alreadySaved = previous.some(
+          (item) => item._id === message._id
+        );
+
+        return alreadySaved
+          ? previous
+          : [{ ...message }, ...previous];
+      }
+
+      return previous.filter(
+        (item) => item._id !== message._id
+      );
+    });
+
   } catch (error) {
     console.error("Copy failed:", error);
     alert("Unable to copy message.");
@@ -1273,6 +1341,8 @@ const handleSaveMessage = async (message) => {
       )
     );
 
+    await loadSavedMessages();
+
     closeMessageMenu();
   } catch (error) {
     alert(
@@ -1282,6 +1352,34 @@ const handleSaveMessage = async (message) => {
   }
 };
 
+// LOAD CHAT MEMORIES
+const loadSavedMessages = async () => {
+  setLoadingSavedMessages(true);
+
+  try {
+    const { data } = await api.get("/chats/messages/saved");
+
+    setSavedMessages(data.messages || []);
+  } catch (error) {
+    console.error("Load Chat Memories error:", error);
+
+    alert(
+      error.response?.data?.message ||
+        "Unable to load Chat Memories."
+    );
+  } finally {
+    setLoadingSavedMessages(false);
+  }
+};
+
+// LOAD MEMORIES WHEN A CHAT OPENS
+useEffect(() => {
+  if (selectedChat?._id) {
+    loadSavedMessages();
+  } else {
+    setSavedMessages([]);
+  }
+}, [selectedChat?._id]);
 
 // EDIT OWN MESSAGE
 const handleEditMessage = (message) => {
@@ -1342,18 +1440,16 @@ const handleDeleteForEveryone = async (message) => {
     );
 
     setMessages((previous) =>
-      previous.map((item) =>
-        item._id === message._id
-          ? {
-              ...item,
-              isDeleted: true,
-              deletedForEveryone: true,
-              text: "",
-              mediaUrl: "",
-            }
-          : item
-      )
-    );
+  previous.filter(
+    (item) => String(item._id) !== String(message._id)
+  )
+);
+
+setSelectedMessageIds((previous) =>
+  previous.filter(
+    (id) => String(id) !== String(message._id)
+  )
+);
 
     closeMessageMenu();
   } catch (error) {
@@ -2159,7 +2255,7 @@ const restoreSelectedSecretChats = async () => {
     : false;
 
   const getMessageText = (message) => {
-    if (message.isDeleted) return "Message deleted";
+    if (message.isDeleted) return message.text || "";
 
     return message.text || "";
   };
@@ -2416,6 +2512,20 @@ return (
         
 
         <div className={`conversation-list ${secretChatsUnlocked ? "secret-mode" : ""}`}>
+          {!secretChatsUnlocked && (
+  <button
+    type="button"
+    className="chat-memories-button"
+    onClick={() => {
+      setShowChatMemories(true);
+      loadSavedMessages();
+    }}
+  >
+    <Bookmark size={18} />
+    <span>Chat Memories</span>
+    <span>{savedMessages.length}</span>
+  </button>
+)}
           {secretChatsUnlocked ? (
   <div className="secret-chats-list">
     <div className="secret-chats-heading">
@@ -2678,11 +2788,15 @@ const isOnline = !isGroup &&
                       </span>
                     </div>
 
-                    <p className={conversation.lastMessage?.messageType === "missed_call" ? "missed-call-preview" : ""}>
+                   <p
+  className={
+    conversation.lastMessage?.messageType === "missed_call"
+      ? "missed-call-preview"
+      : ""
+  }
+>
   {conversation.lastMessage?.messageType === "missed_call"
     ? `Missed ${conversation.lastMessage?.callActivity?.callType || "voice"} call`
-    : conversation.lastMessage?.isDeleted
-    ? "Message deleted"
     : conversation.lastMessage?.text ||
       (conversation.lastMessage?.messageType === "image"
         ? "Photo"
@@ -3097,6 +3211,76 @@ const isOnline = !isGroup &&
 
 </header>
 
+{/* CHAT MEMORIES STRIP */}
+{(() => {
+  const mediaMemories = activeChatMemories.filter(
+    (memory) =>
+      memory.mediaUrl &&
+      ["image", "video"].includes(memory.messageType)
+  );
+
+  if (loadingSavedMessages) {
+    return (
+      <div className="chat-memories-inline-loading">
+        Loading memories...
+      </div>
+    );
+  }
+
+  if (mediaMemories.length === 0) return null;
+
+  return (
+    <section className="chat-memories-inline">
+      <div className="chat-memories-inline-heading">
+        <Bookmark size={17} />
+        <strong>Memories</strong>
+        <span>{mediaMemories.length}</span>
+      </div>
+
+      <div className="chat-memories-inline-list">
+        {mediaMemories.map((memory) => (
+          <article
+            className="chat-memory-inline-card"
+            key={memory._id}
+          >
+            <div className="chat-memory-meta">
+              <strong>{getUserName(memory.sender)}</strong>
+              <span>{getTime(memory.createdAt)}</span>
+            </div>
+
+            {renderMessageMedia(memory)}
+
+            <button
+              type="button"
+              onClick={async () => {
+                try {
+                  await api.patch(
+                    `/chats/messages/${memory._id}/save`
+                  );
+
+                  setSavedMessages((previous) =>
+                    previous.filter(
+                      (item) => item._id !== memory._id
+                    )
+                  );
+                } catch (error) {
+                  alert(
+                    error.response?.data?.message ||
+                    "Unable to remove saved memory."
+                  );
+                }
+              }}
+            >
+              <Bookmark size={14} />
+              Remove
+            </button>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+})()}
+
             {/* MESSAGES */}
            <div
   className={`chat-messages wallpaper-${chatAppearance.wallpaper}`}
@@ -3259,56 +3443,47 @@ if (message.messageType === "missed_call") {
               Forwarded
             </div>
           )}
+                     {message.messageType === "game_invite" ? (
+            renderGameInvitation(message, isMine)
+          ) : message.messageType === "story_mention" ? (
+            <div className="story-mention-message">
+              <div className="story-mention-preview">
+                {message.storyMention?.storyMediaUrl && (
+                  <img
+                    src={message.storyMention.storyMediaUrl}
+                    alt="Mentioned story"
+                  />
+                )}
 
-          {message.isDeleted ? (
-            <p className="deleted-message">
-              This message was deleted.
-            </p>
+                <div>
+                  <strong>Story Mention</strong>
+                  <p>{message.text}</p>
+                </div>
+              </div>
+
+              {!isMine && (
+                message.storyMention?.addBackStatus === "completed" ? (
+                  <button disabled className="story-addback-completed">
+                    Added Back ✓
+                  </button>
+                ) : (
+                  <button
+                    className="story-addback-button"
+                    disabled={message.addBackLoading}
+                    onClick={() => handleStoryAddBack(message)}
+                  >
+                    {message.addBackLoading ? "Please wait..." : "Add Back"}
+                  </button>
+                )
+              )}
+            </div>
           ) : (
             <>
-             {message.messageType === "game_invite" ? (
-  renderGameInvitation(message, isMine)
-) : message.messageType === "story_mention" ? (
-  <div className="story-mention-message">
-    <div className="story-mention-preview">
-      {message.storyMention?.storyMediaUrl && (
-        <img
-          src={message.storyMention.storyMediaUrl}
-          alt="Mentioned story"
-        />
-      )}
+              {renderMessageMedia(message)}
 
-      <div>
-        <strong>Story Mention</strong>
-        <p>{message.text}</p>
-      </div>
-    </div>
-
-    {!isMine && (
-      message.storyMention?.addBackStatus === "completed" ? (
-        <button disabled className="story-addback-completed">
-          Added Back ✓
-        </button>
-      ) : (
-        <button
-          className="story-addback-button"
-          disabled={message.addBackLoading}
-          onClick={() => handleStoryAddBack(message)}
-        >
-          {message.addBackLoading ? "Please wait..." : "Add Back"}
-        </button>
-      )
-    )}
-  </div>
-) : (
-  <>
-    {renderMessageMedia(message)}
-
-    {getMessageText(message) && (
-      <p>{getMessageText(message)}</p>
-    )}
-  </>
-)}
+              {getMessageText(message) && (
+                <p>{getMessageText(message)}</p>
+              )}
             </>
           )}
 
@@ -3544,6 +3719,86 @@ if (message.messageType === "missed_call") {
       </main>
 
       {/* CALL HISTORY MODAL */}
+      {/* CHAT MEMORIES MODAL */}
+{showChatMemories && (
+  <div className="call-history-overlay">
+    <div className="call-history-modal chat-memories-modal">
+
+      <div className="call-history-header">
+        <div>
+          <span>HEYCHAM</span>
+          <h2>Chat Memories</h2>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setShowChatMemories(false)}
+        >
+          <X size={20} />
+        </button>
+      </div>
+
+      {loadingSavedMessages ? (
+        <p>Loading your memories...</p>
+      ) : savedMessages.length === 0 ? (
+        <div className="chat-memories-empty">
+          <Bookmark size={32} />
+          <h3>No saved memories yet</h3>
+          <p>Save messages, photos, videos and files to find them here.</p>
+        </div>
+      ) : (
+        <div className="chat-memories-list">
+          {savedMessages.map((message) => (
+            <div
+              className="chat-memory-item"
+              key={message._id}
+            >
+              <div className="chat-memory-meta">
+                <strong>
+                  {getUserName(message.sender)}
+                </strong>
+
+                <span>{getTime(message.createdAt)}</span>
+              </div>
+
+              {message.text && (
+                <p>{message.text}</p>
+              )}
+
+              {renderMessageMedia(message)}
+
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await api.patch(
+                      `/chats/messages/${message._id}/save`
+                    );
+
+                    setSavedMessages((previous) =>
+                      previous.filter(
+                        (item) => item._id !== message._id
+                      )
+                    );
+                  } catch (error) {
+                    alert(
+                      error.response?.data?.message ||
+                      "Unable to remove saved memory."
+                    );
+                  }
+                }}
+              >
+                <Bookmark size={15} />
+                Remove from Memories
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+
+    </div>
+  </div>
+)}
 {showCallHistory && (
   <div className="call-history-overlay">
     <div className="call-history-modal">

@@ -101,6 +101,8 @@ const dragRef = useRef(null);
   const [highlightOpen, setHighlightOpen] = useState(false);
   const [highlightTitle, setHighlightTitle] = useState("");
   const [highlights, setHighlights] = useState([]);
+  const [highlightLoading, setHighlightLoading] = useState(false);
+const [highlightSaving, setHighlightSaving] = useState(false);
   const [error, setError] = useState("");
   const [paused, setPaused] = useState(false);
   const [storyReply, setStoryReply] = useState("");
@@ -114,6 +116,7 @@ const [storyProgress, setStoryProgress] = useState(0);
   const chunksRef = useRef([]);
   const timerRef = useRef(null);
   const autoOpenedRef = useRef(false);
+const [creatingHighlight, setCreatingHighlight] = useState(false);
 
   const currentUserId = user?._id || user?.id;
 function addStoryElement(type, value, userId = null) {
@@ -548,55 +551,73 @@ formData.append(
   }
 }
 
-async function addToHighlight() {
-  if (!activeStory) return;
+async function addToHighlight(highlightId = null) {
+  if (!activeStory || highlightSaving) return;
 
   const title = highlightTitle.trim();
-  if (!title) return;
+
+  if (!highlightId && !title) {
+    setError("Please enter a highlight name.");
+    return;
+  }
 
   try {
+    setHighlightSaving(true);
+    setError("");
+
     await request(`/${activeStory._id}/highlight`, {
       method: "POST",
-      body: JSON.stringify({ title }),
+      body: JSON.stringify(
+        highlightId ? { highlightId } : { title }
+      ),
     });
 
     setHighlightOpen(false);
     setHighlightTitle("");
+    setCreatingHighlight(false);
 
-    // Refresh profile highlights from backend
-    window.dispatchEvent(new Event("heycham:highlights-updated"));
+    window.dispatchEvent(
+      new Event("heycham:highlights-updated")
+    );
 
-  } catch (err) {
-    setError(err.message);
-  }
-}
-
- async function deleteStory() {
-  if (!activeStory) return;
-
-  try {
-    await request(`/${activeStory._id}`, {
-      method: "DELETE",
-    });
-
-    closeViewer();
     await loadStories();
 
   } catch (err) {
     setError(err.message);
+
+  } finally {
+    setHighlightSaving(false);
+  }
+}
+
+async function openHighlightPicker() {
+  setHighlightOpen(true);
+  setHighlightLoading(true);
+  setHighlightTitle("");
+  setCreatingHighlight(false);
+  setError("");
+
+  try {
+    const data = await request("/highlights");
+    setHighlights(data.highlights || []);
+
+  } catch (err) {
+    setError(err.message);
+
+  } finally {
+    setHighlightLoading(false);
   }
 }
 
 async function sendStoryReply(event) {
   event.preventDefault();
 
-  const text = storyReply.trim();
-
-  if (!text || !activeGroup || isOwnStory || sendingStoryReply) {
+  if (!activeStory || !storyReply.trim() || sendingStoryReply) {
     return;
   }
 
-  const receiverId = activeGroup.user?._id;
+  const receiverId = activeGroup?.user?._id;
+  const text = storyReply.trim();
 
   if (!receiverId) {
     setError("Unable to identify story owner.");
@@ -605,6 +626,7 @@ async function sendStoryReply(event) {
 
   try {
     setSendingStoryReply(true);
+    setError("");
 
     // Open or create the real DM conversation
     const { data: conversationData } = await api.post(
@@ -1226,10 +1248,10 @@ setEditorTab("");
                   <small>Likes</small>
                 </button>
 
-                <button onClick={() => setHighlightOpen(true)}>
-                  <Sparkles size={20} />
-                  <small>Highlight</small>
-                </button>
+                <button onClick={openHighlightPicker}>
+  <Sparkles size={20} />
+  <small>Highlight</small>
+</button>
 
                 <button onClick={deleteStory}>
                   <Trash2 size={20} />
@@ -1332,66 +1354,120 @@ setEditorTab("");
         </div>
       )}
 
-      {/* HIGHLIGHT */}
-{highlightOpen && (
-  <div className="story-modal-overlay">
-    <form
-      className="story-upload-modal"
-      onSubmit={async (event) => {
-        event.preventDefault();
+          {/* HIGHLIGHT PICKER */}
+      {highlightOpen && (
+        <div className="story-modal-overlay">
+          <div className="story-upload-modal highlight-picker">
 
-        if (!activeStory) return;
+            <div className="story-modal-header">
+              <div>
+                <h2>Add to Highlight</h2>
+                <p>Choose an existing Highlight or create a new one.</p>
+              </div>
 
-        const title = highlightTitle.trim();
-        if (!title) return;
+              <button
+                type="button"
+                onClick={() => {
+                  setHighlightOpen(false);
+                  setHighlightTitle("");
+                  setCreatingHighlight(false);
+                }}
+              >
+                <X />
+              </button>
+            </div>
 
-        try {
-          await request(`/${activeStory._id}/highlight`, {
-            method: "POST",
-            body: JSON.stringify({ title }),
-          });
+            {highlightLoading ? (
+              <p className="highlight-loading">
+                Loading your Highlights...
+              </p>
+            ) : (
+              <>
+                <div className="highlight-existing-list">
 
-          setHighlightOpen(false);
-          setHighlightTitle("");
+                  {highlights.map(item => (
+                    <button
+                      type="button"
+                      className="highlight-existing-item"
+                      key={item._id}
+                      disabled={highlightSaving}
+                      onClick={() => addToHighlight(item._id)}
+                    >
+                      <div className="highlight-existing-cover">
+                        {item.cover ? (
+                          <img src={item.cover} alt="" />
+                        ) : (
+                          <Sparkles size={22} />
+                        )}
+                      </div>
 
-          window.dispatchEvent(
-            new Event("heycham:highlights-updated")
-          );
-        } catch (err) {
-          setError(err.message);
-        }
-      }}
-    >
-      <div className="story-modal-header">
-        <div>
-          <h2>Add to Highlight</h2>
-          <p>Keep this moment on your profile.</p>
+                      <span>{item.title}</span>
+                    </button>
+                  ))}
+
+                  <button
+                    type="button"
+                    className="highlight-existing-item highlight-new-item"
+                    disabled={highlightSaving}
+                    onClick={() => {
+                      setCreatingHighlight(true);
+                      setHighlightTitle("");
+                    }}
+                  >
+                    <div className="highlight-existing-cover">
+                      <Plus size={25} />
+                    </div>
+
+                    <span>New</span>
+                  </button>
+
+                </div>
+
+                {creatingHighlight && (
+                  <div className="highlight-create-section">
+
+                    <input
+                      className="highlight-title-input"
+                      type="text"
+                      value={highlightTitle}
+                      onChange={event =>
+                        setHighlightTitle(event.target.value)
+                      }
+                      placeholder="Enter Highlight name"
+                      maxLength={30}
+                      autoFocus
+                      disabled={highlightSaving}
+                    />
+
+                    <button
+                      type="button"
+                      className="story-publish-button"
+                      disabled={
+                        !highlightTitle.trim() || highlightSaving
+                      }
+                      onClick={() => addToHighlight()}
+                    >
+                      {highlightSaving
+                        ? "Saving..."
+                        : "Create Highlight"}
+                    </button>
+
+                  </div>
+                )}
+              </>
+            )}
+
+            {highlightSaving && (
+              <p className="highlight-loading">
+                Saving Story...
+              </p>
+            )}
+
+          </div>
         </div>
+      )}
 
-        <button
-          type="button"
-          onClick={() => setHighlightOpen(false)}
-        >
-          <X />
-        </button>
-      </div>
-
-      <input
-        className="highlight-title-input"
-        value={highlightTitle}
-        onChange={(event) => setHighlightTitle(event.target.value)}
-        placeholder="Highlight name (e.g. Travel)"
-        maxLength={30}
-        required
-      />
-
-      <button type="submit" className="story-publish-button">
-        <Sparkles size={18} /> Create Highlight
-      </button>
-    </form>
-  </div>
-)}
-       </div>
+    </div>
   );
 }
 

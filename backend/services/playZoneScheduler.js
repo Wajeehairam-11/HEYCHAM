@@ -96,10 +96,14 @@ const expireOldContent = async (now) => {
 
 const publishDailyQuiz = async (today, now, nextDay) => {
   const existing = await DailyQuiz.findOne({
-    publishedForDate: today,
-  }).select("_id");
+  publishedForDate: today,
+}).select("_id");
 
-  if (existing) return null;
+
+
+if (existing) return null;
+
+
 
   const quiz = await DailyQuiz.findOneAndUpdate(
     {

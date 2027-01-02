@@ -286,22 +286,36 @@ exports.updateAdminContent = async (req, res) => {
 
     const updates = { ...req.body };
 
+    // Reset automatic publication eligibility when rescheduling
+if (updates.publishAt || updates.expiresAt) {
+  updates.isPublished = false;
+  updates.publishedForDate = null;
+}
+
     delete updates._id;
     delete updates.createdBy;
     delete updates.createdAt;
     delete updates.updatedAt;
 
-    if (
-      updates.publishAt &&
-      updates.expiresAt &&
-      new Date(updates.expiresAt) <= new Date(updates.publishAt)
-    ) {
-      return res.status(400).json({
-        success: false,
-        message: "Expiry must be after publish date.",
-      });
-    }
+    const finalPublishAt = updates.publishAt
+  ? new Date(updates.publishAt)
+  : content.publishAt;
 
+const finalExpiresAt = updates.expiresAt
+  ? new Date(updates.expiresAt)
+  : content.expiresAt;
+
+if (
+  !Number.isFinite(finalPublishAt.getTime()) ||
+  !Number.isFinite(finalExpiresAt.getTime()) ||
+  finalExpiresAt <= finalPublishAt
+) {
+  return res.status(400).json({
+    success: false,
+    message: "Expiry must be after publish date.",
+  });
+}
+ 
     Object.assign(content, updates);
 
     await content.validate();

@@ -534,3 +534,94 @@ html[data-theme="dark"] .dose-retry-button {
   background: #ffffff !important;
   color: #000000 !important;
 }
+
+/* ===== LIGHT THEME: MOCHA × CHAMPAGNE ===== */
+
+.daily-dose {
+  background: linear-gradient(145deg, #fffaf2, #f2e6d5) !important;
+  color: #3b2a20 !important;
+  border: 1px solid #dfc9ad !important;
+  box-shadow: 0 8px 24px rgba(75, 52, 35, 0.09) !important;
+}
+
+.daily-dose-title,
+.daily-dose h2,
+.daily-dose h3,
+.daily-dose p,
+.daily-dose span {
+  color: #3b2a20;
+}
+
+.daily-dose-title {
+  font-weight: 700;
+}
+
+.dose-label,
+.dose-eyebrow,
+.dose-category {
+  color: #80664e !important;
+}
+
+.dose-label-icon,
+.dose-sparkle,
+.dose-orbit {
+  color: #a17b4f !important;
+}
+
+.dose-bulb {
+  color: #8b6845 !important;
+}
+
+.daily-dose-fact,
+.daily-dose-explanation {
+  color: #5c4635 !important;
+}
+
+.dose-bottom,
+.dose-brand-mark {
+  color: #80664e !important;
+}
+
+.daily-dose button {
+  background: #6b4d37;
+  color: #fffaf2;
+  border: none;
+}
+
+.daily-dose button:hover {
+  background: #4b3425;
+}
+
+
+/* ===== DARK THEME: PURE BLACK & WHITE ===== */
+
+.dark-mode .daily-dose,
+.dark-theme .daily-dose,
+[data-theme="dark"] .daily-dose {
+  background: #000 !important;
+  color: #fff !important;
+  border: 1px solid #333 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+
+.dark-mode .daily-dose *,
+.dark-theme .daily-dose *,
+[data-theme="dark"] .daily-dose * {
+  color: #fff !important;
+}
+
+.dark-mode .daily-dose button,
+.dark-theme .daily-dose button,
+[data-theme="dark"] .daily-dose button {
+  background: #fff !important;
+  color: #000 !important;
+  border: none !important;
+}
+
+.dark-mode .daily-dose button:hover,
+.dark-theme .daily-dose button:hover,
+[data-theme="dark"] .daily-dose button:hover {
+  background: #ddd !important;
+  color: #000 !important;
+}

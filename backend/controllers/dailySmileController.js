@@ -251,6 +251,11 @@ const updateDailySmile = async (req, res) => {
       updates.factExplanation = updates.factExplanation.trim();
     }
 
+    if (updates.isPublished === false) {
+  updates.displayedAt = null;
+  updates.displayUntil = null;
+}
+
     const updatedSmile = await DailySmile.findByIdAndUpdate(
       id,
       { $set: updates },
@@ -266,6 +271,21 @@ const updateDailySmile = async (req, res) => {
         message: "Daily Smile content not found.",
       });
     }
+
+    if (updates.isPublished === false) {
+  await DailySmileState.updateOne(
+    {
+      key: "global",
+      currentSmile: updatedSmile._id,
+    },
+    {
+      $set: {
+        currentSmile: null,
+        displayUntil: null,
+      },
+    }
+  );
+}
 
     return res.status(200).json({
       success: true,
@@ -312,10 +332,6 @@ const deleteDailySmile = async (req, res) => {
         $set: {
           currentSmile: null,
           displayUntil: null,
-        },
-        $unset: {
-          lockUntil: 1,
-          lockToken: 1,
         },
       }
     );

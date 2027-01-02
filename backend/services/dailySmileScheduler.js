@@ -73,8 +73,8 @@ Display Until: ${smile.displayUntil.toLocaleString("en-IN", {
 
       event.nextRetryAt = new Date(Date.now() + 5 * 60 * 1000);
     }
-
-    await event.save();
+await event.save();
+   
   } catch (error) {
     console.error("Daily Smile admin notification error:", error);
   }
@@ -82,28 +82,38 @@ Display Until: ${smile.displayUntil.toLocaleString("en-IN", {
 
 const rotateDailySmile = async () => {
   const now = new Date();
-    const launchDate = process.env.DAILY_SMILE_LAUNCH_DATE;
-
-  if (
-    !launchDate ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(launchDate)
-  ) {
-    throw new Error(
-      "Invalid DAILY_SMILE_LAUNCH_DATE. Use YYYY-MM-DD."
-    );
-  }
-
-  const indiaToday = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Kolkata",
-  }).format(now);
-
-  if (indiaToday < launchDate) {
-    console.log(`Daily Smile waiting for launch: ${launchDate}`);
-    return;
-  }
-  const lockToken = crypto.randomUUID();
+  let lockToken = null;
 
   try {
+    const launchDate = process.env.DAILY_SMILE_LAUNCH_DATE;
+
+    if (
+      !launchDate ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(launchDate)
+    ) {
+      throw new Error("Invalid DAILY_SMILE_LAUNCH_DATE. Use YYYY-MM-DD.");
+    }
+
+    const parsedDate = new Date(`${launchDate}T00:00:00.000Z`);
+
+    if (
+      Number.isNaN(parsedDate.getTime()) ||
+      parsedDate.toISOString().slice(0, 10) !== launchDate
+    ) {
+      throw new Error("DAILY_SMILE_LAUNCH_DATE is not a valid calendar date.");
+    }
+
+    const indiaToday = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Kolkata",
+    }).format(now);
+
+    if (indiaToday < launchDate) {
+      console.log(`Daily Smile waiting for launch: ${launchDate}`);
+      return;
+    }
+
+    lockToken = crypto.randomUUID();
+
     await DailySmileState.updateOne(
       { key: "global" },
       { $setOnInsert: { key: "global" } },
@@ -114,10 +124,9 @@ const rotateDailySmile = async () => {
       {
         key: "global",
         $or: [
-          { currentSmile: null },
-          { displayUntil: { $lte: now } },
-          { lockUntil: { $lte: now } },
+          { lockUntil: { $exists: false } },
           { lockUntil: null },
+          { lockUntil: { $lte: now } },
         ],
       },
       {
@@ -140,7 +149,6 @@ const rotateDailySmile = async () => {
         { key: "global", lockToken },
         { $unset: { lockUntil: 1, lockToken: 1 } }
       );
-
       return;
     }
 
@@ -157,9 +165,7 @@ const rotateDailySmile = async () => {
       {
         $set: {
           displayedAt: now,
-          displayUntil: new Date(
-            now.getTime() + DISPLAY_DURATION
-          ),
+          displayUntil: new Date(now.getTime() + DISPLAY_DURATION),
         },
       },
       {
@@ -170,62 +176,41 @@ const rotateDailySmile = async () => {
 
     if (nextSmile) {
       await DailySmileState.updateOne(
-        {
-          key: "global",
-          lockToken,
-        },
+        { key: "global", lockToken },
         {
           $set: {
             currentSmile: nextSmile._id,
             displayUntil: nextSmile.displayUntil,
           },
-          $unset: {
-            lockUntil: 1,
-            lockToken: 1,
-          },
+          $unset: { lockUntil: 1, lockToken: 1 },
         }
       );
 
       console.log("Daily Smile activated:", nextSmile.title);
-
       await notifyDailySmilePublication(nextSmile, now);
-
     } else {
       await DailySmileState.updateOne(
-        {
-          key: "global",
-          lockToken,
-        },
+        { key: "global", lockToken },
         {
           $set: {
             currentSmile: null,
             displayUntil: null,
           },
-          $unset: {
-            lockUntil: 1,
-            lockToken: 1,
-          },
+          $unset: { lockUntil: 1, lockToken: 1 },
         }
       );
 
       console.log("Daily Smile: No unused content available.");
     }
-
   } catch (error) {
     console.error("Daily Smile Scheduler Error:", error);
 
-    await DailySmileState.updateOne(
-      {
-        key: "global",
-        lockToken,
-      },
-      {
-        $unset: {
-          lockUntil: 1,
-          lockToken: 1,
-        },
-      }
-    ).catch(() => {});
+    if (lockToken) {
+      await DailySmileState.updateOne(
+        { key: "global", lockToken },
+        { $unset: { lockUntil: 1, lockToken: 1 } }
+      ).catch(() => {});
+    }
   }
 };
 
