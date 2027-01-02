@@ -68,7 +68,7 @@ const server = http.createServer(app);
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "c",
+  "http://localhost:5174",
   "http://192.168.31.227:5174",
   "https://heycham.vercel.app",
   process.env.FRONTEND_URL,
